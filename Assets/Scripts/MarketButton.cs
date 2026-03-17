@@ -1,54 +1,45 @@
 using UnityEngine;
-using UnityEngine.UI; 
+using UnityEngine.UI;
 using TMPro;
 
-public class MarketButon : MonoBehaviour
+public class MarketButton : MonoBehaviour
 {
-    [Header("Silah Ayarlarý")]
-    public WeaponSO satilacakSilah;
-    public int silahFiyati;
+    private WeaponSO myWeapon;
+    public TextMeshProUGUI nameText;
+    public TextMeshProUGUI priceText;
+    public Button buyButton;
 
-    [Header("UI Bileþenleri")]
-    public TextMeshProUGUI butonYazisi; 
-    private Button m_Buton;         
-
-    private void Start()
+    public void Setup(WeaponSO weapon)
     {
-        m_Buton = GetComponent<Button>();
-        DurumuGuncelle();
+        myWeapon = weapon;
+        nameText.text = weapon.weaponName;
+        RefreshUI();
     }
-    public void DurumuGuncelle()
+
+    public void RefreshUI()
     {
-        if (satilacakSilah.isUnlocked)
+        if (myWeapon.isUnlocked)
         {
-            butonYazisi.text = "SATIN ALINDI";
-            m_Buton.interactable = false; 
+            priceText.text = "ALINDI";
+            buyButton.interactable = false;
         }
         else
         {
-            butonYazisi.text = "SATIN AL: " + silahFiyati + " Altýn";
-            m_Buton.interactable = true;
+            priceText.text = myWeapon.price + " Altýn";
+            buyButton.interactable = true;
         }
     }
 
-    public void SatinAlButonunaBasildi()
+    public void OnClickBuy()
     {
-    
-        if (EconomyManager.Instance.guncelPara >= silahFiyati)
+        if (EconomyManager.Instance.guncelPara >= myWeapon.price)
         {
-            EconomyManager.Instance.ParaHarca(silahFiyati);
+            EconomyManager.Instance.ParaHarca(myWeapon.price);
+            myWeapon.isUnlocked = true;
+            RefreshUI();
 
-            satilacakSilah.isUnlocked = true;
-
-           
-            DurumuGuncelle();
-
-            Debug.Log(satilacakSilah.weaponName + " baþarýyla alýndý!");
-        }
-        else
-        {
-            Debug.Log("Yetersiz bakiye!");
-         
+            
+            Debug.Log(myWeapon.weaponName + " Satýn Alýndý!");
         }
     }
 }

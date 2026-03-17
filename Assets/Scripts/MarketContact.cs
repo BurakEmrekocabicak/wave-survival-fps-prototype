@@ -1,3 +1,4 @@
+using StarterAssets;
 using UnityEngine;
 
 public class MarketContact : MonoBehaviour
@@ -19,6 +20,8 @@ public class MarketContact : MonoBehaviour
     void OpenMarket()
     {
         marketPanel.SetActive(true);
+        var playerController = GameObject.FindWithTag("Player").GetComponent<FirstPersonController>();
+        playerController.enabled = false;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
     }
