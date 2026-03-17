@@ -1,0 +1,29 @@
+using UnityEngine;
+
+
+[CreateAssetMenu(fileName ="WeaponSO", menuName ="Scriptable Objects/WeaponSO")] 
+public class WeaponSO : ScriptableObject
+{
+   public GameObject hitVFX;
+    public int damage = 1;  
+
+    public float fireRate = 0.5f;
+    public bool isAutomatic = false;
+    public bool isUnlocked;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
