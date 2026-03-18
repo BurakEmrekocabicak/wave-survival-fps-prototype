@@ -46,7 +46,7 @@ public class WaveManager : MonoBehaviour
         if (dalgaArasiSayac <= 0)
         {
             StartCoroutine(DalgaBaslat());
-            dalgaArasiSayac = 60f;
+            dalgaArasiSayac = 15f;
         }
     }
 
