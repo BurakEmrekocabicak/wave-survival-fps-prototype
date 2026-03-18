@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] float health = 3f;
-
+    [SerializeField] int kacAltin = 20;
     public void TakeDamage(float damage)
     {
         health -= damage;
@@ -17,7 +17,7 @@ public class EnemyHealth : MonoBehaviour
        void Die()
         {
         WaveManager.Instance.DusmanOldu(gameObject);
-        EconomyManager.Instance.ParaEkle(15);
+        EconomyManager.Instance.ParaEkle(kacAltin);
     }
     private void OnEnable()
     {

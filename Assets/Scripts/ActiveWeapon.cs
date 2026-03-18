@@ -35,36 +35,61 @@ public class ActiveWeapon : MonoBehaviour
     }
     void HandleWeaponSwitch()
     {
-  
         int previousSelected = currentWeaponIndex;
 
-        // Fare tekerleði ile geçiþ
         if (Input.GetAxis("Mouse ScrollWheel") > 0f)
         {
-            currentWeaponIndex++;
-            if (currentWeaponIndex >= transform.childCount) currentWeaponIndex = 0;
+            SonrakiAcikSilahaGec();
         }
         else if (Input.GetAxis("Mouse ScrollWheel") < 0f)
         {
-            currentWeaponIndex--;
-            if (currentWeaponIndex < 0) currentWeaponIndex = transform.childCount - 1;
+            OncekiAcikSilahaGec();
         }
 
        
-        if (Input.GetKeyDown(KeyCode.Alpha1)) currentWeaponIndex = 0;        
-        //1-2 geçiþ
-        if (Input.GetKeyDown(KeyCode.Alpha2) && transform.childCount > 1)
-
-            if (weaponDatas[1].isUnlocked == true)
+        // Kaç tane silah varsa, o kadar tuþu otomatik kontrol edecek
+        for (int i = 0; i < weaponDatas.Length; i++)
+        {
+          
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i))
             {
-                currentWeaponIndex = 1; 
+                                                         // Silah listeyi aþmýyorsa ve kilitliyse (satýn alýnmýþsa) geç
+                if (i < transform.childCount && weaponDatas[i].isUnlocked)
+                {
+                    currentWeaponIndex = i;
+                }
             }
+        }
 
- 
+        // Eðer index deðiþtiyse yeni silahý eline al
         if (previousSelected != currentWeaponIndex)
         {
             SilahiKusan(currentWeaponIndex);
         }
+    }
+    void SonrakiAcikSilahaGec()
+    {
+        int denemeSayisi = 0;
+        do
+        {
+            currentWeaponIndex++;
+            if (currentWeaponIndex >= weaponDatas.Length) currentWeaponIndex = 0;
+            denemeSayisi++;
+        }
+        while (!weaponDatas[currentWeaponIndex].isUnlocked && denemeSayisi < weaponDatas.Length);
+    }
+
+    // Tekerlek geri: Sadece isUnlocked == true olanlarý bulana kadar döner
+    void OncekiAcikSilahaGec()
+    {
+        int denemeSayisi = 0;
+        do
+        {
+            currentWeaponIndex--;
+            if (currentWeaponIndex < 0) currentWeaponIndex = weaponDatas.Length - 1;
+            denemeSayisi++;
+        }
+        while (!weaponDatas[currentWeaponIndex].isUnlocked && denemeSayisi < weaponDatas.Length);
     }
 
     void SilahiKusan(int index)

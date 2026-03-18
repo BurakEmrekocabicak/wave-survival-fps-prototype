@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Wave1
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 4739563849896131537, guid: bd998d4328fb4dc45804fc29967d2089, type: 3}
-  totalEnemies: 20
+  totalEnemies: 15
   maxActiveEnemies: 10
   spawnRate: 1
   waveDuration: 60

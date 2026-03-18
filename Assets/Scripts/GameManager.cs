@@ -1,20 +1,37 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
     public enum OyunDurumu { Oynaniyor, Duraklatildi, Kazanildi, Kaybedildi };
-
     public static GameManager Instance;
-
     public OyunDurumu anlikDurum;
 
+    [Header("Sýfýrlanacak Silahlar")]
+    public List<WeaponSO> tumSilahlarListesi; 
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-
+        if (Instance == null)
+        {
+            Instance = this;
+        }
         else
+        {
             Destroy(gameObject);
+            return;
+        }
+
+        if (tumSilahlarListesi.Count > 0)                         //burasi degistirilecek simdilik boyle
+        {
+            foreach (WeaponSO weapon in tumSilahlarListesi)
+            {
+                weapon.isUnlocked = false;
+            }
+
+            tumSilahlarListesi[0].isUnlocked = true;
+        }
     }
+
     private void Start()
     {
         DurumDegistir(OyunDurumu.Oynaniyor);
@@ -23,31 +40,17 @@ public class GameManager : MonoBehaviour
     public void DurumDegistir(OyunDurumu yeniDurum)
     {
         anlikDurum = yeniDurum;
+
         switch (anlikDurum)
         {
             case OyunDurumu.Oynaniyor:
-                Time.timeScale = 1; break;
+                Time.timeScale = 1;
+                break;
             case OyunDurumu.Duraklatildi:
-                Time.timeScale = 0; break;
             case OyunDurumu.Kazanildi:
-                Time.timeScale = 0; break;
             case OyunDurumu.Kaybedildi:
-                Time.timeScale = 0; break;
-                
-
-
-
+                Time.timeScale = 0;
+                break;
         }
-
-
-
-
-    }
-
-
-
-    void Update()
-    {
-        
     }
 }

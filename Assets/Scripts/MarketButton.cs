@@ -1,45 +1,53 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+using UnityEngine.UI;
 
 public class MarketButton : MonoBehaviour
 {
-    private WeaponSO myWeapon;
-    public TextMeshProUGUI nameText;
-    public TextMeshProUGUI priceText;
-    public Button buyButton;
+    [Header("UI Baðlantýlarý")]
+    public Image silahIkonu;
+    public TextMeshProUGUI isimYazisi;
+    public TextMeshProUGUI fiyatYazisi;
+    public Button satinAlButonu;
 
-    public void Setup(WeaponSO weapon)
+    private WeaponSO silahVerisi;
+
+    // ShopManager bu fonksiyonu çaðýrýp silahýn bilgilerini gönderecek
+    public void KurulumYap(WeaponSO veri)
     {
-        myWeapon = weapon;
-        nameText.text = weapon.weaponName;
-        RefreshUI();
+        silahVerisi = veri;
+        silahIkonu.sprite = veri.weaponIcon;
+        isimYazisi.text = veri.weaponName;
+
+        DurumuGuncelle();
     }
 
-    public void RefreshUI()
+    public void DurumuGuncelle()
     {
-        if (myWeapon.isUnlocked)
+        if (silahVerisi.isUnlocked)
         {
-            priceText.text = "ALINDI";
-            buyButton.interactable = false;
+            fiyatYazisi.text = "SAHÝPSÝN";
+            satinAlButonu.interactable = false;
         }
         else
         {
-            priceText.text = myWeapon.price + " Altýn";
-            buyButton.interactable = true;
+            fiyatYazisi.text = silahVerisi.price.ToString() + " Altýn";
+            satinAlButonu.interactable = true;
         }
     }
-
-    public void OnClickBuy()
+    public void SatinAlTiklandi()  //OnClick baglanacak
     {
-        if (EconomyManager.Instance.guncelPara >= myWeapon.price)
+        if (EconomyManager.Instance.guncelPara >= silahVerisi.price && !silahVerisi.isUnlocked)
         {
-            EconomyManager.Instance.ParaHarca(myWeapon.price);
-            myWeapon.isUnlocked = true;
-            RefreshUI();
+            EconomyManager.Instance.ParaHarca(silahVerisi.price);
+            silahVerisi.isUnlocked = true;
 
-            
-            Debug.Log(myWeapon.weaponName + " Satýn Alýndý!");
+            DurumuGuncelle();
+            Debug.Log(silahVerisi.weaponName + " satýn alýndý!");
+        }
+        else
+        {
+            Debug.Log("Para yetersiz veya zaten sende var!");
         }
     }
 }

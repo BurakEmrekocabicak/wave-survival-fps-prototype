@@ -3,27 +3,31 @@ using System.Collections.Generic;
 
 public class ShopManager : MonoBehaviour
 {
-    public List<WeaponSO> allWeapons; 
-    public GameObject buttonPrefab;   
-    public Transform container;       
+    [Header("Market Ayarlarý")]
+    public List<WeaponSO> tumSilahlar;
+    public GameObject satirPrefab; 
+    public Transform marketPaneli;   
 
     void Start()
     {
-        GenerateShop();
+        MarketListesiniOlustur();
     }
 
-    public void GenerateShop()
+    public void MarketListesiniOlustur()
     {
-     
-        foreach (Transform child in container) Destroy(child.gameObject);
-
-        foreach (WeaponSO weapon in allWeapons)
+        foreach (Transform cocuk in marketPaneli)
         {
-           
-            GameObject newBtn = Instantiate(buttonPrefab, container);
+            Destroy(cocuk.gameObject);
+        }
 
-            MarketButton btnScript = newBtn.GetComponent<MarketButton>();
-            btnScript.Setup(weapon);
+        // Listemizdeki her silah için panele bir satýr ekliyor
+        foreach (WeaponSO silah in tumSilahlar)
+        {
+            //prefabþ kopyala
+            GameObject yeniSatir = Instantiate(satirPrefab, marketPaneli);
+
+            MarketButton butonScripti = yeniSatir.GetComponent<MarketButton>();
+            butonScripti.KurulumYap(silah);
         }
     }
 }
