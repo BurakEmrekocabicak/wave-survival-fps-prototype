@@ -20,4 +20,4 @@ MonoBehaviour:
   weaponPrefab: {fileID: 919132149155446097, guid: fce61d0983bd00141b5dd1ebdf422261, type: 3}
   fireRate: 0.2
   isAutomatic: 1
-  isUnlocked: 1
+  isUnlocked: 0

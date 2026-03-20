@@ -43,6 +43,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3712883991384926868}
   - component: {fileID: 5573172683726736239}
+  - component: {fileID: 4247471904237548349}
   m_Layer: 3
   m_Name: Pistol
   m_TagString: Untagged
@@ -78,7 +79,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbca298c4e2a3864990f2fc6df9b4c48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  muzzleFlash: {fileID: 0}
+  muzzleFlash: {fileID: 2573483232264555603}
+--- !u!95 &4247471904237548349
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6544344586875279293}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 717b345c0eee6a74e9759b1628a11df5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &2773874362099322420
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -171,11 +194,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5940779106711402831, guid: 3a892c73d4df13c4c86e2490023c14f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.133
+      value: -0.154
       objectReference: {fileID: 0}
     - target: {fileID: 5940779106711402831, guid: 3a892c73d4df13c4c86e2490023c14f3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.391
+      value: 1.437
       objectReference: {fileID: 0}
     - target: {fileID: 5940779106711402831, guid: 3a892c73d4df13c4c86e2490023c14f3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -213,5 +236,10 @@ PrefabInstance:
 --- !u!4 &1491004663927317635 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5940779106711402831, guid: 3a892c73d4df13c4c86e2490023c14f3, type: 3}
+  m_PrefabInstance: {fileID: 5098356015583124940}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &2573483232264555603 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7311073469859582367, guid: 3a892c73d4df13c4c86e2490023c14f3, type: 3}
   m_PrefabInstance: {fileID: 5098356015583124940}
   m_PrefabAsset: {fileID: 0}
