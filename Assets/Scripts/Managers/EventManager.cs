@@ -1,0 +1,11 @@
+using System;
+using UnityEngine;
+public static class EventManager
+{
+    // Ýçindeki <int> Ben öldüm ve içimde þu kadar altýn var bilgisini taþýr.
+    public static Action<int> OnDusmanOldu;
+    public static Action OnBaseHasarAldi;
+    public static Action<GameObject> OnDusmanHavuzaDondu;
+    public static Action OnAtesEdildi;
+    public static Action OnDusmanVuruldu;
+}

@@ -1,21 +1,41 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class EnemyHealth : MonoBehaviour
 {
     [Header("Düþman Ayarlarý")]
 
-    [SerializeField] float health = 3f;
+    [SerializeField] float health;
     [SerializeField] int kacAltin = 20;
 
     [SerializeField] float olumSuresi = 1.5f;
 
     Animator anim;
     bool isDead = false;
+    NavMeshAgent agent;
 
+    Collider collider;
     private void Awake()
     {
+        collider= GetComponent<Collider>();
         anim = GetComponent<Animator>();
+        agent = GetComponent<NavMeshAgent>();
+    }
+    private void OnEnable()
+    {
+        health = 3f;
+        isDead = false;
+
+       
+        if (collider != null) collider.enabled = true;
+
+  
+        Robot robotBeyni = GetComponent<Robot>();
+        if (robotBeyni != null)
+        {
+            robotBeyni.enabled = true;
+        }
     }
 
     public void TakeDamage(float damage)
@@ -40,12 +60,16 @@ public class EnemyHealth : MonoBehaviour
             anim.SetTrigger("Dying");
         }
 
-        EconomyManager.Instance.ParaEkle(kacAltin);
-
       gameObject.GetComponent<Collider>().enabled = false;
-      
-         GetComponent<UnityEngine.AI.NavMeshAgent>().enabled = false;
-      
+
+        if (collider != null) collider.enabled = false;
+
+        Robot robotBeyni = GetComponent<Robot>();
+        if (robotBeyni != null)
+        {
+            robotBeyni.enabled = false;
+        }
+        EventManager.OnDusmanOldu?.Invoke(kacAltin);
         StartCoroutine(YokOlmayiBekle());
     }
 
@@ -53,16 +77,9 @@ public class EnemyHealth : MonoBehaviour
     {
         yield return new WaitForSeconds(olumSuresi);
         // Süre dolduktan sonra WaveManager'a haber ver ve sahneden kaldýr
-        WaveManager.Instance.DusmanOldu(gameObject);
+        // WaveManager.Instance.DusmanOldu(gameObject);
+        EventManager.OnDusmanHavuzaDondu?.Invoke(gameObject);
+
     }
 
-    private void OnEnable()
-    {
-        // Havuz (Object Pool) sistemi için düþman yeniden doðduðunda deðerleri sýfýrla
-        health = 3f;
-        isDead = false;
-
-        // Eðer yukarýda Collider veya NavMesh kapatýrsam geri açarým
-        // Örnek: GetComponent<Collider>().enabled = true;
-    }
 }

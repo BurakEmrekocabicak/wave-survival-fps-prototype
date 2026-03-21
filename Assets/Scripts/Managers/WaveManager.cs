@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro;                        
+using TMPro;
 
 public class WaveManager : MonoBehaviour
 {
@@ -9,14 +9,13 @@ public class WaveManager : MonoBehaviour
 
     [Header("Dalga Ayarlarý")]
     public WaveSettings[] dalgalar;
-    public Transform spawnPoint;
+    public Transform [] spawnPoints;
     private int kalanDusmanSayisi = 0;
 
     [Header("Arayüz (UI)")]
-    public TextMeshProUGUI dalgaBilgiText; 
-    public TextMeshProUGUI sayacText;    
+    public TextMeshProUGUI dalgaBilgiText;
+    public TextMeshProUGUI sayacText;
 
-  
     private int suAnkiDalga = 1;
     private float dalgaArasiSayac = 10f;
     private bool dalgaDevamEdiyor = false;
@@ -29,19 +28,30 @@ public class WaveManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
+    private void OnEnable()
+    { 
+        EventManager.OnDusmanHavuzaDondu += DusmanOldu;
+    }
+
+    private void OnDisable()
+    {
+        // Manager kapanýrsa dinlemeyi býrak 
+        EventManager.OnDusmanHavuzaDondu -= DusmanOldu;
+    }
+    // --------------------------------------------
+
     private void Update()
     {
-        if (dalgaDevamEdiyor || kalanDusmanSayisi >0) return;
-
+        if (dalgaDevamEdiyor || kalanDusmanSayisi > 0) return;
 
         if (suAnkiDalga > dalgalar.Length)
         {
             sayacText.text = "Bölüm Tamamlandý!";
             return;
-
         }
-            dalgaArasiSayac -= Time.deltaTime;
-        sayacText.text = "Sonraki Dalga: " + Mathf.Ceil(dalgaArasiSayac).ToString();  //bu metod sayacin sacma ondaliklarini duzeltip tam sayi gormemizi sagliyor
+
+        dalgaArasiSayac -= Time.deltaTime;
+        sayacText.text = "Sonraki Dalga: " + Mathf.Ceil(dalgaArasiSayac).ToString();
 
         if (dalgaArasiSayac <= 0)
         {
@@ -53,14 +63,12 @@ public class WaveManager : MonoBehaviour
     IEnumerator DalgaBaslat()
     {
         dalgaDevamEdiyor = true;
-        sayacText.text = ""; 
+        sayacText.text = "";
         dalgaBilgiText.text = "Dalga: " + suAnkiDalga + " / " + dalgalar.Length;
 
-    
         WaveSettings aktifDalga = dalgalar[suAnkiDalga - 1];
         kalanDusmanSayisi = aktifDalga.totalEnemies;
 
-       
         HavuzuDoldur(aktifDalga);
 
         for (int i = 0; i < aktifDalga.totalEnemies; i++)
@@ -71,30 +79,39 @@ public class WaveManager : MonoBehaviour
             }
 
             GameObject siradakiDusman = enemyPool.Dequeue();
-            siradakiDusman.transform.position = spawnPoint.position;
-            siradakiDusman.SetActive(true);
 
+            if (spawnPoints.Length > 0)
+            {
+                int randomPointIndex = Random.Range(0, spawnPoints.Length);
+                siradakiDusman.transform.position = spawnPoints[randomPointIndex].position;
+            }
+            else { 
+                siradakiDusman.transform.position = Vector3.zero;
+
+                 }
+            siradakiDusman.SetActive(true);
             yield return new WaitForSeconds(aktifDalga.spawnRate);
+
         }
 
         suAnkiDalga++;
-        dalgaDevamEdiyor = false; 
+        dalgaDevamEdiyor = false;
     }
 
     void HavuzuDoldur(WaveSettings aktifDalga)
     {
-        
         enemyPool.Clear();
 
         // Sadece o anki dalganýn prefab'ini ve sayýsýný kullanýyoruz
         for (int i = 0; i < aktifDalga.maxActiveEnemies; i++)
         {
-            GameObject yeniDusman = Instantiate(aktifDalga.enemyPrefab, spawnPoint.position, Quaternion.identity);
+            GameObject yeniDusman = Instantiate(aktifDalga.enemyPrefab, Vector3.zero, Quaternion.identity);
             yeniDusman.SetActive(false);
             enemyPool.Enqueue(yeniDusman);
         }
     }
 
+    // Radyodan anons gelince burasý otomatik tetiklenecek
     public void DusmanOldu(GameObject olenDusman)
     {
         olenDusman.SetActive(false);

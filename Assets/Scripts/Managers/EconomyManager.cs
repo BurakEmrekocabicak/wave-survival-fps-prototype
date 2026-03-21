@@ -1,19 +1,13 @@
 using UnityEngine;
 using TMPro;
-
-
 using System.Runtime.CompilerServices;
 using UnityEditor.ShaderKeywordFilter;
 
 public class EconomyManager : MonoBehaviour
 {
-
-
-
     public static EconomyManager Instance;
     public int guncelPara = 0;
     public TextMeshProUGUI paraText;
-
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -33,6 +27,21 @@ public class EconomyManager : MonoBehaviour
         guncelPara += miktar;
         ParaGuncelleUI();
     }
+
+    private void OnEnable()
+    {
+        EventManager.OnDusmanOldu += ParaEkle;
+    }
+
+    private void OnDisable()
+    {
+        EventManager.OnDusmanOldu -= ParaEkle;
+    }
+
+
+
+
+
     public void ParaHarca(int miktar)
     {
         if (guncelPara >= miktar)

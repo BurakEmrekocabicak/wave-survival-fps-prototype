@@ -33,6 +33,7 @@ Transform:
   - {fileID: 3605170933109044063}
   - {fileID: 6464496232072713519}
   - {fileID: 4676078271496491814}
+  - {fileID: 409388632178569306}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3042890782812140690
@@ -78,7 +79,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2801449010498305624}
-  - {fileID: 409388632178569306}
   m_Father: {fileID: 975911586594258197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &154470078319646641
@@ -87,11 +87,11 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 6464496232072713519}
+    m_TransformParent: {fileID: 975911586594258197}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ee17d4b3534dcdf439308d70defdc9f0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.18999168
+      value: 0.18999165
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ee17d4b3534dcdf439308d70defdc9f0, type: 3}
       propertyPath: m_LocalScale.y
@@ -305,6 +305,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 047d03a8f3d429849a7f27c3e37d0974, type: 3}
       propertyPath: m_Name
       value: Pistol 1911 final
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 047d03a8f3d429849a7f27c3e37d0974, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
