@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d3bb6855cd7dc47b72d1d99adf223d, type: 3}
+  m_Name: New HitFXData
+  m_EditorClassIdentifier: 
+  defaultHitVFX: {fileID: 750688414957785798, guid: 3a892c73d4df13c4c86e2490023c14f3, type: 3}
+  surfaceSpecificFX:
+  - surfaceMaterial: {fileID: 13400000, guid: 40454abdb64cd6d468802663d7082810, type: 2}
+    hitVFXPrefab: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
+  - surfaceMaterial: {fileID: 13400000, guid: b483a7d83f0174544b7bb7f41cb0752a, type: 2}
+    hitVFXPrefab: {fileID: 5098788709511142198, guid: 7de527c9c58c2ff4a874c0de5fbff8bc, type: 3}
