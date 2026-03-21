@@ -18,6 +18,9 @@ MonoBehaviour:
   price: 300
   weaponIcon: {fileID: 21300000, guid: 53a7c9c4a3d10b844878ea646c9ccd70, type: 3}
   weaponPrefab: {fileID: 919132149155446097, guid: fce61d0983bd00141b5dd1ebdf422261, type: 3}
-  fireRate: 0.2
+  fireRate: 0.15
   isAutomatic: 1
-  isUnlocked: 0
+  isUnlocked: 1
+  magCapacity: 30
+  maxTotalAmmo: 120
+  reloadTime: 2

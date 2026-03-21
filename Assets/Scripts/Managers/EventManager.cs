@@ -8,4 +8,6 @@ public static class EventManager
     public static Action<GameObject> OnDusmanHavuzaDondu;
     public static Action OnAtesEdildi;
     public static Action OnDusmanVuruldu;
+    public static Action<int, int> OnMermiDegisti;
+    public static Action OnReloadBasladi;
 }

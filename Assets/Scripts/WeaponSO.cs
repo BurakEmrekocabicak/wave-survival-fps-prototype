@@ -13,6 +13,9 @@ public class WeaponSO : ScriptableObject
     public float fireRate = 0.5f;
     public bool isAutomatic = false;
     public bool isUnlocked;
+    public int magCapacity = 30;     
+    public int maxTotalAmmo = 120;  
+    public float reloadTime = 1.5f;
 
 
 
