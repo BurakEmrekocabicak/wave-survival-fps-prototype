@@ -53,7 +53,7 @@ public class EconomyManager : MonoBehaviour
     }
     void ParaGuncelleUI()
     {
-        paraText.text = "Altýn: " + guncelPara.ToString();
+        paraText.text = "Gold: " + guncelPara.ToString();
 
     }
 

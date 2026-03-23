@@ -27,7 +27,7 @@ public class AmmoUIManager : MonoBehaviour
     {
         if (ammoText != null)
         {
-            ammoText.text = "Sarýyor...";
+            ammoText.text = "Reloading...";
         }
     }
 }

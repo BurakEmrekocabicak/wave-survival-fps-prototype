@@ -46,12 +46,12 @@ public class WaveManager : MonoBehaviour
 
         if (suAnkiDalga > dalgalar.Length)
         {
-            sayacText.text = "Bölüm Tamamlandý!";
+            sayacText.text = "Level Complete!";
             return;
         }
 
         dalgaArasiSayac -= Time.deltaTime;
-        sayacText.text = "Sonraki Dalga: " + Mathf.Ceil(dalgaArasiSayac).ToString();
+        sayacText.text = "Next Wave:" + Mathf.Ceil(dalgaArasiSayac).ToString();
 
         if (dalgaArasiSayac <= 0)
         {
@@ -64,7 +64,7 @@ public class WaveManager : MonoBehaviour
     {
         dalgaDevamEdiyor = true;
         sayacText.text = "";
-        dalgaBilgiText.text = "Dalga: " + suAnkiDalga + " / " + dalgalar.Length;
+        dalgaBilgiText.text = "Wave: " + suAnkiDalga + " / " + dalgalar.Length;
 
         WaveSettings aktifDalga = dalgalar[suAnkiDalga - 1];
         kalanDusmanSayisi = aktifDalga.totalEnemies;

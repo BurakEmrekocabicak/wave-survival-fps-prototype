@@ -31,7 +31,7 @@ public class UIManager : MonoBehaviour
     {
         if (baseCanText != null)
         {
-            baseCanText.text = "Üs Caný: " + guncelCan;
+            baseCanText.text = "Base Health: " + guncelCan;
         }
     }
     private void ShowGameOverScreen()
