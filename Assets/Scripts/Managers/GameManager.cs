@@ -37,6 +37,21 @@ public class GameManager : MonoBehaviour
         DurumDegistir(OyunDurumu.Oynaniyor);
     }
 
+    private void OnEnable()
+    {
+        EventManager.OnBaseYikildi += OyunuKaybet;
+    }
+
+    private void OnDisable()
+    {
+        EventManager.OnBaseYikildi -= OyunuKaybet;
+    }
+    private void OyunuKaybet()
+    {
+        DurumDegistir(OyunDurumu.Kaybedildi);
+        Debug.Log("GAME OVER! Üs Yýkýldý!");
+    }
+
     public void DurumDegistir(OyunDurumu yeniDurum)
     {
         anlikDurum = yeniDurum;

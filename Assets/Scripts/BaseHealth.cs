@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class BaseHealth : MonoBehaviour
 {
-    [SerializeField] float baseHealth = 5F;
+    [SerializeField] int baseHealth = 5;
 
     private void Start()
     {
-
+        EventManager.OnBaseCanDegisti?.Invoke(baseHealth);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -15,25 +15,21 @@ public class BaseHealth : MonoBehaviour
 
         if (other.gameObject.CompareTag("Enemy"))
         {
-
             baseHealth--;
-            WaveManager.Instance.DusmanOldu(other.gameObject);
+            EventManager.OnDusmanHavuzaDondu?.Invoke(other.gameObject);
+            EventManager.OnBaseCanDegisti?.Invoke(baseHealth);
+            //EventManager.OnBaseHasarAldi?.Invoke();
 
             if (baseHealth <= 0)
             {
                 GameOver();
-
             }
-
         }
     }
 
     void GameOver()
-        {
-        GameManager.Instance.DurumDegistir(GameManager.OyunDurumu.Kaybedildi);
-            Destroy(gameObject);
-        }
+    {
+        EventManager.OnBaseYikildi?.Invoke();
+        gameObject.SetActive(false);
     }
-
-
-
+}

@@ -10,4 +10,7 @@ public static class EventManager
     public static Action OnDusmanVuruldu;
     public static Action<int, int> OnMermiDegisti;
     public static Action OnReloadBasladi;
+    public static Action<int> OnBaseCanDegisti;
+    public static Action OnBaseYikildi;
+    public static Action<bool> OnMarketDurumuDegisti;
 }
