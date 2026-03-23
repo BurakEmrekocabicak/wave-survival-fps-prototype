@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21943785a0895894db431382ce8c71f9, type: 3}
   m_Name: Wave2
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 4264768659385207505, guid: a4e51c12b26989a4689c7f1d031497fb, type: 3}
+  enemyPrefab: {fileID: 4264768659385207505, guid: 56447c15df298c04cb7a557fc27f8e4e, type: 3}
   totalEnemies: 15
   maxActiveEnemies: 12
   spawnRate: 2

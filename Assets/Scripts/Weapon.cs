@@ -6,14 +6,10 @@ public class Weapon : MonoBehaviour
     [SerializeField] ParticleSystem muzzleFlash;
     public HitFXDataSO hitFXDatabase;
     Animator animator;
-
-    // ANLIK DURUMLAR
     private int currentMagAmmo;
     private int currentTotalAmmo;
     private bool isReloading = false;
     private bool isInitialized = false;
-
-    // --- YENÝ DETAY: Silahýn kendi verisini aklýnda tutmasý lazým ---
     private WeaponSO currentWeaponData;
 
     private void Awake()
@@ -24,6 +20,7 @@ public class Weapon : MonoBehaviour
     private void Update()
     {
         if (isReloading || !isInitialized) return;
+        
         if (Input.GetKeyDown(KeyCode.R))
         {
             if (currentMagAmmo < currentWeaponData.magCapacity && currentTotalAmmo > 0)
@@ -58,7 +55,6 @@ public class Weapon : MonoBehaviour
         if (currentMagAmmo <= 0)
         {
             Debug.Log("Týk! Mermi bitti, R'ye basmalýsýn!");
-   
             return;
         }
 
@@ -77,8 +73,7 @@ public class Weapon : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, Mathf.Infinity))
         {
-            EnemyHealth enemy = hit.collider.GetComponent<EnemyHealth>();
-
+            // VFX OLUÞTURMA (Deðiþmedi)
             if (hitFXDatabase != null)
             {
                 var surfaceMaterial = hit.collider.sharedMaterial;
@@ -89,14 +84,25 @@ public class Weapon : MonoBehaviour
             {
                 Instantiate(weaponSO.hitVFX, hit.point, Quaternion.identity);
             }
+            Kalkan kalkan = hit.collider.GetComponent<Kalkan>();
 
-            if (enemy != null)
+            if (kalkan != null)
             {
-                enemy.TakeDamage(weaponSO.damage);
-                EventManager.OnDusmanVuruldu?.Invoke();
+                kalkan.KalkanHasarAl(weaponSO.damage, Camera.main.transform.forward);
+                Debug.Log("Kalkana vuruldu!");
+            }
+            else
+            {
+                EnemyHealth enemy = hit.collider.GetComponent<EnemyHealth>();
+                if (enemy != null)
+                {
+                    enemy.TakeDamage(weaponSO.damage);
+                    EventManager.OnDusmanVuruldu?.Invoke();
+                }
             }
         }
     }
+
     public IEnumerator ReloadRoutine()
     {
         if (isReloading || currentMagAmmo == currentWeaponData.magCapacity || currentTotalAmmo <= 0) yield break;
