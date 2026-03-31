@@ -3,8 +3,7 @@ using UnityEngine;
 
 public class ActiveWeapon : MonoBehaviour
 {
-    [Header("Silah Verileri")]
-    [Tooltip("Sýrasýyla silahlarýn verileri (0: Pistol, 1: Machine Gun)")]
+   
     [SerializeField] WeaponSO[] weaponDatas;
 
     StarterAssetsInputs starterAssetsInputs;
@@ -20,6 +19,16 @@ public class ActiveWeapon : MonoBehaviour
 
     void Start()
     {
+      //silahlari oyunun basinda doldur
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            if (i < weaponDatas.Length)
+            {
+                Weapon w = transform.GetChild(i).GetComponent<Weapon>();
+                w.InitializeWeaponData(weaponDatas[i]);
+            }
+        }
+
         SilahiKusan(currentWeaponIndex);
     }
 
@@ -29,6 +38,15 @@ public class ActiveWeapon : MonoBehaviour
 
         HandleWeaponSwitch();
         HandleShoot();
+        HandleReload(); 
+    }
+
+    void HandleReload()
+    {
+        if (Input.GetKeyDown(KeyCode.R) && currentWeapon != null)
+        {
+            currentWeapon.TryReload();
+        }
     }
 
     void HandleWeaponSwitch()
@@ -93,12 +111,12 @@ public class ActiveWeapon : MonoBehaviour
     void HandleShoot()
     {
         if (!starterAssetsInputs.shoot) return;
+
         WeaponSO currentSO = weaponDatas[currentWeaponIndex];
 
         if (timesSinceLastShot > currentSO.fireRate)
         {
-            // SADECE EMÝR VERÝYORUZ. Animasyonu Weapon.cs oynatacak!
-            currentWeapon.Shoot(currentSO);
+            currentWeapon.Shoot();
             timesSinceLastShot = 0f;
         }
 

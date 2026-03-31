@@ -259,7 +259,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 3
-  kacAltin: 20
+  kacAltin: 40
   olumSuresi: 3
 --- !u!195 &3567342159431113110
 NavMeshAgent:

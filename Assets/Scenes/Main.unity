@@ -464,7 +464,7 @@ PrefabInstance:
       addedObject: {fileID: 1217266149}
     - targetCorrespondingSourceObject: {fileID: 9005220659476430823, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1217266154}
+      addedObject: {fileID: 1217266159}
   m_SourcePrefab: {fileID: 100100000, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
 --- !u!1 &301952651
 GameObject:
@@ -771,6 +771,108 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &368829101
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 368829102}
+  - component: {fileID: 368829104}
+  - component: {fileID: 368829103}
+  m_Layer: 0
+  m_Name: GameFeelManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &368829102
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368829101}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1024.3661, y: 842.2439, z: -357.20438}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1475455210}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &368829103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368829101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ImpulseDefinition:
+    m_ImpulseChannel: 1
+    m_ImpulseShape: 2
+    m_CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_ImpulseDuration: 0.1
+    m_ImpulseType: 0
+    m_DissipationRate: 0.25
+    m_RawSignal: {fileID: 0}
+    m_AmplitudeGain: 1
+    m_FrequencyGain: 1
+    m_RepeatMode: 0
+    m_Randomize: 1
+    m_TimeEnvelope:
+      m_AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_AttackTime: 0
+      m_SustainTime: 0.2
+      m_DecayTime: 0.7
+      m_ScaleWithImpact: 1
+      m_HoldForever: 0
+    m_ImpactRadius: 100
+    m_DirectionMode: 0
+    m_DissipationMode: 2
+    m_DissipationDistance: 100
+    m_PropagationSpeed: 343
+  m_DefaultVelocity: {x: 0, y: -0.02, z: -0.1}
+--- !u!114 &368829104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368829101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b11ad658179777428110b9dff4c51cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraTransform: {fileID: 730052695}
+  shakeDuration: 0.15
+  shake: 0.1
+  pauseDuration: 0.07
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1431,7 +1533,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dalgalar:
-  - {fileID: 11400000, guid: a5c1184e2f9b46a41b975b89b419445f, type: 2}
+  - {fileID: 11400000, guid: 4a353111201d4f746a3f027627b7b091, type: 2}
   - {fileID: 11400000, guid: 1bd7457d40467df4494c71aeb43d2f02, type: 2}
   spawnPoints:
   - {fileID: 654908153}
@@ -1439,8 +1541,7 @@ MonoBehaviour:
   - {fileID: 1542734985}
   - {fileID: 1068586981}
   - {fileID: 1487541061}
-  dalgaBilgiText: {fileID: 583313855}
-  sayacText: {fileID: 2127321704}
+  hazirlikSuresi: 60
 --- !u!4 &570597458
 Transform:
   m_ObjectHideFlags: 0
@@ -1952,6 +2053,8 @@ MonoBehaviour:
   gameOverPanel: {fileID: 1359262482}
   crosshairUI: {fileID: 1145634942}
   marketPanel: {fileID: 1483801680}
+  dalgaBilgiText: {fileID: 583313855}
+  sayacText: {fileID: 2127321704}
 --- !u!4 &692178155
 Transform:
   m_ObjectHideFlags: 0
@@ -3083,7 +3186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e48d447b58c11c745affc4659c9cf396, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1217266154
+--- !u!114 &1217266159
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3092,13 +3195,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 1217266143}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b11ad658179777428110b9dff4c51cc, type: 3}
+  m_Script: {fileID: 11500000, guid: 0c11265b855408d42af33d62691f5194, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cameraTransform: {fileID: 730052695}
-  shakeDuration: 0.1
-  shake: 0.09
-  pauseDuration: 0.05
+  m_ChannelMask: 1
+  m_Gain: 1
+  m_Use2DDistance: 0
+  m_UseLocalSpace: 1
+  m_ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    m_AmplitudeGain: 1
+    m_FrequencyGain: 1
+    m_Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1 &1224078650
 GameObject:
   m_ObjectHideFlags: 0
@@ -3681,6 +3790,7 @@ Transform:
   - {fileID: 435767609}
   - {fileID: 1539555304}
   - {fileID: 692178155}
+  - {fileID: 368829102}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1483801680
