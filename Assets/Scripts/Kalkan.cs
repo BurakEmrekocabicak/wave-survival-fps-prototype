@@ -5,59 +5,47 @@ public class Kalkan : MonoBehaviour
     [Header("Kalkan Ayarları")]
     public float maxKalkanCani = 50f;
     private float currentKalkanCani;
-
-    [Header("Fiziksel Kopma (Visual Swap)")]
-    [Tooltip("Assets klasöründeki Rigidbody'li Kalkan Prefab'ını buraya sürükle")]
     public GameObject fizikselKalkanPrefab;
     public float firlatmaGucu = 15f;
-
-    private void Start()
+    private void OnEnable()
     {
         currentKalkanCani = maxKalkanCani;
+        gameObject.SetActive(true);
     }
-
-    // Weapon.cs mermi vurduğunda burayı çağıracak
     public void KalkanHasarAl(float hasar, Vector3 mermiYonu)
     {
         currentKalkanCani -= hasar;
 
         if (currentKalkanCani <= 0)
         {
-            KalkaniKir(mermiYonu);
+            KalkaniFirlat(mermiYonu, 1f, 15f);
         }
     }
 
-    private void KalkaniKir(Vector3 vurusYonu)
-    {
-        gameObject.SetActive(false);
-        if (fizikselKalkanPrefab != null)
-        {
-            GameObject ucanKalkan = Instantiate(fizikselKalkanPrefab, transform.position, transform.rotation);
-            Rigidbody rb = ucanKalkan.GetComponent<Rigidbody>();
-            if (rb != null)
-            {
-                Vector3 firlatmaYonu = (vurusYonu + Vector3.up * 0.5f).normalized;
-                rb.AddForce(firlatmaYonu * firlatmaGucu, ForceMode.Impulse);
-                rb.AddTorque(Random.insideUnitSphere * 15f, ForceMode.Impulse);
-            }
-            Destroy(ucanKalkan, 4f);
-        }
-    }
     public void TekmeYedi(Vector3 tekmeYonu)
     {
+
+        KalkaniFirlat(tekmeYonu, 2.5f, 30f);
+    }
+    private void KalkaniFirlat(Vector3 yon, float gucCarpani, float donmeSiddeti)
+    {
         gameObject.SetActive(false);
 
         if (fizikselKalkanPrefab != null)
         {
-            GameObject ucanKalkan = Instantiate(fizikselKalkanPrefab, transform.position + (tekmeYonu * 0.5f), transform.rotation);
+            Vector3 spawnPos = transform.position + (yon * (gucCarpani > 1f ? 0.5f : 0f));
 
+            GameObject ucanKalkan = Instantiate(fizikselKalkanPrefab, spawnPos, transform.rotation);
             Rigidbody rb = ucanKalkan.GetComponent<Rigidbody>();
+
             if (rb != null)
             {
-                Vector3 firlatmaYonu = (tekmeYonu + Vector3.up * 0.5f).normalized;
-                rb.AddForce(firlatmaYonu * (firlatmaGucu * 2.5f), ForceMode.Impulse);
-                rb.AddTorque(Random.insideUnitSphere * 30f, ForceMode.Impulse);
+                Vector3 firlatmaYonu = (yon + Vector3.up * 0.5f).normalized;
+
+                rb.AddForce(firlatmaYonu * (firlatmaGucu * gucCarpani), ForceMode.Impulse);
+                rb.AddTorque(Random.insideUnitSphere * donmeSiddeti, ForceMode.Impulse);
             }
+
             Destroy(ucanKalkan, 4f);
         }
     }

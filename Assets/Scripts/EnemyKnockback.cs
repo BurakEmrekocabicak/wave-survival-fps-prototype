@@ -71,7 +71,7 @@ public class EnemyKnockback : MonoBehaviour
         {
             NavMeshHit hit;
             // Zombi havada veya duvarda kaldýysa onu en yakýn yürünebilir zemine güvenlice çeker
-            if (NavMesh.SamplePosition(transform.position, out hit, 2f, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(transform.position, out hit, 0.05f, NavMesh.AllAreas))
             {
                 transform.position = hit.position;
                 agent.enabled = true; // tekrar koþmaya baþlasýn

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8027012241305941543}
   - component: {fileID: 6212990763792197914}
   - component: {fileID: 5679752636008787613}
-  - component: {fileID: 6592028907665447481}
+  - component: {fileID: 2082675772222812642}
   m_Layer: 7
   m_Name: Shield
   m_TagString: Shield
@@ -109,7 +109,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.99999994, y: 1, z: 0.99999994}
   m_Center: {x: 0.0000019073485, y: 0, z: 0.0000019073485}
---- !u!114 &6592028907665447481
+--- !u!114 &2082675772222812642
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7d03acff782a57439ef47fabde2fd3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxKalkanCani: 9
+  maxKalkanCani: 50
   fizikselKalkanPrefab: {fileID: 4415004456536080553, guid: 2fe15b2e16cc5594891be13fcedfc827, type: 3}
   firlatmaGucu: 15
 --- !u!1001 &4030415650543564672

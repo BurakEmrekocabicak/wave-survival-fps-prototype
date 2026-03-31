@@ -1,20 +1,24 @@
 using StarterAssets;
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 
 public class PlayerMelee : MonoBehaviour
 {
+    [Header("Tekme Ayarlarý")]
     public float tekmeMenzili = 2.5f;
     public float tekmeBeklemeSuresi = 1f;
     public GameObject bacak;
-    private Animator kickAnimator;
 
+    private Animator kickAnimator;
     private float sonTekmeZamani = 0f;
     private StarterAssetsInputs input;
+    private Camera mainCam;
 
     private void Awake()
     {
         input = GetComponent<StarterAssetsInputs>();
+        mainCam = Camera.main;
+
         if (bacak != null)
         {
             kickAnimator = bacak.GetComponent<Animator>();
@@ -33,38 +37,44 @@ public class PlayerMelee : MonoBehaviour
     private void TekmeAtmayiDene()
     {
         sonTekmeZamani = Time.time;
-        Debug.Log("Sparta Tekmesi Atýldý!");
+        EventManager.OnTekmeAtildi?.Invoke();
+
         if (bacak != null && kickAnimator != null)
         {
             bacak.SetActive(true);
             kickAnimator.Play("Kick");
-            Invoke("HideKickVisual", 0.2f);
+            StopAllCoroutines();
+            StartCoroutine(HideKickVisualRoutine(0.2f));
         }
+
         RaycastHit hit;
-        if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, tekmeMenzili))
+        if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out hit, tekmeMenzili))
         {
             Kalkan kalkan = hit.collider.GetComponent<Kalkan>();
-
             if (kalkan != null)
             {
-                kalkan.TekmeYedi(Camera.main.transform.forward);
+                kalkan.TekmeYedi(mainCam.transform.forward);
                 Debug.Log("Kalkan parçalandý!");
+
+                EventManager.OnDusmanVuruldu?.Invoke();
                 return;
             }
-            EnemyKnockback zombiKnockback = hit.collider.GetComponent<EnemyKnockback>();
 
+            EnemyKnockback zombiKnockback = hit.collider.GetComponent<EnemyKnockback>();
             if (zombiKnockback != null)
             {
-                zombiKnockback.TekmeYedi(Camera.main.transform.forward);
+                zombiKnockback.TekmeYedi(mainCam.transform.forward);
                 Debug.Log("Zombi geriye fýrlatýldý ve sersemledi!");
+                EventManager.OnDusmanVuruldu?.Invoke();
             }
         }
     }
-    private void HideKickVisual()
+    private IEnumerator HideKickVisualRoutine(float delay)
     {
+        yield return new WaitForSeconds(delay);
         if (bacak != null)
         {
-            bacak.SetActive(false); 
+            bacak.SetActive(false);
         }
     }
 }

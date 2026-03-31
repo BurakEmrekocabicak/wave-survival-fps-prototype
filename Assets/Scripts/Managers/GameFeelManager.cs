@@ -1,30 +1,36 @@
 using UnityEngine;
 using System.Collections;
+using Cinemachine;
 
 public class GameFeelManager : MonoBehaviour
 {
-    [SerializeField] private Transform cameraTransform;  //Sarsma
+    [SerializeField] private Transform cameraTransform;
     [SerializeField] private float shakeDuration = 0.15f;
     [SerializeField] private float shake = 0.1f;
     [SerializeField] private float pauseDuration = 0.07f;
     private Vector3 originalCameraPos;
 
+    private CinemachineImpulseSource impulseSource;
+
     private void Awake()
     {
         if (cameraTransform == null) cameraTransform = Camera.main.transform;
         originalCameraPos = cameraTransform.localPosition;
+        impulseSource = GetComponent<CinemachineImpulseSource>();
     }
 
     private void OnEnable()
     {
         EventManager.OnAtesEdildi += TetikleCameraShake;
         EventManager.OnDusmanVuruldu += TetikleHitPause;
+        EventManager.OnTekmeAtildi += TetikleEkranSarsintisi;
     }
 
     private void OnDisable()
     {
         EventManager.OnAtesEdildi -= TetikleCameraShake;
         EventManager.OnDusmanVuruldu -= TetikleHitPause;
+        EventManager.OnTekmeAtildi -= TetikleEkranSarsintisi;
     }
 
     private void TetikleCameraShake()
@@ -72,5 +78,10 @@ public class GameFeelManager : MonoBehaviour
         Time.timeScale = 0f;
         yield return new WaitForSecondsRealtime(pauseDuration);
         Time.timeScale = 1f;
+    }
+
+    private void TetikleEkranSarsintisi()
+    {
+        if (impulseSource != null) impulseSource.GenerateImpulse(1f);
     }
 }

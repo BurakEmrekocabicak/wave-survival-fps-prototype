@@ -13,4 +13,11 @@ public static class EventManager
     public static Action<int> OnBaseCanDegisti;
     public static Action OnBaseYikildi;
     public static Action<bool> OnMarketDurumuDegisti;
+    public static Action OnTekmeAtildi;
+    public static Action OnHazirlikBasladi;
+    public static Action OnDalgaBasladi;
+    public static Action<int> OnMolaSayaciDegisti;
+    public static Action<int, int> OnDalgaDegisti;
+    public static Action<string> OnOzelSayacMesaji;
+
 }
