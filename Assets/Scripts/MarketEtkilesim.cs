@@ -23,7 +23,7 @@ public class MarketEtkilesim : MonoBehaviour
             if (hit.collider.CompareTag("Market"))
             {
                 marketAcikMi = true;
-                EventManager.OnMarketDurumuDegisti?.Invoke(true);
+                EventManager.Shop.OnMarketDurumuDegisti?.Invoke(true);
             }
         }
     }
@@ -31,6 +31,6 @@ public class MarketEtkilesim : MonoBehaviour
     void MarketiKapat()
     {
         marketAcikMi = false;
-        EventManager.OnMarketDurumuDegisti?.Invoke(false);
+        EventManager.Shop.OnMarketDurumuDegisti?.Invoke(false);
     }
 }

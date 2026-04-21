@@ -18,6 +18,11 @@ public class WeaponSO : ScriptableObject
     public float reloadTime = 1.5f;
 
 
+    [Header("Ses Ayarlarý")]
+    public string SilahSesi;
+
+
+
 
 
 

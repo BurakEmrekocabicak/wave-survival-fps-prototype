@@ -30,12 +30,12 @@ public class EconomyManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.OnDusmanOldu += ParaEkle;
+        EventManager.Combat.OnDusmanOldu += ParaEkle;
     }
 
     private void OnDisable()
     {
-        EventManager.OnDusmanOldu -= ParaEkle;
+        EventManager.Combat.OnDusmanOldu -= ParaEkle;
     }
 
 

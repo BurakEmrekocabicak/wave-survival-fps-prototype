@@ -24,7 +24,7 @@ public class Weapon : MonoBehaviour
     {
         if (isInitialized)
         {
-            EventManager.OnMermiDegisti?.Invoke(currentMagAmmo, currentTotalAmmo);
+            EventManager.Player.OnMermiDegisti?.Invoke(currentMagAmmo, currentTotalAmmo);
         }
         // Silah ele alýndýðý an, görsel modeli ZORLA "Idle" animasyonuna döndür.
         if (animator != null)
@@ -73,22 +73,23 @@ public class Weapon : MonoBehaviour
 
         if (currentMagAmmo <= 0)
         {
-            Debug.Log("Týk! Mermi bitti, R'ye basmalýsýn!");
+            Debug.Log("Mermi bitti, R'ye basmalýsýn!");
             return;
         }
 
         currentMagAmmo--;
-        EventManager.OnMermiDegisti?.Invoke(currentMagAmmo, currentTotalAmmo);
+        EventManager.Player.OnMermiDegisti?.Invoke(currentMagAmmo, currentTotalAmmo);
 
         if (muzzleFlash != null) muzzleFlash.Play();
         if (animator != null)
         {
             animator.ResetTrigger("AtesEt");
+           
             animator.SetTrigger("AtesEt");
         }
 
-        EventManager.OnAtesEdildi?.Invoke();
-
+        EventManager.Player.OnAtesEdildi?.Invoke();
+        AudioManager.Instance.Cal2D(currentWeaponData.SilahSesi);
         RaycastHit hit;
         if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out hit, Mathf.Infinity))
         {
@@ -115,7 +116,7 @@ public class Weapon : MonoBehaviour
                 if (enemy != null)
                 {
                     enemy.TakeDamage(currentWeaponData.damage);
-                    EventManager.OnDusmanVuruldu?.Invoke();
+                    EventManager.Combat.OnDusmanVuruldu?.Invoke();
                 }
             }
         }
@@ -124,7 +125,7 @@ public class Weapon : MonoBehaviour
     public IEnumerator ReloadRoutine()
     {
         isReloading = true;
-        EventManager.OnReloadBasladi?.Invoke();
+        EventManager.Player.OnReloadBasladi?.Invoke();
 
         yield return new WaitForSeconds(currentWeaponData.reloadTime);
 
@@ -142,6 +143,6 @@ public class Weapon : MonoBehaviour
         }
 
         isReloading = false;
-        EventManager.OnMermiDegisti?.Invoke(currentMagAmmo, currentTotalAmmo);
+        EventManager.Player.OnMermiDegisti?.Invoke(currentMagAmmo, currentTotalAmmo);
     }
 }

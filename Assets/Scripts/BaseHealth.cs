@@ -6,7 +6,7 @@ public class BaseHealth : MonoBehaviour
 
     private void Start()
     {
-        EventManager.OnBaseCanDegisti?.Invoke(baseHealth);
+        EventManager.Wave.OnBaseCanDegisti?.Invoke(baseHealth);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -16,8 +16,8 @@ public class BaseHealth : MonoBehaviour
         if (other.gameObject.CompareTag("Enemy"))
         {
             baseHealth--;
-            EventManager.OnDusmanHavuzaDondu?.Invoke(other.gameObject);
-            EventManager.OnBaseCanDegisti?.Invoke(baseHealth);
+            EventManager.Combat.OnDusmanHavuzaDondu?.Invoke(other.gameObject);
+            EventManager.Wave.OnBaseCanDegisti?.Invoke(baseHealth);
             //EventManager.OnBaseHasarAldi?.Invoke();
 
             if (baseHealth <= 0)
@@ -29,7 +29,7 @@ public class BaseHealth : MonoBehaviour
 
     void GameOver()
     {
-        EventManager.OnBaseYikildi?.Invoke();
+        EventManager.Wave.OnBaseYikildi?.Invoke();
         gameObject.SetActive(false);
     }
 }

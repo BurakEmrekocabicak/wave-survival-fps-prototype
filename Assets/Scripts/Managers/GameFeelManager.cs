@@ -21,16 +21,16 @@ public class GameFeelManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.OnAtesEdildi += TetikleCameraShake;
-        EventManager.OnDusmanVuruldu += TetikleHitPause;
-        EventManager.OnTekmeAtildi += TetikleEkranSarsintisi;
+        EventManager.Player.OnAtesEdildi += TetikleCameraShake;
+        EventManager.Combat.OnDusmanVuruldu += TetikleHitPause;
+        EventManager.Combat.OnTekmeAtildi += TetikleEkranSarsintisi;
     }
 
     private void OnDisable()
     {
-        EventManager.OnAtesEdildi -= TetikleCameraShake;
-        EventManager.OnDusmanVuruldu -= TetikleHitPause;
-        EventManager.OnTekmeAtildi -= TetikleEkranSarsintisi;
+        EventManager.Player.OnAtesEdildi -= TetikleCameraShake;
+        EventManager.Combat.OnDusmanVuruldu -= TetikleHitPause;
+        EventManager.Combat.OnTekmeAtildi -= TetikleEkranSarsintisi;
     }
 
     private void TetikleCameraShake()

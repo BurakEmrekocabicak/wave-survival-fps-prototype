@@ -16,22 +16,22 @@ public class UIManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.OnBaseCanDegisti += UpdateBaseHealthUI;
-        EventManager.OnBaseYikildi += ShowGameOverScreen;
-        EventManager.OnMarketDurumuDegisti += ToggleMarketUI;
-        EventManager.OnDalgaDegisti += UpdateDalgaUI;
-        EventManager.OnMolaSayaciDegisti += UpdateSayacUI;
-        EventManager.OnOzelSayacMesaji += GosterOzelMesaj;
+        EventManager.Wave.OnBaseCanDegisti += UpdateBaseHealthUI;
+        EventManager.Wave.OnBaseYikildi += ShowGameOverScreen;
+        EventManager.Shop.OnMarketDurumuDegisti += ToggleMarketUI;
+        EventManager.Wave.OnDalgaDegisti += UpdateDalgaUI;
+        EventManager.Wave.OnMolaSayaciDegisti += UpdateSayacUI;
+        EventManager.Wave.OnOzelSayacMesaji += GosterOzelMesaj;
     }
 
     private void OnDisable()
     {
-        EventManager.OnBaseCanDegisti -= UpdateBaseHealthUI;
-        EventManager.OnBaseYikildi -= ShowGameOverScreen;
-        EventManager.OnMarketDurumuDegisti -= ToggleMarketUI;
-        EventManager.OnDalgaDegisti -= UpdateDalgaUI;
-        EventManager.OnMolaSayaciDegisti -= UpdateSayacUI;
-        EventManager.OnOzelSayacMesaji -= GosterOzelMesaj;
+        EventManager.Wave.OnBaseCanDegisti -= UpdateBaseHealthUI;
+        EventManager.Wave.OnBaseYikildi -= ShowGameOverScreen;
+        EventManager.Shop.OnMarketDurumuDegisti -= ToggleMarketUI;
+        EventManager.Wave.OnDalgaDegisti -= UpdateDalgaUI;
+        EventManager.Wave.OnMolaSayaciDegisti -= UpdateSayacUI;
+        EventManager.Wave.OnOzelSayacMesaji -= GosterOzelMesaj;
     }
 
     private void Start()

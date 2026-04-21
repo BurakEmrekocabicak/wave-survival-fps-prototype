@@ -24,3 +24,4 @@ MonoBehaviour:
   magCapacity: 12
   maxTotalAmmo: 36
   reloadTime: 1.2
+  SilahSesi: PistolSesi

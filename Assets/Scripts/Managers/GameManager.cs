@@ -39,12 +39,12 @@ public class GameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.OnBaseYikildi += OyunuKaybet;
+        EventManager.Wave.OnBaseYikildi += OyunuKaybet;
     }
 
     private void OnDisable()
     {
-        EventManager.OnBaseYikildi -= OyunuKaybet;
+        EventManager.Wave.OnBaseYikildi -= OyunuKaybet;
     }
     private void OyunuKaybet()
     {

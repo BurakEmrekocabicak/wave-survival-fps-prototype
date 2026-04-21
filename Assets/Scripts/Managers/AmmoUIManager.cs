@@ -7,14 +7,14 @@ public class AmmoUIManager : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.OnMermiDegisti += UpdateAmmoText;
-        EventManager.OnReloadBasladi += ShowReloadingText;
+        EventManager.Player.OnMermiDegisti += UpdateAmmoText;
+        EventManager.Player.OnReloadBasladi += ShowReloadingText;
     }
 
     private void OnDisable()
     {
-        EventManager.OnMermiDegisti -= UpdateAmmoText;
-        EventManager.OnReloadBasladi -= ShowReloadingText;
+        EventManager.Player.OnMermiDegisti -= UpdateAmmoText;
+        EventManager.Player.OnReloadBasladi -= ShowReloadingText;
     }
     private void UpdateAmmoText(int currentMag, int totalAmmo)
     {

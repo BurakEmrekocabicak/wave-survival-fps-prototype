@@ -7,14 +7,14 @@ public class PlayerStateController : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.OnBaseYikildi += OyunBitinceTamamenKapat;
-        EventManager.OnMarketDurumuDegisti += MarketDurumunaGoreAyarla;
+        EventManager.Wave.OnBaseYikildi += OyunBitinceTamamenKapat;
+        EventManager.Shop.OnMarketDurumuDegisti += MarketDurumunaGoreAyarla;
     }
 
     private void OnDisable()
     {
-        EventManager.OnBaseYikildi -= OyunBitinceTamamenKapat;
-        EventManager.OnMarketDurumuDegisti -= MarketDurumunaGoreAyarla;
+        EventManager.Wave.OnBaseYikildi -= OyunBitinceTamamenKapat;
+        EventManager.Shop.OnMarketDurumuDegisti -= MarketDurumunaGoreAyarla;
     }
     private void MarketDurumunaGoreAyarla(bool marketAcikMi)
     {

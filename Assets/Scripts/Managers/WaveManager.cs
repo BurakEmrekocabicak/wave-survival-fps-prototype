@@ -24,8 +24,8 @@ public class WaveManager : MonoBehaviour
     private Dictionary<string, Queue<GameObject>> gercekHavuz = new Dictionary<string, Queue<GameObject>>();
 
     private void Awake() { if (Instance == null) Instance = this; else Destroy(gameObject); }
-    private void OnEnable() { EventManager.OnDusmanHavuzaDondu += DusmanOldu; }
-    private void OnDisable() { EventManager.OnDusmanHavuzaDondu -= DusmanOldu; }
+    private void OnEnable() { EventManager.Combat.OnDusmanHavuzaDondu += DusmanOldu; }
+    private void OnDisable() { EventManager.Combat.OnDusmanHavuzaDondu -= DusmanOldu; }
 
     private void Start()
     {
@@ -44,7 +44,7 @@ public class WaveManager : MonoBehaviour
                 suAnkiDalga++;
 
                 if (suAnkiDalga <= dalgalar.Length) HazirlikBaslat();
-                else EventManager.OnOzelSayacMesaji?.Invoke("LEVEL COMPLETE!");
+                else EventManager.Wave.OnOzelSayacMesaji?.Invoke("LEVEL COMPLETE!");
             }
             return;
         }
@@ -58,7 +58,7 @@ public class WaveManager : MonoBehaviour
         mevcutSayac = hazirlikSuresi;
         sonGuncellenenSaniye = -1;
 
-        EventManager.OnHazirlikBasladi?.Invoke();
+        EventManager.Wave.OnHazirlikBasladi?.Invoke();
     }
 
     private void MolaSayaciniYonet()
@@ -68,7 +68,7 @@ public class WaveManager : MonoBehaviour
 
         if (saniye != sonGuncellenenSaniye)
         {
-            EventManager.OnMolaSayaciDegisti?.Invoke(saniye);
+            EventManager.Wave.OnMolaSayaciDegisti?.Invoke(saniye);
             sonGuncellenenSaniye = saniye;
         }
 
@@ -82,8 +82,8 @@ public class WaveManager : MonoBehaviour
     {
         hazirlikEvresindeMi = false;
 
-        EventManager.OnOzelSayacMesaji?.Invoke("");
-        EventManager.OnDalgaBasladi?.Invoke();
+        EventManager.Wave.OnOzelSayacMesaji?.Invoke("");
+        EventManager.Wave.OnDalgaBasladi?.Invoke();
 
         StartCoroutine(DalgaBaslatCoroutine());
     }
@@ -91,7 +91,7 @@ public class WaveManager : MonoBehaviour
     IEnumerator DalgaBaslatCoroutine()
     {
         dalgaDevamEdiyor = true;
-        EventManager.OnDalgaDegisti?.Invoke(suAnkiDalga, dalgalar.Length);
+        EventManager.Wave.OnDalgaDegisti?.Invoke(suAnkiDalga, dalgalar.Length);
 
         WaveSettings aktifDalga = dalgalar[suAnkiDalga - 1];
         kalanDusmanSayisi = aktifDalga.GetTotalEnemyCount();

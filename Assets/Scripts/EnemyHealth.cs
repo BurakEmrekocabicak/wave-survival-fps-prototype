@@ -39,8 +39,8 @@ public class EnemyHealth : MonoBehaviour
     }
 
     public void TakeDamage(float damage)
-    {
-      
+    {  
+      AudioManager.Instance.Cal3D("ZombiHit", transform.position);
         if (isDead) return;
 
         health -= damage;
@@ -69,7 +69,7 @@ public class EnemyHealth : MonoBehaviour
         {
             robotBeyni.enabled = false;
         }
-        EventManager.OnDusmanOldu?.Invoke(kacAltin);
+        EventManager.Combat.OnDusmanOldu?.Invoke(kacAltin);
         StartCoroutine(YokOlmayiBekle());
     }
 
@@ -78,7 +78,7 @@ public class EnemyHealth : MonoBehaviour
         yield return new WaitForSeconds(olumSuresi);
         // Süre dolduktan sonra WaveManager'a haber ver ve sahneden kaldýr
         // WaveManager.Instance.DusmanOldu(gameObject);
-        EventManager.OnDusmanHavuzaDondu?.Invoke(gameObject);
+        EventManager.Combat.OnDusmanHavuzaDondu?.Invoke(gameObject);
 
     }
 

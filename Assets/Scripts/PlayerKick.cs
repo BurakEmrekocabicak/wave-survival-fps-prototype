@@ -37,7 +37,7 @@ public class PlayerMelee : MonoBehaviour
     private void TekmeAtmayiDene()
     {
         sonTekmeZamani = Time.time;
-        EventManager.OnTekmeAtildi?.Invoke();
+        EventManager.Combat.OnTekmeAtildi?.Invoke();
 
         if (bacak != null && kickAnimator != null)
         {
@@ -56,7 +56,7 @@ public class PlayerMelee : MonoBehaviour
                 kalkan.TekmeYedi(mainCam.transform.forward);
                 Debug.Log("Kalkan parçalandý!");
 
-                EventManager.OnDusmanVuruldu?.Invoke();
+                EventManager.Combat.OnDusmanVuruldu?.Invoke();
                 return;
             }
 
@@ -65,7 +65,7 @@ public class PlayerMelee : MonoBehaviour
             {
                 zombiKnockback.TekmeYedi(mainCam.transform.forward);
                 Debug.Log("Zombi geriye fýrlatýldý ve sersemledi!");
-                EventManager.OnDusmanVuruldu?.Invoke();
+                EventManager.Combat.OnDusmanVuruldu?.Invoke();
             }
         }
     }
