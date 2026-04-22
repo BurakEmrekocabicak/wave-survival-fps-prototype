@@ -12,19 +12,27 @@ public class MarketButton : MonoBehaviour
 
     private WeaponSO silahVerisi;
 
-    // ShopManager bu fonksiyonu çaðýrýp silahýn bilgilerini gönderecek
-    public void KurulumYap(WeaponSO veri)
+    private void OnEnable()
+    {
+        EventManager.Player.OnSilahSatinAlindi += MarketArayuzunuGuncelle;
+    }
+
+    private void OnDisable()
+    {
+        EventManager.Player.OnSilahSatinAlindi -= MarketArayuzunuGuncelle;
+    }
+    public void KurulumYap(WeaponSO veri, bool sahipMi)
     {
         silahVerisi = veri;
         silahIkonu.sprite = veri.weaponIcon;
         isimYazisi.text = veri.weaponName;
 
-        DurumuGuncelle();
+        DurumuGuncelle(sahipMi);
     }
 
-    public void DurumuGuncelle()
+    public void DurumuGuncelle(bool sahipMi)
     {
-        if (silahVerisi.isUnlocked)
+        if (sahipMi)
         {
             fiyatYazisi.text = "SAHÝPSÝN";
             satinAlButonu.interactable = false;
@@ -35,19 +43,30 @@ public class MarketButton : MonoBehaviour
             satinAlButonu.interactable = true;
         }
     }
-    public void SatinAlTiklandi()  //OnClick baglanacak
-    {
-        if (EconomyManager.Instance.guncelPara >= silahVerisi.price && !silahVerisi.isUnlocked)
-        {
-            EconomyManager.Instance.ParaHarca(silahVerisi.price);
-            silahVerisi.isUnlocked = true;
 
-            DurumuGuncelle();
-            Debug.Log(silahVerisi.weaponName + " satýn alýndý!");
+    private void MarketArayuzunuGuncelle(WeaponSO alinanSilah)
+    {
+        if (alinanSilah == silahVerisi)
+        {
+            DurumuGuncelle(true);
+        }
+    }
+
+    // OnClick'e baðlanacak fonksiyon
+    public void SatinAlTiklandi()
+    {
+        if (EconomyManager.Instance.guncelPara >= silahVerisi.price)
+        {
+  
+            EconomyManager.Instance.ParaHarca(silahVerisi.price);
+            EventManager.Player.OnSilahSatinAlindi?.Invoke(silahVerisi);
+
+            //ses çalma
+            // AudioManager.Instance.Cal2D("KasaSesi");
         }
         else
         {
-            Debug.Log("Para yetersiz veya zaten sende var!");
+            Debug.LogWarning("Para yetersiz!");
         }
     }
 }

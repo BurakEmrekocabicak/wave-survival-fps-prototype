@@ -16,6 +16,7 @@ public static class EventManager
         public static Action<int, int> OnMermiDegisti;
         public static Action OnReloadBasladi;
         public static Action<int> OnSilahSecildi;
+        public static Action<WeaponSO> OnSilahSatinAlindi;
     }
     public static class Wave
     {

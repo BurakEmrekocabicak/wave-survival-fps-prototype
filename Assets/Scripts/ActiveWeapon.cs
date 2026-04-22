@@ -3,42 +3,55 @@ using UnityEngine;
 
 public class ActiveWeapon : MonoBehaviour
 {
-   
-    [SerializeField] WeaponSO[] weaponDatas;
+    //[SerializeField] WeaponSO[] weaponDatas;
+
+    [Header("Merkez Veritabaný")]
+    public SilahVeritabaniSO veritabani;
 
     StarterAssetsInputs starterAssetsInputs;
     Weapon currentWeapon;
     float timesSinceLastShot = 0f;
-
     int currentWeaponIndex = 0;
+    bool isWeaponActive = true;
 
     private void Awake()
     {
         starterAssetsInputs = GetComponentInParent<StarterAssetsInputs>();
     }
 
+    private void OnEnable()
+    {
+        EventManager.Player.OnSilahSecildi += SilahiKusan;
+        EventManager.Shop.OnTuzakSecildi += TuzakKusanildigindaSilahiGizle;
+    }
+
+    private void OnDisable()
+    {
+        EventManager.Player.OnSilahSecildi -= SilahiKusan;
+        EventManager.Shop.OnTuzakSecildi -= TuzakKusanildigindaSilahiGizle;
+    }
+
     void Start()
     {
-      //silahlari oyunun basinda doldur
+        // Silahlarý artýk merkez veritabanýndan dolduruyoz
         for (int i = 0; i < transform.childCount; i++)
         {
-            if (i < weaponDatas.Length)
+            if (i < veritabani.tumSilahlar.Length)
             {
                 Weapon w = transform.GetChild(i).GetComponent<Weapon>();
-                w.InitializeWeaponData(weaponDatas[i]);
+                w.InitializeWeaponData(veritabani.tumSilahlar[i]);
             }
         }
-
-        SilahiKusan(currentWeaponIndex);
     }
 
     void Update()
     {
+        if (!isWeaponActive) return;
+
         timesSinceLastShot += Time.deltaTime;
 
-        HandleWeaponSwitch();
         HandleShoot();
-        HandleReload(); 
+        HandleReload();
     }
 
     void HandleReload()
@@ -49,56 +62,22 @@ public class ActiveWeapon : MonoBehaviour
         }
     }
 
-    void HandleWeaponSwitch()
+    void SilahiKusan(int index)
     {
-        int previousSelected = currentWeaponIndex;
+        isWeaponActive = true;
+        currentWeaponIndex = index;
 
-        if (Input.GetAxis("Mouse ScrollWheel") > 0f) SonrakiAcikSilahaGec();
-        else if (Input.GetAxis("Mouse ScrollWheel") < 0f) OncekiAcikSilahaGec();
-
-        for (int i = 0; i < weaponDatas.Length; i++)
+        if (currentWeapon != null)
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1 + i))
+            Animator anim = currentWeapon.GetComponentInChildren<Animator>();
+            if (anim != null)
             {
-                if (i < transform.childCount && weaponDatas[i].isUnlocked)
-                {
-                    currentWeaponIndex = i;
-                }
+                anim.ResetTrigger("AtesEt");
+                anim.ResetTrigger("Reload");
+                anim.Play("Idle", 0, 0f);
             }
         }
 
-        if (previousSelected != currentWeaponIndex)
-        {
-            SilahiKusan(currentWeaponIndex);
-        }
-    }
-
-    void SonrakiAcikSilahaGec()
-    {
-        int denemeSayisi = 0;
-        do
-        {
-            currentWeaponIndex++;
-            if (currentWeaponIndex >= weaponDatas.Length) currentWeaponIndex = 0;
-            denemeSayisi++;
-        }
-        while (!weaponDatas[currentWeaponIndex].isUnlocked && denemeSayisi < weaponDatas.Length);
-    }
-
-    void OncekiAcikSilahaGec()
-    {
-        int denemeSayisi = 0;
-        do
-        {
-            currentWeaponIndex--;
-            if (currentWeaponIndex < 0) currentWeaponIndex = weaponDatas.Length - 1;
-            denemeSayisi++;
-        }
-        while (!weaponDatas[currentWeaponIndex].isUnlocked && denemeSayisi < weaponDatas.Length);
-    }
-
-    void SilahiKusan(int index)
-    {
         for (int i = 0; i < transform.childCount; i++)
         {
             transform.GetChild(i).gameObject.SetActive(i == index);
@@ -108,11 +87,21 @@ public class ActiveWeapon : MonoBehaviour
         timesSinceLastShot = 0f;
     }
 
+    void TuzakKusanildigindaSilahiGizle(TrapSO trap, int miktar)
+    {
+        isWeaponActive = false;
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).gameObject.SetActive(false);
+        }
+    }
+
     void HandleShoot()
     {
-        if (!starterAssetsInputs.shoot) return;
+        if (currentWeapon == null || veritabani == null || veritabani.tumSilahlar.Length == 0) return;
 
-        WeaponSO currentSO = weaponDatas[currentWeaponIndex];
+        if (!starterAssetsInputs.shoot) return;
+        WeaponSO currentSO = veritabani.tumSilahlar[currentWeaponIndex];
 
         if (timesSinceLastShot > currentSO.fireRate)
         {

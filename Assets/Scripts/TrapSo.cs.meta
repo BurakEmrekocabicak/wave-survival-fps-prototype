@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: e2840095a518a6a49a810cdcba90b1d8
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - tuzakPrefab: {instanceID: 0}
+  - hologramPrefab: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

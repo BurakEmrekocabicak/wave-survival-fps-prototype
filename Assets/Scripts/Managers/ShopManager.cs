@@ -3,10 +3,12 @@ using System.Collections.Generic;
 
 public class ShopManager : MonoBehaviour
 {
-    [Header("Market Ayarlarý")]
-    public List<WeaponSO> tumSilahlar;
-    public GameObject satirPrefab; 
-    public Transform marketPaneli;   
+    [Header("Merkez Veritabaný")]
+    public SilahVeritabaniSO veritabani;
+
+
+    public GameObject satirPrefab;
+    public Transform marketPaneli;
 
     void Start()
     {
@@ -19,15 +21,13 @@ public class ShopManager : MonoBehaviour
         {
             Destroy(cocuk.gameObject);
         }
-
-        // Listemizdeki her silah için panele bir satýr ekliyor
-        foreach (WeaponSO silah in tumSilahlar)
+        for (int i = 0; i < veritabani.tumSilahlar.Length; i++)
         {
-            //prefabþ kopyala
+            WeaponSO silah = veritabani.tumSilahlar[i];
+            bool oyuncuBuSilahaSahipMi = InventoryManager.Instance.acilanSilahKilitleri.Contains(i);
             GameObject yeniSatir = Instantiate(satirPrefab, marketPaneli);
-
             MarketButton butonScripti = yeniSatir.GetComponent<MarketButton>();
-            butonScripti.KurulumYap(silah);
+            butonScripti.KurulumYap(silah, oyuncuBuSilahaSahipMi);
         }
     }
 }

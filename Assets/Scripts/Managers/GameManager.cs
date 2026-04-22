@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,8 +6,6 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
     public OyunDurumu anlikDurum;
 
-    [Header("Sýfýrlanacak Silahlar")]
-    public List<WeaponSO> tumSilahlarListesi; 
     private void Awake()
     {
         if (Instance == null)
@@ -19,16 +16,6 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
             return;
-        }
-
-        if (tumSilahlarListesi.Count > 0)                         //burasi degistirilecek simdilik boyle
-        {
-            foreach (WeaponSO weapon in tumSilahlarListesi)
-            {
-                weapon.isUnlocked = false;
-            }
-
-            tumSilahlarListesi[0].isUnlocked = true;
         }
     }
 
@@ -46,6 +33,7 @@ public class GameManager : MonoBehaviour
     {
         EventManager.Wave.OnBaseYikildi -= OyunuKaybet;
     }
+
     private void OyunuKaybet()
     {
         DurumDegistir(OyunDurumu.Kaybedildi);
@@ -67,5 +55,6 @@ public class GameManager : MonoBehaviour
                 Time.timeScale = 0;
                 break;
         }
+
     }
 }
