@@ -260,6 +260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 3
   kacAltin: 40
+  zombiKalkani: {fileID: 2082675772222812642}
   olumSuresi: 3
 --- !u!195 &3567342159431113110
 NavMeshAgent:

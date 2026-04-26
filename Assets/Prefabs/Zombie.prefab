@@ -73,8 +73,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9100000, guid: b52c538eea36ab844b0ea793b2deff00, type: 2}
     - target: {fileID: 5866666021909216657, guid: 4f748dff56d142d4d906763ed4fe3997, type: 3}
-      propertyPath: m_ApplyRootMotion
+      propertyPath: m_UpdateMode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 4f748dff56d142d4d906763ed4fe3997, type: 3}
+      propertyPath: m_AnimatePhysics
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 4f748dff56d142d4d906763ed4fe3997, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -133,6 +141,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 3
   kacAltin: 50
+  zombiKalkani: {fileID: 0}
   olumSuresi: 3
 --- !u!195 &3567342159431113110
 NavMeshAgent:
@@ -144,16 +153,16 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.7
-  m_Speed: 3
-  m_Acceleration: 8
+  m_Speed: 1.6
+  m_Acceleration: 4
   avoidancePriority: 50
-  m_AngularSpeed: 120
+  m_AngularSpeed: 80
   m_StoppingDistance: 2
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 6
-  m_BaseOffset: -0.01
+  m_Height: 5.9
+  m_BaseOffset: -0.2
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!136 &4907209937437263378
@@ -176,9 +185,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.4999998
-  m_Height: 7.1820774
+  m_Height: 7.0756264
   m_Direction: 1
-  m_Center: {x: 0.00000019451241, y: 3.4298086, z: 0}
+  m_Center: {x: 0.00000019451241, y: 3.4830341, z: 0}
 --- !u!54 &8898162718986690313
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -202,9 +211,9 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!114 &-7707588958723886879
 MonoBehaviour:

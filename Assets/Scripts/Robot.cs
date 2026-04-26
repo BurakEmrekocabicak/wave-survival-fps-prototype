@@ -21,8 +21,8 @@ public class Robot : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         farketmeMesafesiKaresi = farketmeMesafesi * farketmeMesafesi;
 
-                                                                         /* Player ve Base objelerini havuzda her doðuþta
-                                                                          aramak yerine Awake içinde 1 kere arayýp hafýzaya alýnýyor*/
+        /* Player ve Base objelerini havuzda her doðuþta
+           aramak yerine Awake içinde 1 kere arayýp hafýzaya alýnýyor*/
         player = FindFirstObjectByType<FirstPersonController>();
         BaseHealth bulunanUs = FindFirstObjectByType<BaseHealth>();
         if (bulunanUs != null) baseKonumu = bulunanUs.transform;
@@ -40,8 +40,8 @@ public class Robot : MonoBehaviour
 
     private void OnDisable()
     {
-                                                /*düþman havuza atýldýðýnda (veya öldüðünde)
-                                                // döngüyü tamamen durdur ve NavMesh hesaplamalarýný kapa*/
+        /*düþman havuza atýldýðýnda (veya öldüðünde)
+        döngüyü tamamen durdur ve NavMesh hesaplamalarýný kapa*/
         StopAllCoroutines();
         if (agent != null) agent.enabled = false;
     }
@@ -72,6 +72,7 @@ public class Robot : MonoBehaviour
             yield return new WaitForSeconds(delay);
         }
     }
+
     private void HedefBelirle(Vector3 hedefPozisyon)
     {
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)

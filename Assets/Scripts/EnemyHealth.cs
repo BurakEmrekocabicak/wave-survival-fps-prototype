@@ -8,7 +8,7 @@ public class EnemyHealth : MonoBehaviour
 
     [SerializeField] float health;
     [SerializeField] int kacAltin = 20;
-
+    public Kalkan zombiKalkani;
     [SerializeField] float olumSuresi = 1.5f;
 
     Animator anim;
@@ -53,14 +53,15 @@ public class EnemyHealth : MonoBehaviour
 
     void Die()
     {
-        isDead = true; 
-
+        isDead = true;
+        GetComponentInChildren<Animator>().applyRootMotion = true;
         if (anim != null)
         {
             anim.SetTrigger("Dying");
         }
 
-      gameObject.GetComponent<Collider>().enabled = false;
+        gameObject.GetComponent<Collider>().enabled = false;
+        GetComponent<UnityEngine.AI.NavMeshAgent>().enabled = false;
 
         if (collider != null) collider.enabled = false;
 
@@ -69,6 +70,13 @@ public class EnemyHealth : MonoBehaviour
         {
             robotBeyni.enabled = false;
         }
+
+        if (zombiKalkani != null)
+        {
+            zombiKalkani.ZombiOluKalkaniDusur();
+        }
+    
+  
         EventManager.Combat.OnDusmanOldu?.Invoke(kacAltin);
         StartCoroutine(YokOlmayiBekle());
     }
