@@ -83,6 +83,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 14005ed02fe88de4e99cbe1dcccfdd54, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1531446082479201758}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 14005ed02fe88de4e99cbe1dcccfdd54, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3043698549290856326}
     - targetCorrespondingSourceObject: {fileID: 6905609870639353253, guid: 14005ed02fe88de4e99cbe1dcccfdd54, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5931787465601398990}
@@ -134,9 +137,24 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 9.108968, y: 0.6367329, z: 9.896553}
   m_Center: {x: 0.24477829, y: -0.18163346, z: -0.032571606}
+--- !u!114 &3043698549290856326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4700488685375434645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c347f88e44d3d0144b3488b31cedf3be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hasarMiktari: 1
+  hasarGecikmesi: 0.2
+  beklemeSuresi: 1.5
