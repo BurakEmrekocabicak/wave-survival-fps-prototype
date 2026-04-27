@@ -156,5 +156,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hasarMiktari: 1
-  hasarGecikmesi: 0.2
-  beklemeSuresi: 1.5
+  hasarGecikmesi: 0
+  beklemeSuresi: 1
