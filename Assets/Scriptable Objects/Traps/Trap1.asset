@@ -16,4 +16,4 @@ MonoBehaviour:
   fiyat: 0
   tuzakPrefab: {fileID: 4700488685375434645, guid: b8182cdd8551a9043b25c565c1694c13, type: 3}
   hologramPrefab: {fileID: 4700488685375434645, guid: 22321bd64c73a324c9d26554ad509dd7, type: 3}
-  tuzakYarimBoyut: {x: 1, y: 1, z: 1}
+  tuzakYarimBoyut: {x: 0.49, y: 0.49, z: 0.49}

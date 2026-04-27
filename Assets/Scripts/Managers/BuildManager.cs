@@ -1,21 +1,32 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class BuildManager : MonoBehaviour
 {
     public static BuildManager Instance;
 
-    [Header("Ýnþaat Ayarlarý")]
+    [Header("Fizik & Katman Ayarlarý")]
     public LayerMask zeminKatmani; 
-    public float maksimumMenzil = 10f;
+    public float maksimumMenzil = 15f;
+
+    [Header("Görsel Geri Bildirim")]
+    public Material gecerliMateryal; 
+    public Material gecersizMateryal;
 
     private bool insaatModuAktif = false;
     private TrapSO seciliTuzak;
     private GameObject aktifHologram;
+    private List<MeshRenderer> hologramRendererleri = new List<MeshRenderer>();
+
+    private ZeminPlakasi bakilanPlaka;
+    private bool kurulumGecerliMi = false;
+    private Camera mainCamera;
 
     private void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
+        mainCamera = Camera.main;
     }
 
     private void OnEnable()
@@ -34,7 +45,7 @@ public class BuildManager : MonoBehaviour
     {
         if (!insaatModuAktif || seciliTuzak == null || aktifHologram == null) return;
 
-        HologramiHareketEttir();
+        HologramiHareketEttirVeKontrolEt();
     }
 
     private void InsaatModunuAc(TrapSO tuzak, int miktar)
@@ -43,7 +54,11 @@ public class BuildManager : MonoBehaviour
         seciliTuzak = tuzak;
 
         if (aktifHologram != null) Destroy(aktifHologram);
+
         aktifHologram = Instantiate(tuzak.hologramPrefab);
+
+        hologramRendererleri.Clear();
+        hologramRendererleri.AddRange(aktifHologram.GetComponentsInChildren<MeshRenderer>());
     }
 
     private void InsaatModunuKapat(int silahIndex)
@@ -54,30 +69,62 @@ public class BuildManager : MonoBehaviour
         if (aktifHologram != null) Destroy(aktifHologram);
     }
 
-    private void HologramiHareketEttir()
+    private void HologramiHareketEttirVeKontrolEt()
     {
-        Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0));
+        Ray ray = mainCamera.ScreenPointToRay(new Vector3(Screen.width / 2, Screen.height / 2, 0));
         RaycastHit hit;
 
         if (Physics.Raycast(ray, out hit, maksimumMenzil, zeminKatmani))
         {
-            aktifHologram.SetActive(true);
-            aktifHologram.transform.position = hit.point;
 
-            if (Input.GetMouseButtonDown(0))
+            bakilanPlaka = hit.collider.GetComponent<ZeminPlakasi>();
+
+            if (bakilanPlaka != null)
             {
-                TuzagiInsaEt(hit.point, hit.normal);
+                aktifHologram.SetActive(true);
+
+        
+                aktifHologram.transform.position = bakilanPlaka.TuzakKurulmaNoktasi();
+
+                kurulumGecerliMi = !bakilanPlaka.doluMu;
+
+
+                HologramRenginiGuncelle(kurulumGecerliMi);
+
+
+                if (kurulumGecerliMi && Input.GetMouseButtonDown(0))
+                {
+                    TuzagiInsaEt(bakilanPlaka);
+                }
             }
         }
         else
         {
             aktifHologram.SetActive(false);
+            kurulumGecerliMi = false;
+            bakilanPlaka = null;
         }
     }
 
-    private void TuzagiInsaEt(Vector3 pozisyon, Vector3 yuzeyNormali)
+    private void HologramRenginiGuncelle(bool gecerli)
     {
-        Instantiate(seciliTuzak.tuzakPrefab, pozisyon, Quaternion.identity);
+        Material uygulanacakMateryal = gecerli ? gecerliMateryal : gecersizMateryal;
+
+        foreach (MeshRenderer mr in hologramRendererleri)
+        {
+            if (mr.sharedMaterial != uygulanacakMateryal)
+            {
+                mr.sharedMaterial = uygulanacakMateryal;
+            }
+        }
+    }
+
+    private void TuzagiInsaEt(ZeminPlakasi plaka)
+    {
+     
+        Instantiate(seciliTuzak.tuzakPrefab, plaka.TuzakKurulmaNoktasi(), Quaternion.identity);
+
+        plaka.doluMu = true;
 
         EventManager.Shop.OnTuzakKuruldu?.Invoke(0);
     }
