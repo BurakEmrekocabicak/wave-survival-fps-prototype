@@ -9,6 +9,8 @@ public static class EventManager
         public static Action<GameObject> OnDusmanHavuzaDondu;
         public static Action OnDusmanVuruldu;
         public static Action OnTekmeAtildi;
+        public static Action OnHitMarkerCagir;
+        public static Action<float> OnCrosshairHareket;
     }
     public static class Player
     {

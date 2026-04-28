@@ -115,6 +115,7 @@ public class Weapon : MonoBehaviour
                 EnemyHealth enemy = hit.collider.GetComponent<EnemyHealth>();
                 if (enemy != null)
                 {
+                    EventManager.Combat.OnHitMarkerCagir?.Invoke();
                     enemy.TakeDamage(currentWeaponData.damage);
                     EventManager.Combat.OnDusmanVuruldu?.Invoke();
                 }
