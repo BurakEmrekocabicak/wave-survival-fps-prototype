@@ -12,7 +12,6 @@ public class Robot : MonoBehaviour
     private NavMeshAgent agent;
     private FirstPersonController player;
 
-    // Optimizasyon: Karekök iþleminden kaçýnmak için mesafenin karesini tutuyoruz
     private float farketmeMesafesiKaresi;
     private bool oyuncuyuKovaliyorMu = false;
 
@@ -21,8 +20,6 @@ public class Robot : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         farketmeMesafesiKaresi = farketmeMesafesi * farketmeMesafesi;
 
-        /* Player ve Base objelerini havuzda her doðuþta
-           aramak yerine Awake içinde 1 kere arayýp hafýzaya alýnýyor*/
         player = FindFirstObjectByType<FirstPersonController>();
         BaseHealth bulunanUs = FindFirstObjectByType<BaseHealth>();
         if (bulunanUs != null) baseKonumu = bulunanUs.transform;
@@ -40,16 +37,13 @@ public class Robot : MonoBehaviour
 
     private void OnDisable()
     {
-        /*düþman havuza atýldýðýnda (veya öldüðünde)
-        döngüyü tamamen durdur ve NavMesh hesaplamalarýný kapa*/
         StopAllCoroutines();
-        if (agent != null) agent.enabled = false;
+        if (agent != null && agent.isActiveAndEnabled) agent.enabled = false;
     }
 
     private IEnumerator UpdatePath()
     {
-        HedefBelirle(baseKonumu.position);
-        oyuncuyuKovaliyorMu = false;
+        HedefBelirle(baseKonumu.position, false);
 
         while (player != null && baseKonumu != null)
         {
@@ -57,15 +51,13 @@ public class Robot : MonoBehaviour
 
             if (oyuncuyaOlanMesafeKaresi <= farketmeMesafesiKaresi)
             {
-                HedefBelirle(player.transform.position);
-                oyuncuyuKovaliyorMu = true;
+                HedefBelirle(player.transform.position, true);
             }
             else
             {
                 if (oyuncuyuKovaliyorMu == true)
                 {
-                    HedefBelirle(baseKonumu.position);
-                    oyuncuyuKovaliyorMu = false;
+                    HedefBelirle(baseKonumu.position, false);
                 }
             }
 
@@ -73,11 +65,15 @@ public class Robot : MonoBehaviour
         }
     }
 
-    private void HedefBelirle(Vector3 hedefPozisyon)
+    private void HedefBelirle(Vector3 hedefPozisyon, bool kovaliyorDurumu)
     {
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
             agent.SetDestination(hedefPozisyon);
+
+            // DEÐÝÞÝKLÝK: Durum deðiþkeni sadece komut baþarýyla iletildiyse güncellenir.
+            // Ajan kapalýysa komut iþlenmez ve durum deðiþmez. Böylece ajan açýldýðýnda komut tekrar gönderilebilir.
+            oyuncuyuKovaliyorMu = kovaliyorDurumu;
         }
     }
 }

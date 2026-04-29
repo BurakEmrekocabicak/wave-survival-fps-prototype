@@ -13,11 +13,17 @@ MonoBehaviour:
   m_Name: SniperRifle
   m_EditorClassIdentifier: 
   hitVFX: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
-  damage: 5
+  damage: 1
   weaponName: Sniper
   price: 0
   weaponIcon: {fileID: 0}
   weaponPrefab: {fileID: 0}
   fireRate: 1
   isAutomatic: 0
-  isUnlocked: 0
+  magCapacity: 30
+  maxTotalAmmo: 120
+  reloadTime: 1.5
+  SilahSesi: 
+  headMultiplier: 5
+  bodyMultiplier: 3
+  limbMultiplier: 1.5

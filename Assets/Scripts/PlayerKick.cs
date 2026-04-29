@@ -2,13 +2,14 @@ using StarterAssets;
 using System.Collections;
 using UnityEngine;
 
-public class PlayerMelee : MonoBehaviour
+public class PlayerKick : MonoBehaviour
 {
     [Header("Tekme Ayarlarý")]
     public float tekmeMenzili = 2.5f;
+    public float tekmeYaricapi = 0.5f;
     public float tekmeBeklemeSuresi = 1f;
     public GameObject bacak;
-
+    public LayerMask tekmeKatmanlari = ~0;
     private Animator kickAnimator;
     private float sonTekmeZamani = 0f;
     private StarterAssetsInputs input;
@@ -48,7 +49,7 @@ public class PlayerMelee : MonoBehaviour
         }
 
         RaycastHit hit;
-        if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out hit, tekmeMenzili))
+        if (Physics.SphereCast(mainCam.transform.position, tekmeYaricapi, mainCam.transform.forward, out hit, tekmeMenzili, tekmeKatmanlari))
         {
             Kalkan kalkan = hit.collider.GetComponent<Kalkan>();
             if (kalkan != null)
@@ -59,8 +60,7 @@ public class PlayerMelee : MonoBehaviour
                 EventManager.Combat.OnDusmanVuruldu?.Invoke();
                 return;
             }
-
-            EnemyKnockback zombiKnockback = hit.collider.GetComponent<EnemyKnockback>();
+            EnemyKnockback zombiKnockback = hit.collider.GetComponentInParent<EnemyKnockback>();
             if (zombiKnockback != null)
             {
                 zombiKnockback.TekmeYedi(mainCam.transform.forward);
@@ -69,12 +69,23 @@ public class PlayerMelee : MonoBehaviour
             }
         }
     }
+
     private IEnumerator HideKickVisualRoutine(float delay)
     {
         yield return new WaitForSeconds(delay);
         if (bacak != null)
         {
             bacak.SetActive(false);
+        }
+    }
+    private void OnDrawGizmosSelected()
+    {
+        if (mainCam != null)
+        {
+            Gizmos.color = Color.red;
+            Vector3 bitisNoktasi = mainCam.transform.position + mainCam.transform.forward * tekmeMenzili;
+            Gizmos.DrawLine(mainCam.transform.position, bitisNoktasi);
+            Gizmos.DrawWireSphere(bitisNoktasi, tekmeYaricapi);
         }
     }
 }

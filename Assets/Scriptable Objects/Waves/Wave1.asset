@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemies:
   - enemyPrefab: {fileID: 4264768659385207505, guid: a4e51c12b26989a4689c7f1d031497fb, type: 3}
-    spawnCount: 8
-  maxActiveEnemies: 10
-  spawnRate: 2
+    spawnCount: 10
+  maxActiveEnemies: 8
+  spawnRate: 1.5

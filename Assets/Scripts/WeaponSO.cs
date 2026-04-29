@@ -22,19 +22,9 @@ public class WeaponSO : ScriptableObject
     public string SilahSesi;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    [Header("Bölgesel Hasar Çarpanlarý")]
+    public float headMultiplier = 2.0f;
+    public float bodyMultiplier = 1.0f;
+    public float limbMultiplier = 0.5f;
 
 }

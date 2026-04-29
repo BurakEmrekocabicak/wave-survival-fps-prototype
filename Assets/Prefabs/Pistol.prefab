@@ -81,6 +81,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   muzzleFlash: {fileID: 2573483232264555603}
   hitFXDatabase: {fileID: 11400000, guid: 6958282fd5cd6fc4bbaad47692c54572, type: 2}
+  hitLayerMask:
+    serializedVersion: 2
+    m_Bits: 640
 --- !u!95 &4247471904237548349
 Animator:
   serializedVersion: 7

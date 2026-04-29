@@ -34,12 +34,22 @@ public class EnemyKnockback : MonoBehaviour
     private IEnumerator KnockbackRoutine(Vector3 vurusYonu)
     {
         isStunned = true;
+
+        Vector3 eskiHedef = Vector3.zero;
+        bool hedefiVarMi = false;
+
         if (agent != null && agent.isActiveAndEnabled)
         {
+            // Ajaný kapatmadan önce hedefini hafýzaya al
+            if (agent.hasPath)
+            {
+                eskiHedef = agent.destination;
+                hedefiVarMi = true;
+            }
             agent.enabled = false;
         }
-        Vector3 safYatayYon = new Vector3(vurusYonu.x, 0f, vurusYonu.z).normalized;
 
+        Vector3 safYatayYon = new Vector3(vurusYonu.x, 0f, vurusYonu.z).normalized;
         Vector3 baslangicPozisyonu = transform.position;
         Vector3 hedefPozisyon = baslangicPozisyonu + (safYatayYon * geriyeItilmeMesafesi);
 
@@ -50,10 +60,7 @@ public class EnemyKnockback : MonoBehaviour
             float t = Mathf.SmoothStep(0f, 1f, gecenZaman / kaymaSuresi);
 
             Vector3 yeniPozisyon = Vector3.Lerp(baslangicPozisyonu, hedefPozisyon, t);
-
-
             yeniPozisyon.y = baslangicPozisyonu.y;
-
             transform.position = yeniPozisyon;
 
             yield return null;
@@ -61,6 +68,7 @@ public class EnemyKnockback : MonoBehaviour
 
         hedefPozisyon.y = baslangicPozisyonu.y;
         transform.position = hedefPozisyon;
+
         float kalanBeklemeSuresi = sersemlemeSuresi - kaymaSuresi;
         if (kalanBeklemeSuresi > 0)
         {
@@ -70,14 +78,22 @@ public class EnemyKnockback : MonoBehaviour
         if (agent != null)
         {
             NavMeshHit hit;
-            // Zombi havada veya duvarda kaldýysa onu en yakýn yürünebilir zemine güvenlice çeker
-            if (NavMesh.SamplePosition(transform.position, out hit, 0.05f, NavMesh.AllAreas))
+          
+            if (NavMesh.SamplePosition(transform.position, out hit, 1.0f, NavMesh.AllAreas))
             {
                 transform.position = hit.position;
-                agent.enabled = true; // tekrar koþmaya baþlasýn
+                agent.enabled = true;
+                if (hedefiVarMi)
+                {
+                    agent.SetDestination(eskiHedef);
+                }
+            }
+            else
+            {
+                Debug.LogWarning("Zombi NavMesh'i bulamadý!");
             }
         }
 
-        isStunned = false; 
+        isStunned = false;
     }
 }
