@@ -9593,7 +9593,7 @@ MonoBehaviour:
   bacak: {fileID: 88316523}
   tekmeKatmanlari:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 640
 --- !u!1 &1398455909
 GameObject:
   m_ObjectHideFlags: 0
@@ -12059,7 +12059,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 6958282fd5cd6fc4bbaad47692c54572, type: 2}
     - target: {fileID: 3372364834958203234, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: hitLayerMask.m_Bits
-      value: 512
+      value: 640
       objectReference: {fileID: 0}
     - target: {fileID: 3693155708224423331, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14585,7 +14585,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5573172683726736239, guid: 26030a8b99d7e4444b354bafa5757bd4, type: 3}
       propertyPath: hitLayerMask.m_Bits
-      value: 513
+      value: 641
       objectReference: {fileID: 0}
     - target: {fileID: 6544344586875279293, guid: 26030a8b99d7e4444b354bafa5757bd4, type: 3}
       propertyPath: m_Name

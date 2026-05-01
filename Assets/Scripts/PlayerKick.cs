@@ -10,6 +10,7 @@ public class PlayerKick : MonoBehaviour
     public float tekmeBeklemeSuresi = 1f;
     public GameObject bacak;
     public LayerMask tekmeKatmanlari = ~0;
+
     private Animator kickAnimator;
     private float sonTekmeZamani = 0f;
     private StarterAssetsInputs input;
@@ -48,24 +49,34 @@ public class PlayerKick : MonoBehaviour
             StartCoroutine(HideKickVisualRoutine(0.2f));
         }
 
-        RaycastHit hit;
-        if (Physics.SphereCast(mainCam.transform.position, tekmeYaricapi, mainCam.transform.forward, out hit, tekmeMenzili, tekmeKatmanlari))
+        RaycastHit[] hits = Physics.SphereCastAll(mainCam.transform.position, tekmeYaricapi, mainCam.transform.forward, tekmeMenzili, tekmeKatmanlari);
+        bool kalkanKirildi = false;
+
+        foreach (RaycastHit hit in hits)
         {
-            Kalkan kalkan = hit.collider.GetComponent<Kalkan>();
+            Kalkan kalkan = hit.collider.GetComponentInParent<Kalkan>();
             if (kalkan != null)
             {
                 kalkan.TekmeYedi(mainCam.transform.forward);
                 Debug.Log("Kalkan parçalandý!");
-
                 EventManager.Combat.OnDusmanVuruldu?.Invoke();
-                return;
+                kalkanKirildi = true;
+                break;
             }
-            EnemyKnockback zombiKnockback = hit.collider.GetComponentInParent<EnemyKnockback>();
-            if (zombiKnockback != null)
+        }
+
+        if (!kalkanKirildi)
+        {
+            foreach (RaycastHit hit in hits)
             {
-                zombiKnockback.TekmeYedi(mainCam.transform.forward);
-                Debug.Log("Zombi geriye fýrlatýldý ve sersemledi!");
-                EventManager.Combat.OnDusmanVuruldu?.Invoke();
+                EnemyKnockback zombiKnockback = hit.collider.GetComponentInParent<EnemyKnockback>();
+                if (zombiKnockback != null)
+                {
+                    zombiKnockback.TekmeYedi(mainCam.transform.forward);
+                    Debug.Log("Zombi geriye fýrlatýldý ve sersemledi!");
+                    EventManager.Combat.OnDusmanVuruldu?.Invoke();
+                    break;
+                }
             }
         }
     }
@@ -78,6 +89,7 @@ public class PlayerKick : MonoBehaviour
             bacak.SetActive(false);
         }
     }
+
     private void OnDrawGizmosSelected()
     {
         if (mainCam != null)

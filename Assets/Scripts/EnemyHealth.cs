@@ -53,6 +53,12 @@ public class EnemyHealth : MonoBehaviour
 
     void Die()
     {
+        EnemyKnockback knockback = GetComponent<EnemyKnockback>();
+        if (knockback != null)
+        {
+            knockback.KnockbackIptalEt();
+        }
+
         isDead = true;
         GetComponentInChildren<Animator>().applyRootMotion = true;
         if (anim != null)
@@ -79,6 +85,8 @@ public class EnemyHealth : MonoBehaviour
   
         EventManager.Combat.OnDusmanOldu?.Invoke(kacAltin);
         StartCoroutine(YokOlmayiBekle());
+
+       
     }
 
     IEnumerator YokOlmayiBekle()

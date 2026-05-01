@@ -96,4 +96,21 @@ public class EnemyKnockback : MonoBehaviour
 
         isStunned = false;
     }
+    public void KnockbackIptalEt()
+    {
+        StopAllCoroutines();
+        isStunned = false;
+
+        if (agent != null && agent.isActiveAndEnabled)
+        {
+            agent.enabled = false;
+        }
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(transform.position, out hit, 2.0f, NavMesh.AllAreas))
+        {
+            Vector3 zeminPozisyonu = hit.position;
+            zeminPozisyonu.y = hit.position.y;
+            transform.position = zeminPozisyonu;
+        }
+    }
 }
