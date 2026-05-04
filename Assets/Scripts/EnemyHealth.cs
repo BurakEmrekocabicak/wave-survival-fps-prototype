@@ -65,7 +65,7 @@ public class EnemyHealth : MonoBehaviour
         {
             anim.SetTrigger("Dying");
         }
-
+        AudioManager.Instance.Cal3D("ZombieDeath", transform.position);
         gameObject.GetComponent<Collider>().enabled = false;
         GetComponent<UnityEngine.AI.NavMeshAgent>().enabled = false;
 

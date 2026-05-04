@@ -481,6 +481,9 @@ MonoBehaviour:
   baseKonumu: {fileID: 0}
   farketmeMesafesi: 5
   delay: 0.2
+  idleSesHavuzu:
+  - ZombieVoice
+  - ZombieVoice2
 --- !u!114 &8909327164700656315
 MonoBehaviour:
   m_ObjectHideFlags: 0

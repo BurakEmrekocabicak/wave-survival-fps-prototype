@@ -38,6 +38,7 @@ public class PlayerKick : MonoBehaviour
 
     private void TekmeAtmayiDene()
     {
+        AudioManager.Instance.Cal2D("Kick");
         sonTekmeZamani = Time.time;
         EventManager.Combat.OnTekmeAtildi?.Invoke();
 
@@ -57,6 +58,7 @@ public class PlayerKick : MonoBehaviour
             Kalkan kalkan = hit.collider.GetComponentInParent<Kalkan>();
             if (kalkan != null)
             {
+                AudioManager.Instance.Cal2D("ShieldHit");
                 kalkan.TekmeYedi(mainCam.transform.forward);
                 Debug.Log("Kalkan parçalandý!");
                 EventManager.Combat.OnDusmanVuruldu?.Invoke();

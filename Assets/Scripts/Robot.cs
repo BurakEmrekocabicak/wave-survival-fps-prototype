@@ -14,6 +14,9 @@ public class Robot : MonoBehaviour
 
     private float farketmeMesafesiKaresi;
     private bool oyuncuyuKovaliyorMu = false;
+    private bool hasAggroed = false; // Tanýmlama buraya alýndý
+
+    public string[] idleSesHavuzu;
 
     private void Awake()
     {
@@ -27,18 +30,38 @@ public class Robot : MonoBehaviour
 
     private void OnEnable()
     {
+        hasAggroed = false; // Obje havuzundan çýkarken state sýfýrlanmalý
+
         if (agent != null) agent.enabled = true;
 
         if (baseKonumu != null)
         {
             StartCoroutine(UpdatePath());
         }
+        StartCoroutine(RastgeleSesCal());
     }
 
     private void OnDisable()
     {
         StopAllCoroutines();
         if (agent != null && agent.isActiveAndEnabled) agent.enabled = false;
+    }
+
+    private IEnumerator RastgeleSesCal()
+    {
+        while (true)
+        {
+            float beklemeSuresi = UnityEngine.Random.Range(4f, 12f);
+            yield return new WaitForSeconds(beklemeSuresi);
+
+            if (idleSesHavuzu != null && idleSesHavuzu.Length > 0)
+            {
+                int rastgeleIndex = UnityEngine.Random.Range(0, idleSesHavuzu.Length);
+                string secilenSes = idleSesHavuzu[rastgeleIndex];
+
+                AudioManager.Instance.Cal3D(secilenSes, transform.position);
+            }
+        }
     }
 
     private IEnumerator UpdatePath()
@@ -71,8 +94,17 @@ public class Robot : MonoBehaviour
         {
             agent.SetDestination(hedefPozisyon);
 
-            // DEÐÝÞÝKLÝK: Durum deðiþkeni sadece komut baþarýyla iletildiyse güncellenir.
-            // Ajan kapalýysa komut iþlenmez ve durum deðiþmez. Böylece ajan açýldýðýnda komut tekrar gönderilebilir.
+        
+            if (kovaliyorDurumu && !hasAggroed)
+            {
+                AudioManager.Instance.Cal3D("ZombieAgro", transform.position);
+                hasAggroed = true;
+            }
+            else if (!kovaliyorDurumu && hasAggroed)
+            {
+                hasAggroed = false;
+            }
+
             oyuncuyuKovaliyorMu = kovaliyorDurumu;
         }
     }
