@@ -93,9 +93,11 @@ public class Weapon : MonoBehaviour
         AudioManager.Instance.Cal2D(currentWeaponData.SilahSesi);
 
         RaycastHit hit;
+        // 100 birimlik devasa bir yeþil çizgi çiz ki gözden kaçmasýn
+        Debug.DrawLine(mainCam.transform.position, mainCam.transform.position + mainCam.transform.forward * 100f, Color.green, 5f);
         // Raycast'e hitLayerMask eklendi!
         if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out hit, Mathf.Infinity, hitLayerMask))
-        {
+        {  
             Debug.Log("Vurulan Obje: " + hit.collider.name + " | Layer: " + LayerMask.LayerToName(hit.collider.gameObject.layer));
             if (hitFXDatabase != null)
             {
