@@ -4,6 +4,7 @@ using System.Collections;
 public class Weapon : MonoBehaviour
 {
     [SerializeField] ParticleSystem muzzleFlash;
+    [SerializeField] private Animator armAnimator;
     public HitFXDataSO hitFXDatabase;
     Animator animator;
 
@@ -83,8 +84,17 @@ public class Weapon : MonoBehaviour
         EventManager.Player.OnMermiDegisti?.Invoke(currentMagAmmo, currentTotalAmmo);
 
         if (muzzleFlash != null) muzzleFlash.Play();
+
         if (animator != null)
         {
+
+            if (armAnimator != null)
+            {
+                armAnimator.ResetTrigger("Shooting");
+                armAnimator.SetTrigger("Shooting");
+            }
+
+
             animator.ResetTrigger("AtesEt");
             animator.SetTrigger("AtesEt");
         }

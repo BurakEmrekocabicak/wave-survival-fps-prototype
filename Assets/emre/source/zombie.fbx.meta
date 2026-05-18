@@ -1,0 +1,1191 @@
+fileFormatVersion: 2
+guid: 36764413c6bc84c4d921849b209d48b6
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: "\nClip 'IDLE' has import animation warnings that might
+      lower retargeting quality:\nNote: Activate translation DOF on avatar to improve
+      retargeting quality.\n\t'Hips' has translation animation that will be discarded.\n\t'Spine_01'
+      has translation animation that will be discarded.\n\t'Spine_02' has translation
+      animation that will be discarded.\n\t'Spine_03' has translation animation that
+      will be discarded.\n\t'Neck' has translation animation that will be discarded.\n\t'Head'
+      has translation animation that will be discarded.\n\t'Jaw' has translation
+      animation that will be discarded.\n\t'Clavicle_L' has translation animation
+      that will be discarded.\n\t'Shoulder_L' has translation animation that will
+      be discarded.\n\t'Elbow_L' has translation animation that will be discarded.\n\t'Hand_L'
+      has translation animation that will be discarded.\n\t'Thumb_01' has translation
+      animation that will be discarded.\n\t'Thumb_02' has translation animation that
+      will be discarded.\n\t'Thumb_03' has translation animation that will be discarded.\n\t'IndexFinger_01'
+      has translation animation that will be discarded.\n\t'IndexFinger_02' has translation
+      animation that will be discarded.\n\t'IndexFinger_03' has translation animation
+      that will be discarded.\n\t'Finger_01' has translation animation that will
+      be discarded.\n\t'Finger_02' has translation animation that will be discarded.\n\t'Finger_03'
+      has translation animation that will be discarded.\n\t'Clavicle_R' has translation
+      animation that will be discarded.\n\t'Shoulder_R' has translation animation
+      that will be discarded.\n\t'Elbow_R' has translation animation that will be
+      discarded.\n\t'Hand_R' has translation animation that will be discarded.\n\t'Thumb_04'
+      has translation animation that will be discarded.\n\t'Thumb_05' has translation
+      animation that will be discarded.\n\t'Thumb_06' has translation animation that
+      will be discarded.\n\t'IndexFinger_05' has translation animation that will
+      be discarded.\n\t'IndexFinger_06' has translation animation that will be discarded.\n\t'IndexFinger_07'
+      has translation animation that will be discarded.\n\t'Finger_05' has translation
+      animation that will be discarded.\n\t'Finger_06' has translation animation
+      that will be discarded.\n\t'Finger_07' has translation animation that will
+      be discarded.\n\t'UpperLeg_R' has translation animation that will be discarded.\n\t'LowerLeg_R'
+      has translation animation that will be discarded.\n\t'Ankle_R' has translation
+      animation that will be discarded.\n\t'Ball_R' has translation animation that
+      will be discarded.\n\t'UpperLeg_L' has translation animation that will be discarded.\n\t'LowerLeg_L'
+      has translation animation that will be discarded.\n\t'Ankle_L' has translation
+      animation that will be discarded.\n\t'Ball_L' has translation animation that
+      will be discarded.\n\nClip 'WALK' has import animation warnings that might
+      lower retargeting quality:\nNote: Activate translation DOF on avatar to improve
+      retargeting quality.\n\t'Hips' has translation animation that will be discarded.\n\t'Hips'
+      is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Spine_01'
+      has translation animation that will be discarded.\n\t'Spine_02' has translation
+      animation that will be discarded.\n\t'Spine_03' has translation animation that
+      will be discarded.\n\t'Neck' has translation animation that will be discarded.\n\t'Head'
+      has translation animation that will be discarded.\n\t'Jaw' has translation
+      animation that will be discarded.\n\t'Clavicle_L' has translation animation
+      that will be discarded.\n\t'Shoulder_L' has translation animation that will
+      be discarded.\n\t'Elbow_L' has translation animation that will be discarded.\n\t'Hand_L'
+      has translation animation that will be discarded.\n\t'Thumb_01' has translation
+      animation that will be discarded.\n\t'Thumb_02' has translation animation that
+      will be discarded.\n\t'Thumb_03' has translation animation that will be discarded.\n\t'IndexFinger_01'
+      has translation animation that will be discarded.\n\t'IndexFinger_02' has translation
+      animation that will be discarded.\n\t'IndexFinger_03' has translation animation
+      that will be discarded.\n\t'Finger_01' has translation animation that will
+      be discarded.\n\t'Finger_02' has translation animation that will be discarded.\n\t'Finger_03'
+      has translation animation that will be discarded.\n\t'Clavicle_R' has translation
+      animation that will be discarded.\n\t'Shoulder_R' has translation animation
+      that will be discarded.\n\t'Elbow_R' has translation animation that will be
+      discarded.\n\t'Hand_R' has translation animation that will be discarded.\n\t'Thumb_04'
+      has translation animation that will be discarded.\n\t'Thumb_05' has translation
+      animation that will be discarded.\n\t'Thumb_06' has translation animation that
+      will be discarded.\n\t'IndexFinger_05' has translation animation that will
+      be discarded.\n\t'IndexFinger_06' has translation animation that will be discarded.\n\t'IndexFinger_07'
+      has translation animation that will be discarded.\n\t'Finger_05' has translation
+      animation that will be discarded.\n\t'Finger_06' has translation animation
+      that will be discarded.\n\t'Finger_07' has translation animation that will
+      be discarded.\n\t'UpperLeg_R' has translation animation that will be discarded.\n\t'LowerLeg_R'
+      has translation animation that will be discarded.\n\t'Ankle_R' has translation
+      animation that will be discarded.\n\t'Ankle_R' has scale animation that will
+      be discarded.\n\t'Ball_R' has translation animation that will be discarded.\n\t'UpperLeg_L'
+      has translation animation that will be discarded.\n\t'LowerLeg_L' has translation
+      animation that will be discarded.\n\t'Ankle_L' has translation animation that
+      will be discarded.\n\t'Ball_L' has translation animation that will be discarded.\n\t'Ball_L'
+      has scale animation that will be discarded.\n\nClip 'HIT' has import animation
+      warnings that might lower retargeting quality:\nNote: Activate translation
+      DOF on avatar to improve retargeting quality.\n\t'Hips' has translation animation
+      that will be discarded.\n\t'Hips' is inbetween humanoid transforms and has
+      rotation animation that will be discarded.\n\t'Spine_01' has translation animation
+      that will be discarded.\n\t'Spine_02' has translation animation that will be
+      discarded.\n\t'Spine_03' has translation animation that will be discarded.\n\t'Neck'
+      has translation animation that will be discarded.\n\t'Head' has translation
+      animation that will be discarded.\n\t'Jaw' has translation animation that will
+      be discarded.\n\t'Clavicle_L' has translation animation that will be discarded.\n\t'Shoulder_L'
+      has translation animation that will be discarded.\n\t'Elbow_L' has translation
+      animation that will be discarded.\n\t'Hand_L' has translation animation that
+      will be discarded.\n\t'Thumb_01' has translation animation that will be discarded.\n\t'Thumb_02'
+      has translation animation that will be discarded.\n\t'Thumb_03' has translation
+      animation that will be discarded.\n\t'IndexFinger_01' has translation animation
+      that will be discarded.\n\t'IndexFinger_02' has translation animation that
+      will be discarded.\n\t'IndexFinger_03' has translation animation that will
+      be discarded.\n\t'Finger_01' has translation animation that will be discarded.\n\t'Finger_02'
+      has translation animation that will be discarded.\n\t'Finger_03' has translation
+      animation that will be discarded.\n\t'Clavicle_R' has translation animation
+      that will be discarded.\n\t'Shoulder_R' has translation animation that will
+      be discarded.\n\t'Elbow_R' has translation animation that will be discarded.\n\t'Hand_R'
+      has translation animation that will be discarded.\n\t'Thumb_04' has translation
+      animation that will be discarded.\n\t'Thumb_05' has translation animation that
+      will be discarded.\n\t'Thumb_06' has translation animation that will be discarded.\n\t'IndexFinger_05'
+      has translation animation that will be discarded.\n\t'IndexFinger_06' has translation
+      animation that will be discarded.\n\t'IndexFinger_07' has translation animation
+      that will be discarded.\n\t'Finger_05' has translation animation that will
+      be discarded.\n\t'Finger_06' has translation animation that will be discarded.\n\t'Finger_07'
+      has translation animation that will be discarded.\n\t'UpperLeg_R' has translation
+      animation that will be discarded.\n\t'LowerLeg_R' has translation animation
+      that will be discarded.\n\t'Ankle_R' has translation animation that will be
+      discarded.\n\t'Ankle_R' has scale animation that will be discarded.\n\t'Ball_R'
+      has translation animation that will be discarded.\n\t'UpperLeg_L' has translation
+      animation that will be discarded.\n\t'LowerLeg_L' has translation animation
+      that will be discarded.\n\t'Ankle_L' has translation animation that will be
+      discarded.\n\t'Ball_L' has translation animation that will be discarded.\n\nClip
+      'RUN' has import animation warnings that might lower retargeting quality:\nNote:
+      Activate translation DOF on avatar to improve retargeting quality.\n\t'Hips'
+      has translation animation that will be discarded.\n\t'Hips' is inbetween humanoid
+      transforms and has rotation animation that will be discarded.\n\t'Spine_01'
+      has translation animation that will be discarded.\n\t'Spine_02' has translation
+      animation that will be discarded.\n\t'Spine_03' has translation animation that
+      will be discarded.\n\t'Neck' has translation animation that will be discarded.\n\t'Head'
+      has translation animation that will be discarded.\n\t'Jaw' has translation
+      animation that will be discarded.\n\t'Clavicle_L' has translation animation
+      that will be discarded.\n\t'Shoulder_L' has translation animation that will
+      be discarded.\n\t'Elbow_L' has translation animation that will be discarded.\n\t'Hand_L'
+      has translation animation that will be discarded.\n\t'Thumb_01' has translation
+      animation that will be discarded.\n\t'Thumb_02' has translation animation that
+      will be discarded.\n\t'Thumb_03' has translation animation that will be discarded.\n\t'IndexFinger_01'
+      has translation animation that will be discarded.\n\t'IndexFinger_02' has translation
+      animation that will be discarded.\n\t'IndexFinger_03' has translation animation
+      that will be discarded.\n\t'Finger_01' has translation animation that will
+      be discarded.\n\t'Finger_02' has translation animation that will be discarded.\n\t'Finger_03'
+      has translation animation that will be discarded.\n\t'Clavicle_R' has translation
+      animation that will be discarded.\n\t'Shoulder_R' has translation animation
+      that will be discarded.\n\t'Elbow_R' has translation animation that will be
+      discarded.\n\t'Hand_R' has translation animation that will be discarded.\n\t'Thumb_04'
+      has translation animation that will be discarded.\n\t'Thumb_05' has translation
+      animation that will be discarded.\n\t'Thumb_06' has translation animation that
+      will be discarded.\n\t'IndexFinger_05' has translation animation that will
+      be discarded.\n\t'IndexFinger_06' has translation animation that will be discarded.\n\t'IndexFinger_07'
+      has translation animation that will be discarded.\n\t'Finger_05' has translation
+      animation that will be discarded.\n\t'Finger_06' has translation animation
+      that will be discarded.\n\t'Finger_07' has translation animation that will
+      be discarded.\n\t'UpperLeg_R' has translation animation that will be discarded.\n\t'LowerLeg_R'
+      has translation animation that will be discarded.\n\t'Ankle_R' has translation
+      animation that will be discarded.\n\t'Ankle_R' has scale animation that will
+      be discarded.\n\t'Ball_R' has translation animation that will be discarded.\n\t'UpperLeg_L'
+      has translation animation that will be discarded.\n\t'LowerLeg_L' has translation
+      animation that will be discarded.\n\t'Ankle_L' has translation animation that
+      will be discarded.\n\t'Ankle_L' has scale animation that will be discarded.\n\t'Ball_L'
+      has translation animation that will be discarded.\n\nClip 'SPAWN' has import
+      animation warnings that might lower retargeting quality:\nNote: Activate translation
+      DOF on avatar to improve retargeting quality.\n\t'Hips' has translation animation
+      that will be discarded.\n\t'Hips' is inbetween humanoid transforms and has
+      rotation animation that will be discarded.\n\t'Spine_01' has translation animation
+      that will be discarded.\n\t'Spine_02' has translation animation that will be
+      discarded.\n\t'Spine_03' has translation animation that will be discarded.\n\t'Neck'
+      has translation animation that will be discarded.\n\t'Head' has translation
+      animation that will be discarded.\n\t'Jaw' has translation animation that will
+      be discarded.\n\t'Clavicle_L' has translation animation that will be discarded.\n\t'Shoulder_L'
+      has translation animation that will be discarded.\n\t'Elbow_L' has translation
+      animation that will be discarded.\n\t'Hand_L' has translation animation that
+      will be discarded.\n\t'Thumb_01' has translation animation that will be discarded.\n\t'Thumb_02'
+      has translation animation that will be discarded.\n\t'Thumb_03' has translation
+      animation that will be discarded.\n\t'IndexFinger_01' has translation animation
+      that will be discarded.\n\t'IndexFinger_02' has translation animation that
+      will be discarded.\n\t'IndexFinger_03' has translation animation that will
+      be discarded.\n\t'Finger_01' has translation animation that will be discarded.\n\t'Finger_02'
+      has translation animation that will be discarded.\n\t'Finger_03' has translation
+      animation that will be discarded.\n\t'Clavicle_R' has translation animation
+      that will be discarded.\n\t'Shoulder_R' has translation animation that will
+      be discarded.\n\t'Elbow_R' has translation animation that will be discarded.\n\t'Hand_R'
+      has translation animation that will be discarded.\n\t'Thumb_04' has translation
+      animation that will be discarded.\n\t'Thumb_05' has translation animation that
+      will be discarded.\n\t'Thumb_06' has translation animation that will be discarded.\n\t'IndexFinger_05'
+      has translation animation that will be discarded.\n\t'IndexFinger_06' has translation
+      animation that will be discarded.\n\t'IndexFinger_07' has translation animation
+      that will be discarded.\n\t'Finger_05' has translation animation that will
+      be discarded.\n\t'Finger_06' has translation animation that will be discarded.\n\t'Finger_07'
+      has translation animation that will be discarded.\n\t'UpperLeg_R' has translation
+      animation that will be discarded.\n\t'LowerLeg_R' has translation animation
+      that will be discarded.\n\t'Ankle_R' has translation animation that will be
+      discarded.\n\t'Ball_R' has translation animation that will be discarded.\n\t'UpperLeg_L'
+      has translation animation that will be discarded.\n\t'LowerLeg_L' has translation
+      animation that will be discarded.\n\t'Ankle_L' has translation animation that
+      will be discarded.\n\t'Ball_L' has translation animation that will be discarded.\n\nClip
+      'ATK_HEAD' has import animation warnings that might lower retargeting quality:\nNote:
+      Activate translation DOF on avatar to improve retargeting quality.\n\t'Hips'
+      has translation animation that will be discarded.\n\t'Hips' is inbetween humanoid
+      transforms and has rotation animation that will be discarded.\n\t'Spine_01'
+      has translation animation that will be discarded.\n\t'Spine_02' has translation
+      animation that will be discarded.\n\t'Spine_03' has translation animation that
+      will be discarded.\n\t'Neck' has translation animation that will be discarded.\n\t'Head'
+      has translation animation that will be discarded.\n\t'Jaw' has translation
+      animation that will be discarded.\n\t'Clavicle_L' has translation animation
+      that will be discarded.\n\t'Shoulder_L' has translation animation that will
+      be discarded.\n\t'Elbow_L' has translation animation that will be discarded.\n\t'Hand_L'
+      has translation animation that will be discarded.\n\t'Thumb_01' has translation
+      animation that will be discarded.\n\t'Thumb_02' has translation animation that
+      will be discarded.\n\t'Thumb_03' has translation animation that will be discarded.\n\t'IndexFinger_01'
+      has translation animation that will be discarded.\n\t'IndexFinger_02' has translation
+      animation that will be discarded.\n\t'IndexFinger_03' has translation animation
+      that will be discarded.\n\t'Finger_01' has translation animation that will
+      be discarded.\n\t'Finger_02' has translation animation that will be discarded.\n\t'Finger_03'
+      has translation animation that will be discarded.\n\t'Clavicle_R' has translation
+      animation that will be discarded.\n\t'Shoulder_R' has translation animation
+      that will be discarded.\n\t'Elbow_R' has translation animation that will be
+      discarded.\n\t'Hand_R' has translation animation that will be discarded.\n\t'Thumb_04'
+      has translation animation that will be discarded.\n\t'Thumb_05' has translation
+      animation that will be discarded.\n\t'Thumb_06' has translation animation that
+      will be discarded.\n\t'IndexFinger_05' has translation animation that will
+      be discarded.\n\t'IndexFinger_06' has translation animation that will be discarded.\n\t'IndexFinger_07'
+      has translation animation that will be discarded.\n\t'Finger_05' has translation
+      animation that will be discarded.\n\t'Finger_06' has translation animation
+      that will be discarded.\n\t'Finger_07' has translation animation that will
+      be discarded.\n\t'UpperLeg_R' has translation animation that will be discarded.\n\t'LowerLeg_R'
+      has translation animation that will be discarded.\n\t'Ankle_R' has translation
+      animation that will be discarded.\n\t'Ball_R' has translation animation that
+      will be discarded.\n\t'UpperLeg_L' has translation animation that will be discarded.\n\t'LowerLeg_L'
+      has translation animation that will be discarded.\n\t'Ankle_L' has translation
+      animation that will be discarded.\n\t'Ball_L' has translation animation that
+      will be discarded.\n\nClip 'DEAD' has import animation warnings that might
+      lower retargeting quality:\nNote: Activate translation DOF on avatar to improve
+      retargeting quality.\n\t'Hips' has translation animation that will be discarded.\n\t'Hips'
+      is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Spine_01'
+      has translation animation that will be discarded.\n\t'Spine_02' has translation
+      animation that will be discarded.\n\t'Spine_03' has translation animation that
+      will be discarded.\n\t'Neck' has translation animation that will be discarded.\n\t'Head'
+      has translation animation that will be discarded.\n\t'Jaw' has translation
+      animation that will be discarded.\n\t'Clavicle_L' has translation animation
+      that will be discarded.\n\t'Shoulder_L' has translation animation that will
+      be discarded.\n\t'Elbow_L' has translation animation that will be discarded.\n\t'Hand_L'
+      has translation animation that will be discarded.\n\t'Thumb_01' has translation
+      animation that will be discarded.\n\t'Thumb_02' has translation animation that
+      will be discarded.\n\t'Thumb_03' has translation animation that will be discarded.\n\t'IndexFinger_01'
+      has translation animation that will be discarded.\n\t'IndexFinger_02' has translation
+      animation that will be discarded.\n\t'IndexFinger_03' has translation animation
+      that will be discarded.\n\t'Finger_01' has translation animation that will
+      be discarded.\n\t'Finger_02' has translation animation that will be discarded.\n\t'Finger_03'
+      has translation animation that will be discarded.\n\t'Clavicle_R' has translation
+      animation that will be discarded.\n\t'Shoulder_R' has translation animation
+      that will be discarded.\n\t'Elbow_R' has translation animation that will be
+      discarded.\n\t'Hand_R' has translation animation that will be discarded.\n\t'Thumb_04'
+      has translation animation that will be discarded.\n\t'Thumb_05' has translation
+      animation that will be discarded.\n\t'Thumb_06' has translation animation that
+      will be discarded.\n\t'IndexFinger_05' has translation animation that will
+      be discarded.\n\t'IndexFinger_06' has translation animation that will be discarded.\n\t'IndexFinger_07'
+      has translation animation that will be discarded.\n\t'Finger_05' has translation
+      animation that will be discarded.\n\t'Finger_06' has translation animation
+      that will be discarded.\n\t'Finger_07' has translation animation that will
+      be discarded.\n\t'UpperLeg_R' has translation animation that will be discarded.\n\t'LowerLeg_R'
+      has translation animation that will be discarded.\n\t'Ankle_R' has translation
+      animation that will be discarded.\n\t'Ball_R' has translation animation that
+      will be discarded.\n\t'UpperLeg_L' has translation animation that will be discarded.\n\t'LowerLeg_L'
+      has translation animation that will be discarded.\n\t'Ankle_L' has translation
+      animation that will be discarded.\n\t'Ball_L' has translation animation that
+      will be discarded.\n\nClip 'ATK' has import animation warnings that might lower
+      retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting
+      quality.\n\t'Hips' has translation animation that will be discarded.\n\t'Hips'
+      is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'Spine_01'
+      has translation animation that will be discarded.\n\t'Spine_02' has translation
+      animation that will be discarded.\n\t'Spine_03' has translation animation that
+      will be discarded.\n\t'Neck' has translation animation that will be discarded.\n\t'Head'
+      has translation animation that will be discarded.\n\t'Jaw' has translation
+      animation that will be discarded.\n\t'Clavicle_L' has translation animation
+      that will be discarded.\n\t'Shoulder_L' has translation animation that will
+      be discarded.\n\t'Elbow_L' has translation animation that will be discarded.\n\t'Hand_L'
+      has translation animation that will be discarded.\n\t'Thumb_01' has translation
+      animation that will be discarded.\n\t'Thumb_02' has translation animation that
+      will be discarded.\n\t'Thumb_03' has translation animation that will be discarded.\n\t'IndexFinger_01'
+      has translation animation that will be discarded.\n\t'IndexFinger_02' has translation
+      animation that will be discarded.\n\t'IndexFinger_03' has translation animation
+      that will be discarded.\n\t'Finger_01' has translation animation that will
+      be discarded.\n\t'Finger_02' has translation animation that will be discarded.\n\t'Finger_03'
+      has translation animation that will be discarded.\n\t'Clavicle_R' has translation
+      animation that will be discarded.\n\t'Shoulder_R' has translation animation
+      that will be discarded.\n\t'Elbow_R' has translation animation that will be
+      discarded.\n\t'Hand_R' has translation animation that will be discarded.\n\t'Thumb_04'
+      has translation animation that will be discarded.\n\t'Thumb_05' has translation
+      animation that will be discarded.\n\t'Thumb_06' has translation animation that
+      will be discarded.\n\t'IndexFinger_05' has translation animation that will
+      be discarded.\n\t'IndexFinger_06' has translation animation that will be discarded.\n\t'IndexFinger_07'
+      has translation animation that will be discarded.\n\t'Finger_05' has translation
+      animation that will be discarded.\n\t'Finger_06' has translation animation
+      that will be discarded.\n\t'Finger_07' has translation animation that will
+      be discarded.\n\t'UpperLeg_R' has translation animation that will be discarded.\n\t'LowerLeg_R'
+      has translation animation that will be discarded.\n\t'Ankle_R' has translation
+      animation that will be discarded.\n\t'Ball_R' has translation animation that
+      will be discarded.\n\t'UpperLeg_L' has translation animation that will be discarded.\n\t'LowerLeg_L'
+      has translation animation that will be discarded.\n\t'Ankle_L' has translation
+      animation that will be discarded.\n\t'Ball_L' has translation animation that
+      will be discarded.\n"
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: WALK (1)
+      takeName: WALK
+      internalID: 2126459665172807778
+      firstFrame: 0
+      lastFrame: 95
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: WALK
+      takeName: WALK
+      internalID: 864546719200000708
+      firstFrame: 0
+      lastFrame: 95
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: HIT
+      takeName: HIT
+      internalID: -6754146337004861706
+      firstFrame: 0
+      lastFrame: 34
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: RUN
+      takeName: RUN
+      internalID: -4440360848040735060
+      firstFrame: 0
+      lastFrame: 39
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: SPAWN
+      takeName: SPAWN
+      internalID: -1982088581562227017
+      firstFrame: 0
+      lastFrame: 196
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: ATK_HEAD
+      takeName: ATK_HEAD
+      internalID: 1911147608779391655
+      firstFrame: 0
+      lastFrame: 113
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: DEAD
+      takeName: DEAD
+      internalID: 5499825132604791320
+      firstFrame: 0
+      lastFrame: 50
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    - serializedVersion: 16
+      name: ATK
+      takeName: ATK
+      internalID: 1402212129770763005
+      firstFrame: 0
+      lastFrame: 145
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Root
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: UpperLeg_L
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: UpperLeg_R
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LowerLeg_L
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: LowerLeg_R
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Ankle_L
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Ankle_R
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Spine_01
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Spine_02
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Clavicle_L
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Clavicle_R
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Shoulder_L
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Shoulder_R
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Elbow_L
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Elbow_R
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Hand_L
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Hand_R
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Ball_L
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Ball_R
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Jaw
+      humanName: Jaw
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Thumb_01
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Thumb_02
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Thumb_03
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: IndexFinger_01
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: IndexFinger_02
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: IndexFinger_03
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Finger_01
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Finger_02
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Finger_03
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Thumb_04
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Thumb_05
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Thumb_06
+      humanName: Right Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: IndexFinger_05
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: IndexFinger_06
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: IndexFinger_07
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Finger_05
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Finger_06
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Finger_07
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Spine_03
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: zombie(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: zombie
+      parentName: zombie(Clone)
+      position: {x: -0, y: 0, z: 0.015594999}
+      rotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071067}
+      scale: {x: 99.99999, y: 100, z: 100}
+    - name: Root
+      parentName: zombie(Clone)
+      position: {x: 0, y: 0.10994783, z: 0}
+      rotation: {x: -0.000000009604642, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hips
+      parentName: Root
+      position: {x: -0.0010777473, y: 0.7943446, z: -1.7564173e-17}
+      rotation: {x: 0.46113738, y: -0.5360526, z: -0.46113738, w: 0.5360525}
+      scale: {x: 0.9999998, y: 1, z: 0.99999976}
+    - name: Spine_01
+      parentName: Hips
+      position: {x: -0.10777359, y: 0.0015642166, z: 0.00051793095}
+      rotation: {x: -0.9950196, y: 0.09967995, z: 0.000000029802322, w: -0.000000029802322}
+      scale: {x: 0.99999994, y: 0.99999946, z: 0.9999998}
+    - name: Spine_02
+      parentName: Spine_01
+      position: {x: -0.23323394, y: 0.067098655, z: -0.007372031}
+      rotation: {x: 0.0000000355529, y: 0.000000023458405, z: 0.10321366, w: -0.9946592}
+      scale: {x: 0.9999999, y: 1.0000001, z: 1.0000002}
+    - name: Spine_03
+      parentName: Spine_02
+      position: {x: -0.18245392, y: 0.00051742553, z: -0.000038461683}
+      rotation: {x: -0.000000036249336, y: -0.000000022595373, z: -0.1162904, w: -0.99321526}
+      scale: {x: 1.0000001, y: 1, z: 1.0000006}
+    - name: Neck
+      parentName: Spine_03
+      position: {x: -0.11188981, y: -0.000000076293944, z: 0}
+      rotation: {x: -0.000000025184814, y: 0.00000003157384, z: 0.0417343, w: 0.99912876}
+      scale: {x: 1.0000005, y: 1.0000001, z: 1.0000006}
+    - name: Head
+      parentName: Neck
+      position: {x: -0.07701572, y: 0.02010063, z: -0.028020458}
+      rotation: {x: 0.45857102, y: -0.5382496, z: 0.4585711, w: 0.53824955}
+      scale: {x: 0.99999994, y: 1.0000004, z: 1.0000004}
+    - name: Jaw
+      parentName: Head
+      position: {x: -0, y: 0.062334213, z: 0.023799667}
+      rotation: {x: 0.000000014901159, y: -0, z: -0.000000014901159, w: 1}
+      scale: {x: 1, y: 1.0000001, z: 0.9999998}
+    - name: Clavicle_L
+      parentName: Spine_03
+      position: {x: -0.04137584, y: -0.087476574, z: -0.07849667}
+      rotation: {x: 0.45231077, y: -0.52611196, z: 0.51766974, w: 0.5006389}
+      scale: {x: 1, y: 1.0000006, z: 1}
+    - name: Shoulder_L
+      parentName: Clavicle_L
+      position: {x: -0.08443699, y: 0.010507249, z: -0.023573074}
+      rotation: {x: 0.003237545, y: 0.049016435, z: -0.032054093, w: 0.9982782}
+      scale: {x: 0.9999998, y: 1.0000001, z: 1.0000011}
+    - name: Elbow_L
+      parentName: Shoulder_L
+      position: {x: -0.33947393, y: -0.0014505767, z: -0.0014362335}
+      rotation: {x: 0.0008444099, y: 0.0045439526, z: -0.024673497, w: 0.99968493}
+      scale: {x: 0.9999997, y: 0.9999997, z: 0.9999996}
+    - name: Hand_L
+      parentName: Elbow_L
+      position: {x: -0.27114546, y: -0.0000003814697, z: -0.00038131714}
+      rotation: {x: -0.000000024447212, y: -0.035833083, z: -0.000000048944447, w: 0.99935776}
+      scale: {x: 1.0000002, y: 1, z: 1.0000002}
+    - name: Thumb_01
+      parentName: Hand_L
+      position: {x: -0.035140496, y: -0.011707, z: 0.0450552}
+      rotation: {x: 0.0024832569, y: 0.33116734, z: 0.027086265, w: 0.9431799}
+      scale: {x: 1.0000006, y: 1.0000005, z: 1.0000002}
+    - name: Thumb_02
+      parentName: Thumb_01
+      position: {x: -0.0637022, y: 0.00000017166137, z: -0.000000038146972}
+      rotation: {x: -0.040611222, y: -0.02191183, z: 0.026335951, w: 0.9985876}
+      scale: {x: 1.0000005, y: 1.0000002, z: 1.0000005}
+    - name: Thumb_03
+      parentName: Thumb_02
+      position: {x: -0.056655653, y: 0, z: 0.00000004529953}
+      rotation: {x: -0.03640436, y: -0.15203449, z: -0.22999205, w: 0.960554}
+      scale: {x: 0.99999994, y: 1.0000002, z: 1.0000001}
+    - name: IndexFinger_01
+      parentName: Hand_L
+      position: {x: -0.10396553, y: 0.003987274, z: 0.026726475}
+      rotation: {x: 0.00028063924, y: 0.06579409, z: 0.0042557167, w: 0.99782413}
+      scale: {x: 1.0000004, y: 1.0000005, z: 1.0000002}
+    - name: IndexFinger_02
+      parentName: IndexFinger_01
+      position: {x: -0.040936127, y: -0.00000015258789, z: -0.000000028610229}
+      rotation: {x: -0.0011578992, y: -0.004198926, z: 0.038432825, w: 0.9992517}
+      scale: {x: 1, y: 1.0000002, z: 1.0000005}
+    - name: IndexFinger_03
+      parentName: IndexFinger_02
+      position: {x: -0.037911948, y: 0.000000095367426, z: -0.000000028610229}
+      rotation: {x: -0.0069211773, y: -0.016655745, z: 0.036917504, w: 0.9991556}
+      scale: {x: 1.0000001, y: 0.9999998, z: 0.99999994}
+    - name: IndexFinger_04
+      parentName: IndexFinger_03
+      position: {x: -0.037798002, y: 0.00000015258789, z: 0.000000009536743}
+      rotation: {x: -0.0045195716, y: -0.02803743, z: -0.15906891, w: 0.9868589}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1}
+    - name: Finger_01
+      parentName: Hand_L
+      position: {x: -0.09982513, y: -0.0011595153, z: -0.032833386}
+      rotation: {x: -0.002486276, y: -0.04387818, z: 0.05652093, w: 0.99743366}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000004}
+    - name: Finger_02
+      parentName: Finger_01
+      position: {x: -0.04248802, y: 0.0000001335144, z: -0.000000019073486}
+      rotation: {x: 0.0026390308, y: 0.019490438, z: 0.021267809, w: 0.9995803}
+      scale: {x: 0.99999994, y: 0.9999998, z: 1.0000001}
+    - name: Finger_03
+      parentName: Finger_02
+      position: {x: -0.03513336, y: -0.00000043869017, z: 0}
+      rotation: {x: -0.018263347, y: -0.023078362, z: 0.029872214, w: 0.99912035}
+      scale: {x: 0.99999994, y: 1.0000002, z: 1.0000004}
+    - name: Finger_04
+      parentName: Finger_03
+      position: {x: -0.030032424, y: -0.00000017166137, z: 0}
+      rotation: {x: 0.016645594, y: 0.09652639, z: -0.16912918, w: 0.98071444}
+      scale: {x: 1.0000004, y: 1.0000001, z: 1}
+    - name: Clavicle_R
+      parentName: Spine_03
+      position: {x: -0.06975896, y: -0.009064789, z: 0.07569437}
+      rotation: {x: 0.6233654, y: 0.5755238, z: 0.3894597, w: -0.35848185}
+      scale: {x: 1.0000004, y: 1.0000008, z: 1.0000006}
+    - name: Shoulder_R
+      parentName: Clavicle_R
+      position: {x: 0.061792832, y: 0.006568384, z: -0.004606857}
+      rotation: {x: 0.008401899, y: 0.22154793, z: 0.018871691, w: 0.97493064}
+      scale: {x: 1.0000004, y: 1.0000001, z: 1.000001}
+    - name: Elbow_R
+      parentName: Shoulder_R
+      position: {x: 0.33947495, y: 0.0014462471, z: 0.0014365768}
+      rotation: {x: 0.0006222807, y: 0.008351905, z: -0.03428791, w: 0.99937695}
+      scale: {x: 0.9999996, y: 1.0000001, z: 0.9999998}
+    - name: Hand_R
+      parentName: Elbow_R
+      position: {x: 0.27114534, y: -0.00000064849854, z: 0.00038108826}
+      rotation: {x: 0.000000016414559, y: -0.03583312, z: 0.000000051622912, w: 0.9993578}
+      scale: {x: 1.0000004, y: 1.0000006, z: 1.0000002}
+    - name: Thumb_04
+      parentName: Hand_R
+      position: {x: 0.03513996, y: 0.011709861, z: -0.045055408}
+      rotation: {x: 0.0027342094, y: 0.32976356, z: 0.027436513, w: 0.9436608}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: Thumb_05
+      parentName: Thumb_04
+      position: {x: 0.0637014, y: -0.000007743835, z: 0.00000042915343}
+      rotation: {x: -0.040605683, y: -0.021908123, z: 0.02627804, w: 0.99858934}
+      scale: {x: 1.0000005, y: 1.0000007, z: 1.0000006}
+    - name: Thumb_06
+      parentName: Thumb_05
+      position: {x: 0.05665512, y: 0.00000016212464, z: -0.00000017911195}
+      rotation: {x: -0.036404278, y: -0.15203446, z: -0.22999206, w: 0.960554}
+      scale: {x: 1.0000001, y: 1, z: 0.99999994}
+    - name: IndexFinger_05
+      parentName: Hand_R
+      position: {x: 0.103965946, y: -0.003990059, z: -0.026726512}
+      rotation: {x: 0.00028056093, y: 0.06579414, z: 0.004255761, w: 0.99782413}
+      scale: {x: 0.99999994, y: 1.0000002, z: 1}
+    - name: IndexFinger_06
+      parentName: IndexFinger_05
+      position: {x: 0.04093578, y: 0.0000007629394, z: -0.000000038146972}
+      rotation: {x: -0.0011582078, y: -0.004197522, z: 0.038396847, w: 0.99925315}
+      scale: {x: 1.0000001, y: 1.0000004, z: 1.0000007}
+    - name: IndexFinger_07
+      parentName: IndexFinger_06
+      position: {x: 0.037912138, y: 0.0000033569336, z: -0.0000000667572}
+      rotation: {x: -0.006920878, y: -0.016683955, z: 0.03701979, w: 0.9991513}
+      scale: {x: 1, y: 0.9999997, z: 0.9999997}
+    - name: IndexFinger_08
+      parentName: IndexFinger_07
+      position: {x: 0.037793465, y: -0.0000051879883, z: -0.00000016212464}
+      rotation: {x: -0.0045194747, y: -0.028037421, z: -0.15906894, w: 0.9868589}
+      scale: {x: 1.0000004, y: 1.0000004, z: 1.0000002}
+    - name: Finger_05
+      parentName: Hand_R
+      position: {x: 0.099824905, y: 0.001159935, z: 0.032833386}
+      rotation: {x: -0.002486375, y: -0.043878213, z: 0.056520857, w: 0.9974337}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: Finger_06
+      parentName: Finger_05
+      position: {x: 0.04248806, y: 0.000000114440915, z: -0.000000057220458}
+      rotation: {x: 0.0026390504, y: 0.019490443, z: 0.021267813, w: 0.9995804}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1.0000001}
+    - name: Finger_07
+      parentName: Finger_06
+      position: {x: 0.035133246, y: -0.00000015258789, z: 0.000000019073486}
+      rotation: {x: -0.018263293, y: -0.023069592, z: 0.029846303, w: 0.9991213}
+      scale: {x: 1, y: 0.99999994, z: 1.0000001}
+    - name: Finger_08
+      parentName: Finger_07
+      position: {x: 0.030031089, y: 0.00000125885, z: 0.0000003814697}
+      rotation: {x: 0.016646393, y: 0.09652527, z: -0.16913009, w: 0.98071444}
+      scale: {x: 0.99999994, y: 0.9999997, z: 0.9999999}
+    - name: UpperLeg_R
+      parentName: Hips
+      position: {x: 0.041157685, y: -0.026920738, z: -0.09896706}
+      rotation: {x: 0.041774713, y: 0.7058717, z: -0.7041902, w: -0.06415796}
+      scale: {x: 1.0000015, y: 1.0000002, z: 1.0000014}
+    - name: LowerLeg_R
+      parentName: UpperLeg_R
+      position: {x: -0.399309, y: -0.000000057220458, z: -0.000000028610229}
+      rotation: {x: 0.64437723, y: 0.024462264, z: -0.004738364, w: 0.7643018}
+      scale: {x: 1.0000004, y: 1.0000004, z: 1.0000008}
+    - name: Ankle_R
+      parentName: LowerLeg_R
+      position: {x: -0.37712333, y: 0.000000057220458, z: 0.000000114440915}
+      rotation: {x: -0.85766983, y: -0.5072133, z: -0.03975291, w: 0.07454427}
+      scale: {x: 0.99999946, y: 0.99999946, z: 0.99999875}
+    - name: Ball_R
+      parentName: Ankle_R
+      position: {x: -0.11526491, y: 0.0014757967, z: 0.0000002479553}
+      rotation: {x: -0.000000014901158, y: -0.000000014901158, z: -0.27001554, w: 0.96285594}
+      scale: {x: 1.0000002, y: 0.9999998, z: 1.0000002}
+    - name: UpperLeg_L
+      parentName: Hips
+      position: {x: 0.041157607, y: -0.026920872, z: 0.09896708}
+      rotation: {x: -0.7058717, y: 0.04177469, z: -0.06415802, w: 0.70419014}
+      scale: {x: 0.9999999, y: 1.0000002, z: 1.0000001}
+    - name: LowerLeg_L
+      parentName: UpperLeg_L
+      position: {x: 0.3993093, y: -0.0000004005432, z: -0.000000019073486}
+      rotation: {x: 0.64437723, y: 0.024462387, z: -0.0047384044, w: 0.7643018}
+      scale: {x: 1, y: 0.9999997, z: 0.99999976}
+    - name: Ankle_L
+      parentName: LowerLeg_L
+      position: {x: 0.37712342, y: 0.00000034332274, z: -0.00000082015987}
+      rotation: {x: 0.85766983, y: 0.5072134, z: 0.0397529, w: -0.07454428}
+      scale: {x: 0.9999999, y: 0.99999976, z: 0.99999964}
+    - name: Ball_L
+      parentName: Ankle_L
+      position: {x: 0.11284025, y: 0.000000005364418, z: -0.000000038146972}
+      rotation: {x: -0.000000018626448, y: -0.000000033527606, z: -0.2700155, w: 0.96285594}
+      scale: {x: 0.9999998, y: 1.0000005, z: 1.0000001}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
