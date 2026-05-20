@@ -69,7 +69,6 @@ public class Weapon : MonoBehaviour
             Debug.Log("Þarjör zaten dolu!");
         }
     }
-
     public void Shoot()
     {
         if (isReloading || !isInitialized) return;
@@ -103,17 +102,25 @@ public class Weapon : MonoBehaviour
         AudioManager.Instance.Cal2D(currentWeaponData.SilahSesi);
 
         RaycastHit hit;
-        // 100 birimlik devasa bir yeþil çizgi çiz ki gözden kaçmasýn
-        Debug.DrawLine(mainCam.transform.position, mainCam.transform.position + mainCam.transform.forward * 100f, Color.green, 5f);
-        // Raycast'e hitLayerMask eklendi!
+
+        Debug.DrawLine(
+            mainCam.transform.position,
+            mainCam.transform.position + mainCam.transform.forward * 100f,
+            Color.green,
+            5f
+        );
+
         if (Physics.Raycast(mainCam.transform.position, mainCam.transform.forward, out hit, Mathf.Infinity, hitLayerMask))
-        {  
+        {
             Debug.Log("Vurulan Obje: " + hit.collider.name + " | Layer: " + LayerMask.LayerToName(hit.collider.gameObject.layer));
+
             if (hitFXDatabase != null)
             {
                 var surfaceMaterial = hit.collider.sharedMaterial;
                 GameObject fxToSpawn = hitFXDatabase.GetVFXBySurface(surfaceMaterial);
-                if (fxToSpawn != null) Instantiate(fxToSpawn, hit.point, Quaternion.LookRotation(hit.normal));
+
+                if (fxToSpawn != null)
+                    Instantiate(fxToSpawn, hit.point, Quaternion.LookRotation(hit.normal));
             }
             else if (currentWeaponData.hitVFX != null)
             {
@@ -128,23 +135,37 @@ public class Weapon : MonoBehaviour
             }
             else
             {
-                Debug.Log("Raycast hiçbir þeye çarpmadý!");
-                // Hitbox aramasý yapýlýyor
-                ZombieHitbox hitbox = hit.collider.GetComponent<ZombieHitbox>();
-                if (hitbox != null)
+                Debug.Log("Hit edilen collider: " + hit.collider.name);
+                Debug.Log("Root obje: " + hit.collider.transform.root.name);
+
+                // ESKÝ:
+                // ZombieHitbox hitbox = hit.collider.GetComponent<ZombieHitbox>();
+
+                // YENÝ:
+                ZombieHitbox hitbox = hit.collider.GetComponentInParent<ZombieHitbox>();
+
+                if (hitbox == null)
                 {
+                    Debug.Log("ZombieHitbox BULUNAMADI!");
+                }
+                else
+                {
+                    Debug.Log("ZombieHitbox BULUNDU!");
+
                     EventManager.Combat.OnHitMarkerCagir?.Invoke();
 
-                    // Çarpan Hesaplamasý
                     float calculatedDamage = currentWeaponData.damage;
+
                     switch (hitbox.bodyPart)
                     {
                         case ZombieHitbox.BodyPart.Head:
                             calculatedDamage *= currentWeaponData.headMultiplier;
                             break;
+
                         case ZombieHitbox.BodyPart.Body:
                             calculatedDamage *= currentWeaponData.bodyMultiplier;
                             break;
+
                         case ZombieHitbox.BodyPart.Limb:
                             calculatedDamage *= currentWeaponData.limbMultiplier;
                             break;
@@ -156,7 +177,6 @@ public class Weapon : MonoBehaviour
             }
         }
     }
-
     public IEnumerator ReloadRoutine()
     {
         isReloading = true;

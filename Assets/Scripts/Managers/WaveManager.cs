@@ -41,15 +41,23 @@ public class WaveManager : MonoBehaviour
             if (kalanDusmanSayisi <= 0 && spawnKuyrugu.Count == 0)
             {
                 dalgaDevamEdiyor = false;
+                kalanDusmanSayisi = 0;
+                aktifDusmanSayisi = 0;
+
                 suAnkiDalga++;
 
-                if (suAnkiDalga <= dalgalar.Length) HazirlikBaslat();
-                else EventManager.Wave.OnOzelSayacMesaji?.Invoke("LEVEL COMPLETE!");
+                if (suAnkiDalga <= dalgalar.Length)
+                    HazirlikBaslat();
+                else
+                    EventManager.Wave.OnOzelSayacMesaji?.Invoke("LEVEL COMPLETE!");
             }
             return;
         }
 
-        if (hazirlikEvresindeMi) MolaSayaciniYonet();
+        if (hazirlikEvresindeMi)
+        {
+            MolaSayaciniYonet();
+        }
     }
 
     private void HazirlikBaslat()
@@ -104,10 +112,23 @@ public class WaveManager : MonoBehaviour
             while (aktifDusmanSayisi >= aktifDalga.maxActiveEnemies) yield return null;
 
             GameObject siradakiDusman = spawnKuyrugu.Dequeue();
-            if (spawnPoints.Length > 0) siradakiDusman.transform.position = spawnPoints[Random.Range(0, spawnPoints.Length)].position;
-            else siradakiDusman.transform.position = Vector3.zero;
+
+            Vector3 hamPozisyon = Vector3.zero;
+            if (spawnPoints.Length > 0)
+                hamPozisyon = spawnPoints[Random.Range(0, spawnPoints.Length)].position;
+
+            UnityEngine.AI.NavMeshHit hit;
+            if (UnityEngine.AI.NavMesh.SamplePosition(hamPozisyon, out hit, 4.0f, UnityEngine.AI.NavMesh.AllAreas))
+            {
+                siradakiDusman.transform.position = hit.position;
+            }
+            else
+            {
+                siradakiDusman.transform.position = hamPozisyon;
+            }
 
             siradakiDusman.SetActive(true);
+
             aktifDusmanSayisi++;
             yield return new WaitForSeconds(aktifDalga.spawnRate);
         }
@@ -135,8 +156,11 @@ public class WaveManager : MonoBehaviour
                 }
                 else
                 {
-                    obj = Instantiate(enemySetup.enemyPrefab);
-                    obj.name = dusmanTipi; 
+                    // FIX: (0,0,0) konumunda NavMesh hatasý alýnmasýný engellemek için geçerli bir baþlangýç pozisyonu atanýr.
+                    Vector3 baslangicPozisyonu = (spawnPoints != null && spawnPoints.Length > 0) ? spawnPoints[0].position : Vector3.zero;
+
+                    obj = Instantiate(enemySetup.enemyPrefab, baslangicPozisyonu, Quaternion.identity);
+                    obj.name = dusmanTipi;
                 }
 
                 obj.SetActive(false);
