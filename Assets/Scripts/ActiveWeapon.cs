@@ -5,7 +5,7 @@ public class ActiveWeapon : MonoBehaviour
 {
     //[SerializeField] WeaponSO[] weaponDatas;
 
-    [Header("Merkez Veritabaný")]
+    [Header("Merkez Veritabanï¿½")]
     public SilahVeritabaniSO veritabani;
 
     StarterAssetsInputs starterAssetsInputs;
@@ -13,6 +13,7 @@ public class ActiveWeapon : MonoBehaviour
     float timesSinceLastShot = 0f;
     int currentWeaponIndex = 0;
     bool isWeaponActive = true;
+    bool marketAcikMi = false;
 
     private void Awake()
     {
@@ -23,17 +24,19 @@ public class ActiveWeapon : MonoBehaviour
     {
         EventManager.Player.OnSilahSecildi += SilahiKusan;
         EventManager.Shop.OnTuzakSecildi += TuzakKusanildigindaSilahiGizle;
+        EventManager.Shop.OnMarketDurumuDegisti += MarketDurumuDegisti;
     }
 
     private void OnDisable()
     {
         EventManager.Player.OnSilahSecildi -= SilahiKusan;
         EventManager.Shop.OnTuzakSecildi -= TuzakKusanildigindaSilahiGizle;
+        EventManager.Shop.OnMarketDurumuDegisti -= MarketDurumuDegisti;
     }
 
     void Start()
     {
-        // Silahlarý artýk merkez veritabanýndan dolduruyoz
+        // Silahlarï¿½ artï¿½k merkez veritabanï¿½ndan dolduruyoz
         for (int i = 0; i < transform.childCount; i++)
         {
             if (i < veritabani.tumSilahlar.Length)
@@ -46,6 +49,7 @@ public class ActiveWeapon : MonoBehaviour
 
     void Update()
     {
+        if (marketAcikMi) return;
         if (!isWeaponActive) return;
 
         timesSinceLastShot += Time.deltaTime;
@@ -56,6 +60,7 @@ public class ActiveWeapon : MonoBehaviour
 
     void HandleReload()
     {
+        if (marketAcikMi) return;
         if (Input.GetKeyDown(KeyCode.R) && currentWeapon != null)
         {
             currentWeapon.TryReload();
@@ -98,6 +103,7 @@ public class ActiveWeapon : MonoBehaviour
 
     void HandleShoot()
     {
+        if (marketAcikMi) return;
         if (currentWeapon == null || veritabani == null || veritabani.tumSilahlar.Length == 0) return;
 
         if (!starterAssetsInputs.shoot) return;
@@ -111,6 +117,16 @@ public class ActiveWeapon : MonoBehaviour
 
         if (!currentSO.isAutomatic)
         {
+            starterAssetsInputs.shoot = false;
+        }
+    }
+
+    void MarketDurumuDegisti(bool acikMi)
+    {
+        marketAcikMi = acikMi;
+        if (acikMi && starterAssetsInputs != null)
+        {
+            // UI tiklamasiyla ayni framede ates tetiklenmesini engeller.
             starterAssetsInputs.shoot = false;
         }
     }

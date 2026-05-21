@@ -18,11 +18,13 @@ public class WeaponSO : ScriptableObject
     public float reloadTime = 1.5f;
 
 
-    [Header("Ses Ayarlarý")]
+    [Header("Ses Ayarlarï¿½")]
     public string SilahSesi;
 
+    [Header("Game Feel")]
+    public WeaponRecoilProfile recoilProfile;
 
-    [Header("Bölgesel Hasar Çarpanlarý")]
+    [Header("Bï¿½lgesel Hasar ï¿½arpanlarï¿½")]
     public float headMultiplier = 2.0f;
     public float bodyMultiplier = 1.0f;
     public float limbMultiplier = 0.5f;

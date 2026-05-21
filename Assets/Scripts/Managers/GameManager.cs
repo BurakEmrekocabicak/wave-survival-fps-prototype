@@ -27,17 +27,25 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         EventManager.Wave.OnBaseYikildi += OyunuKaybet;
+        EventManager.Wave.OnTumDalgalarTamamlandi += OyunuKazan;
     }
 
     private void OnDisable()
     {
         EventManager.Wave.OnBaseYikildi -= OyunuKaybet;
+        EventManager.Wave.OnTumDalgalarTamamlandi -= OyunuKazan;
     }
 
     private void OyunuKaybet()
     {
         DurumDegistir(OyunDurumu.Kaybedildi);
-        Debug.Log("GAME OVER! Üs Yýkýldý!");
+        Debug.Log("GAME OVER! ï¿½s Yï¿½kï¿½ldï¿½!");
+    }
+
+    private void OyunuKazan()
+    {
+        DurumDegistir(OyunDurumu.Kazanildi);
+        Debug.Log("LEVEL COMPLETE! Tï¿½m dalgalar bitti.");
     }
 
     public void DurumDegistir(OyunDurumu yeniDurum)

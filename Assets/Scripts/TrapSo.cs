@@ -5,10 +5,11 @@ public class TrapSO : ScriptableObject
     public string tuzakAdi;
     public int fiyat;
 
-    [Header("Görseller")]
+    [Header("Gï¿½rseller")]
+    public Sprite trapIcon;
     public GameObject tuzakPrefab;      
     public GameObject hologramPrefab;
 
-    [Header("Fizik Ayarlarý")]
+    [Header("Fizik Ayarlarï¿½")]
     public Vector3 tuzakYarimBoyut = new Vector3(1f, 1f, 1f);
 }

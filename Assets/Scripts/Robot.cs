@@ -21,8 +21,10 @@ public class Robot : MonoBehaviour
     private float farketmeMesafesiKaresi;
     private float saldiriMesafesiKaresi;
     private bool hasAggroed = false;
+    private bool isKnockbackStunned = false;
 
     public string[] idleSesHavuzu;
+    public bool IsKnockbackStunned => isKnockbackStunned;
 
     private void Awake()
     {
@@ -59,12 +61,56 @@ public class Robot : MonoBehaviour
 
     private void Update()
     {
-        // Ölü zombinin gereksiz yere fiziksel hız hesaplamasını ve animator beslemesini engelliyoruz
+        // l zombinin gereksiz yere fiziksel hz hesaplamasn ve animator beslemesini engelliyoruz
         if (currentState == ZombieState.Dead) return;
+        GuncelleHareketAnimasyonu();
+    }
 
-        if (animator != null && agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+    private void GuncelleHareketAnimasyonu()
+    {
+        if (animator == null) return;
+
+        bool hareketEtmiyor = isKnockbackStunned
+            || currentState == ZombieState.Staggered
+            || currentState == ZombieState.Attacking;
+
+        if (hareketEtmiyor)
+        {
+            animator.SetFloat("Speed", 0f);
+            return;
+        }
+
+        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
             animator.SetFloat("Speed", agent.velocity.magnitude);
+        }
+    }
+
+    public void SetKnockbackStun(bool aktif)
+    {
+        if (currentState == ZombieState.Dead) return;
+
+        isKnockbackStunned = aktif;
+
+        if (aktif)
+        {
+            currentState = ZombieState.Staggered;
+            if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+            {
+                agent.isStopped = true;
+                agent.ResetPath();
+            }
+            if (animator != null)
+            {
+                animator.SetFloat("Speed", 0f);
+                animator.SetTrigger("Hit");
+            }
+            return;
+        }
+
+        if (currentState == ZombieState.Staggered)
+        {
+            currentState = ZombieState.Chasing;
         }
     }
 
@@ -72,33 +118,33 @@ public class Robot : MonoBehaviour
     {
         while (currentState != ZombieState.Dead)
         {
-            // KESİN KORUMA: Ajan aktif değilse veya NavMesh'e henüz oturmadıysa frame atla
+            // KESN KORUMA: Ajan aktif deilse veya NavMesh'e henz oturmadysa frame atla
             if (agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh)
             {
                 yield return new WaitForSeconds(delay);
                 continue;
             }
 
-            // Sendeleme veya saldırı durumunda hareket etmesini engelle
-            if (currentState == ZombieState.Staggered || currentState == ZombieState.Attacking)
+            // Sendeleme veya saldr durumunda hareket etmesini engelle
+            if (isKnockbackStunned || currentState == ZombieState.Staggered || currentState == ZombieState.Attacking)
             {
-                agent.isStopped = true;
+                if (agent.isActiveAndEnabled && agent.isOnNavMesh) agent.isStopped = true;
                 yield return new WaitForSeconds(delay);
                 continue;
             }
 
-            // Takip durumundaysa ve her şey yolundaysa ajanı yürüt
+            // Takip durumundaysa ve her ey yolundaysa ajan yrt
             agent.isStopped = false;
 
             if (player != null && baseKonumu != null)
             {
                 float oyuncuyaOlanMesafeKaresi = (transform.position - player.transform.position).sqrMagnitude;
 
-                // Hedef Seçimi
+                // Hedef Seimi
                 Transform guncelHedef = (oyuncuyaOlanMesafeKaresi <= farketmeMesafesiKaresi) ? player.transform : baseKonumu;
                 HedefBelirle(guncelHedef.position, guncelHedef == player.transform);
 
-                // Saldırı Kontrolü
+                // Saldr Kontrol
                 float hedefeOlanMesafeKaresi = (transform.position - guncelHedef.position).sqrMagnitude;
                 if (hedefeOlanMesafeKaresi <= saldiriMesafesiKaresi)
                 {
@@ -137,27 +183,33 @@ public class Robot : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
 
-        // Eğer rutin beklenirken zombi öldüyse durumu tekrar Chasing'e çekmesini engelliyoruz
+        // Eer rutin beklenirken zombi ldyse durumu tekrar Chasing'e ekmesini engelliyoruz
         if (currentState == ZombieState.Dead) yield break;
 
         currentState = ZombieState.Chasing;
     }
 
-    public void TakeHitStagger()
+    public void TakeHitStagger(float sure = 0.5f)
     {
         if (currentState == ZombieState.Dead) return;
-        StartCoroutine(StaggerRoutine());
+        StartCoroutine(StaggerRoutine(sure));
     }
 
-    private IEnumerator StaggerRoutine()
+    private IEnumerator StaggerRoutine(float sure)
     {
+        if (isKnockbackStunned) yield break;
+
         currentState = ZombieState.Staggered;
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) agent.isStopped = true;
 
-        if (animator != null) animator.SetTrigger("Hit");
-        yield return new WaitForSeconds(0.5f);
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", 0f);
+            animator.SetTrigger("Hit");
+        }
+        yield return new WaitForSeconds(sure);
 
-        if (currentState == ZombieState.Dead) yield break;
+        if (currentState == ZombieState.Dead || isKnockbackStunned) yield break;
 
         currentState = ZombieState.Chasing;
     }
@@ -165,6 +217,7 @@ public class Robot : MonoBehaviour
     public void Die()
     {
         currentState = ZombieState.Dead;
+        isKnockbackStunned = false;
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) agent.isStopped = true;
 
         StopAllCoroutines();

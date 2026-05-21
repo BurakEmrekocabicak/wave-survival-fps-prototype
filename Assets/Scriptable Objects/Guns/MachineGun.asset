@@ -24,6 +24,7 @@ MonoBehaviour:
   maxTotalAmmo: 120
   reloadTime: 2
   SilahSesi: AkSesi
+  recoilProfile: {fileID: 11400000, guid: c059a6bbc63c9e04f84c0ee9aae9874d, type: 2}
   headMultiplier: 3
   bodyMultiplier: 1.5
   limbMultiplier: 1

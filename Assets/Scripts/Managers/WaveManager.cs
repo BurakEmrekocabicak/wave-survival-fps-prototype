@@ -1,15 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class WaveManager : MonoBehaviour
 {
     public static WaveManager Instance;
 
-    [Header("Dalga Ayarlarý")]
+    [Header("Dalga Ayarlarï¿½")]
     public WaveSettings[] dalgalar;
     public Transform[] spawnPoints;
     public float hazirlikSuresi = 60f;
+
+    [Header("Spawn Juice (prefab yoksa atlanir)")]
+    [SerializeField] private GameObject fallbackSpawnVfx;
+    [SerializeField] private string fallbackSpawnSoundId = "ZombieSpawn";
 
     private int suAnkiDalga = 1;
     private float mevcutSayac;
@@ -49,7 +54,10 @@ public class WaveManager : MonoBehaviour
                 if (suAnkiDalga <= dalgalar.Length)
                     HazirlikBaslat();
                 else
+                {
+                    EventManager.Wave.OnTumDalgalarTamamlandi?.Invoke();
                     EventManager.Wave.OnOzelSayacMesaji?.Invoke("LEVEL COMPLETE!");
+                }
             }
             return;
         }
@@ -118,16 +126,13 @@ public class WaveManager : MonoBehaviour
                 hamPozisyon = spawnPoints[Random.Range(0, spawnPoints.Length)].position;
 
             UnityEngine.AI.NavMeshHit hit;
+            Vector3 spawnPos = hamPozisyon;
             if (UnityEngine.AI.NavMesh.SamplePosition(hamPozisyon, out hit, 4.0f, UnityEngine.AI.NavMesh.AllAreas))
             {
-                siradakiDusman.transform.position = hit.position;
-            }
-            else
-            {
-                siradakiDusman.transform.position = hamPozisyon;
+                spawnPos = hit.position;
             }
 
-            siradakiDusman.SetActive(true);
+            yield return StartCoroutine(SpawnDusmanCoroutine(siradakiDusman, spawnPos));
 
             aktifDusmanSayisi++;
             yield return new WaitForSeconds(aktifDalga.spawnRate);
@@ -156,7 +161,7 @@ public class WaveManager : MonoBehaviour
                 }
                 else
                 {
-                    // FIX: (0,0,0) konumunda NavMesh hatasý alýnmasýný engellemek için geçerli bir baþlangýç pozisyonu atanýr.
+                    // FIX: (0,0,0) konumunda NavMesh hatasï¿½ alï¿½nmasï¿½nï¿½ engellemek iï¿½in geï¿½erli bir baï¿½langï¿½ï¿½ pozisyonu atanï¿½r.
                     Vector3 baslangicPozisyonu = (spawnPoints != null && spawnPoints.Length > 0) ? spawnPoints[0].position : Vector3.zero;
 
                     obj = Instantiate(enemySetup.enemyPrefab, baslangicPozisyonu, Quaternion.identity);
@@ -180,6 +185,42 @@ public class WaveManager : MonoBehaviour
         foreach (var enemy in geciciDeste)
         {
             spawnKuyrugu.Enqueue(enemy);
+        }
+    }
+
+    private IEnumerator SpawnDusmanCoroutine(GameObject dusman, Vector3 spawnPos)
+    {
+        dusman.transform.position = spawnPos;
+
+        EnemySpawnPresentation presentation = dusman.GetComponent<EnemySpawnPresentation>();
+        if (presentation != null)
+        {
+            presentation.PlaySpawnVfxAndSound(spawnPos);
+            dusman.SetActive(true);
+            yield return presentation.ScalePopRoutine();
+        }
+        else
+        {
+            if (fallbackSpawnVfx != null)
+            {
+                GameObject fx = Instantiate(fallbackSpawnVfx, spawnPos, Quaternion.identity);
+                Destroy(fx, 2f);
+            }
+            if (AudioManager.Instance != null && !string.IsNullOrEmpty(fallbackSpawnSoundId))
+            {
+                AudioManager.Instance.Cal3D(fallbackSpawnSoundId, spawnPos);
+            }
+            dusman.SetActive(true);
+        }
+
+        NavMeshAgent agent = dusman.GetComponent<NavMeshAgent>();
+        if (agent != null)
+        {
+            NavMeshHit navHit;
+            if (NavMesh.SamplePosition(spawnPos, out navHit, 2f, NavMesh.AllAreas))
+            {
+                agent.Warp(navHit.position);
+            }
         }
     }
 

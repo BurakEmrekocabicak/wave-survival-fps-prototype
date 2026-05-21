@@ -4,10 +4,12 @@ using UnityEngine;
 
 public class CiviTuzagi : MonoBehaviour
 {
-    [Header("Tuzak Ayarlarý")]
+    [Header("Tuzak Ayarlari")]
     public float hasarMiktari = 2f;
-    public float hasarGecikmesi = 0.2f;
+    public float hasarGecikmesi = 0.06f;
     public float beklemeSuresi = 1.5f;
+    [SerializeField] private string trapTriggerSoundId = "TrapTrigger";
+    [SerializeField] private GameObject trapTriggerVfxPrefab;
 
     private Animator anim;
     private bool hazirMi = true;
@@ -21,8 +23,7 @@ public class CiviTuzagi : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Tuzaða þu an biri bastý: " + other.gameObject.name);
-        EnemyHealth dusman = other.GetComponent<EnemyHealth>();
+        EnemyHealth dusman = other.GetComponentInParent<EnemyHealth>();
 
         if (dusman != null && !ustundekiDusmanlar.Contains(dusman))
         {
@@ -36,7 +37,7 @@ public class CiviTuzagi : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        EnemyHealth dusman = other.GetComponent<EnemyHealth>();
+        EnemyHealth dusman = other.GetComponentInParent<EnemyHealth>();
 
         if (dusman != null && ustundekiDusmanlar.Contains(dusman))
         {
@@ -50,14 +51,26 @@ public class CiviTuzagi : MonoBehaviour
 
         if (anim != null) anim.SetTrigger("TrapTrigger");
 
+        if (trapTriggerVfxPrefab != null)
+        {
+            GameObject fx = Instantiate(trapTriggerVfxPrefab, transform.position, Quaternion.identity);
+            Destroy(fx, 1.5f);
+        }
+        if (AudioManager.Instance != null && !string.IsNullOrEmpty(trapTriggerSoundId))
+        {
+            AudioManager.Instance.Cal3D(trapTriggerSoundId, transform.position);
+        }
+
         yield return new WaitForSeconds(hasarGecikmesi);
         for (int i = ustundekiDusmanlar.Count - 1; i >= 0; i--)
         {
             if (ustundekiDusmanlar[i] != null && ustundekiDusmanlar[i].gameObject.activeInHierarchy)
             {
-                //TakeDamage fonksiyonunu çaðýrýyoruz
-                ustundekiDusmanlar[i].TakeDamage(hasarMiktari);
-                if (!ustundekiDusmanlar[i].GetComponent<Collider>().enabled)
+                Vector3 vurusYonu = (ustundekiDusmanlar[i].transform.position - transform.position).normalized;
+                ustundekiDusmanlar[i].TakeDamage(hasarMiktari, ZombieHitbox.BodyPart.Body, vurusYonu);
+
+                Collider col = ustundekiDusmanlar[i].GetComponent<Collider>();
+                if (col != null && !col.enabled)
                 {
                     ustundekiDusmanlar.RemoveAt(i);
                 }

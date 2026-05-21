@@ -61,7 +61,7 @@ public class PlayerKick : MonoBehaviour
                 AudioManager.Instance.Cal2D("ShieldHit");
                 kalkan.TekmeYedi(mainCam.transform.forward);
                 Debug.Log("Kalkan parçalandý!");
-                EventManager.Combat.OnDusmanVuruldu?.Invoke();
+                EventManager.Combat.OnDusmanVuruldu?.Invoke(ZombieHitbox.BodyPart.Body);
                 kalkanKirildi = true;
                 break;
             }
@@ -76,7 +76,7 @@ public class PlayerKick : MonoBehaviour
                 {
                     zombiKnockback.TekmeYedi(mainCam.transform.forward);
                     Debug.Log("Zombi geriye fýrlatýldý ve sersemledi!");
-                    EventManager.Combat.OnDusmanVuruldu?.Invoke();
+                    EventManager.Combat.OnDusmanVuruldu?.Invoke(ZombieHitbox.BodyPart.Body);
                     break;
                 }
             }

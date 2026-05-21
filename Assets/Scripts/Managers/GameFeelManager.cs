@@ -1,87 +1,114 @@
 using UnityEngine;
-using System.Collections;
 using Cinemachine;
+using System.Collections;
 
 public class GameFeelManager : MonoBehaviour
 {
-    [SerializeField] private Transform cameraTransform;
-    [SerializeField] private float shakeDuration = 0.15f;
-    [SerializeField] private float shake = 0.1f;
-    [SerializeField] private float pauseDuration = 0.07f;
-    private Vector3 originalCameraPos;
+    public static GameFeelManager Instance { get; private set; }
 
-    private CinemachineImpulseSource impulseSource;
+    [Header("Zorunlu Referanslar")]
+    [SerializeField] private Transform recoilAnchor; // ViewModelRoot altýndaki Recoil objesi
+    [SerializeField] private CinemachineImpulseSource impulseSource;
+
+    [Header("Hit Pause Ayarlarý")]
+    [SerializeField] private float pauseDuration = 0.04f;
+    [SerializeField] private float headshotPauseDuration = 0.07f;
+
+    [Header("Sarsýntý Gücü")]
+    [SerializeField] private float bodyShakeForce = 0.5f;
+    [SerializeField] private float headshotShakeForce = 1.5f;
+    [SerializeField] private float kickShakeForce = 1.0f;
+
+    [Header("Recoil Ayarlarý")]
+    [SerializeField] private bool useRotationKick = false;
+    [SerializeField] private float returnSpeed = 18f;
+
+    // Vektörel Sarsýntý Yönleri (Z=0, clipping imkansýz)
+    private Vector3 hsDir = new Vector3(0.5f, 1f, 0f);
+    private Vector3 bsDir = new Vector3(0.2f, -0.5f, 0f);
+
+    private Vector3 recoilPositionOffset;
+    private Vector3 recoilRotationOffset;
 
     private void Awake()
     {
-        if (cameraTransform == null) cameraTransform = Camera.main.transform;
-        originalCameraPos = cameraTransform.localPosition;
-        impulseSource = GetComponent<CinemachineImpulseSource>();
+        Instance = this;
     }
 
     private void OnEnable()
     {
         EventManager.Player.OnAtesEdildi += TetikleCameraShake;
-        EventManager.Combat.OnDusmanVuruldu += TetikleHitPause;
-        EventManager.Combat.OnTekmeAtildi += TetikleEkranSarsintisi;
+        EventManager.Combat.OnDusmanVuruldu += TetikleHitPauseVeSarsinti;
+        EventManager.Combat.OnTekmeAtildi += TetikleTekmeSarsintisi;
     }
 
     private void OnDisable()
     {
         EventManager.Player.OnAtesEdildi -= TetikleCameraShake;
-        EventManager.Combat.OnDusmanVuruldu -= TetikleHitPause;
-        EventManager.Combat.OnTekmeAtildi -= TetikleEkranSarsintisi;
+        EventManager.Combat.OnDusmanVuruldu -= TetikleHitPauseVeSarsinti;
+        EventManager.Combat.OnTekmeAtildi -= TetikleTekmeSarsintisi;
     }
 
-    private void TetikleCameraShake()
+    private void LateUpdate()
     {
-        StopAllCoroutines();
-        StartCoroutine(CameraShakeRoutine());
+        // Silah tepmesi (Viewmodel üzerinden)
+        recoilPositionOffset = Vector3.Lerp(recoilPositionOffset, Vector3.zero, Time.unscaledDeltaTime * returnSpeed);
+        recoilAnchor.localPosition = recoilPositionOffset;
+
+        if (useRotationKick)
+        {
+            recoilRotationOffset = Vector3.Lerp(recoilRotationOffset, Vector3.zero, Time.unscaledDeltaTime * returnSpeed);
+            recoilAnchor.localRotation = Quaternion.Euler(recoilRotationOffset);
+        }
     }
 
-    private IEnumerator CameraShakeRoutine()
+    private void TetikleCameraShake(WeaponSO weaponData)
     {
-        float elapsed = 0.0f;
+        if (weaponData == null || weaponData.recoilProfile == null) return;
+        WeaponRecoilProfile profile = weaponData.recoilProfile;
 
-        Vector3 recoilPos = originalCameraPos + new Vector3(
-            Random.Range(-shake, shake) * 0.2f,
-            shake * 0.5f, -shake
+        // KRÝTÝK: Z eksenini 0'a sabitledik, clipping bitti!
+        recoilPositionOffset += new Vector3(
+            Random.Range(-profile.fireKickPosition.x, profile.fireKickPosition.x),
+            profile.fireKickPosition.y,
+            0
         );
 
-        float attackTime = shakeDuration * 0.3f;
-        while (elapsed < attackTime)
-        {
-            cameraTransform.localPosition = Vector3.Lerp(originalCameraPos, recoilPos, elapsed / attackTime);
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
+        if (!useRotationKick) return;
 
-        elapsed = 0.0f;
-        float decayTime = shakeDuration * 0.7f;
-        while (elapsed < decayTime)
-        {
-            cameraTransform.localPosition = Vector3.Lerp(recoilPos, originalCameraPos, elapsed / decayTime);
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        cameraTransform.localPosition = originalCameraPos;
+        recoilRotationOffset += new Vector3(
+            profile.fireKickRotation.x,
+            Random.Range(-profile.fireKickRotation.y, profile.fireKickRotation.y),
+            Random.Range(-profile.fireKickRotation.z, profile.fireKickRotation.z)
+        );
     }
 
-    private void TetikleHitPause()
+    private void TetikleHitPauseVeSarsinti(ZombieHitbox.BodyPart bodyPart)
     {
-        StartCoroutine(HitPauseRoutine());
+        bool isHeadshot = bodyPart == ZombieHitbox.BodyPart.Head;
+
+        // 1. Hit Pause
+        float sure = isHeadshot ? headshotPauseDuration : pauseDuration;
+        StartCoroutine(HitPauseRoutine(sure));
+
+        // 2. Vektörel Sarsýntý (Kafa/Gövde ayrýmý)
+        if (impulseSource != null)
+        {
+            Vector3 dir = isHeadshot ? hsDir : bsDir;
+            float force = isHeadshot ? headshotShakeForce : bodyShakeForce;
+            impulseSource.GenerateImpulse(dir.normalized * force);
+        }
     }
 
-    private IEnumerator HitPauseRoutine()
+    private IEnumerator HitPauseRoutine(float sure)
     {
-        Time.timeScale = 0f;
-        yield return new WaitForSecondsRealtime(pauseDuration);
+        Time.timeScale = 0.05f; // Oyunun akýþýný bozmadan vurma hissi
+        yield return new WaitForSecondsRealtime(sure);
         Time.timeScale = 1f;
     }
 
-    private void TetikleEkranSarsintisi()
+    private void TetikleTekmeSarsintisi()
     {
-        if (impulseSource != null) impulseSource.GenerateImpulse(1f);
+        if (impulseSource != null) impulseSource.GenerateImpulse(kickShakeForce);
     }
 }

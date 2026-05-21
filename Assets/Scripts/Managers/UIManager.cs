@@ -7,10 +7,11 @@ public class UIManager : MonoBehaviour
     [Header("Paneller & UI")]
     public TextMeshProUGUI baseCanText;
     public GameObject gameOverPanel;
+    public GameObject gameWinPanel;
     public GameObject crosshairUI;
     public GameObject marketPanel;
 
-    [Header("Dalga & Süre UI")]
+    [Header("Dalga & Sï¿½re UI")]
     public TextMeshProUGUI dalgaBilgiText;
     public TextMeshProUGUI sayacText;
 
@@ -18,6 +19,7 @@ public class UIManager : MonoBehaviour
     {
         EventManager.Wave.OnBaseCanDegisti += UpdateBaseHealthUI;
         EventManager.Wave.OnBaseYikildi += ShowGameOverScreen;
+        EventManager.Wave.OnTumDalgalarTamamlandi += ShowGameWinScreen;
         EventManager.Shop.OnMarketDurumuDegisti += ToggleMarketUI;
         EventManager.Wave.OnDalgaDegisti += UpdateDalgaUI;
         EventManager.Wave.OnMolaSayaciDegisti += UpdateSayacUI;
@@ -28,6 +30,7 @@ public class UIManager : MonoBehaviour
     {
         EventManager.Wave.OnBaseCanDegisti -= UpdateBaseHealthUI;
         EventManager.Wave.OnBaseYikildi -= ShowGameOverScreen;
+        EventManager.Wave.OnTumDalgalarTamamlandi -= ShowGameWinScreen;
         EventManager.Shop.OnMarketDurumuDegisti -= ToggleMarketUI;
         EventManager.Wave.OnDalgaDegisti -= UpdateDalgaUI;
         EventManager.Wave.OnMolaSayaciDegisti -= UpdateSayacUI;
@@ -37,6 +40,7 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (gameWinPanel != null) gameWinPanel.SetActive(false);
     }
 
     private void UpdateBaseHealthUI(int guncelCan) { if (baseCanText != null) baseCanText.text = "Base Health: " + guncelCan; }
@@ -52,8 +56,16 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    private void ShowGameWinScreen()
+    {
+        if (gameWinPanel != null) gameWinPanel.SetActive(true);
+        if (crosshairUI != null) crosshairUI.SetActive(false);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     public void RestartGame() { Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); }
-    public void QuitToMainMenu() { Time.timeScale = 1f; Debug.Log("Ana Menüye Dönülüyor..."); }
+    public void QuitToMainMenu() { Time.timeScale = 1f; Debug.Log("Ana Menï¿½ye Dï¿½nï¿½lï¿½yor..."); }
 
     private void ToggleMarketUI(bool acikMi)
     {

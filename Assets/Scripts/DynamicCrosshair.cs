@@ -13,8 +13,12 @@ public class DynamicCrosshair : MonoBehaviour
 
     [SerializeField] Image hitMarkerImage;
     [SerializeField] float hitMarkerSuresi = 0.1f;
+    [SerializeField] Color bodyHitColor = new Color(1f, 0.2f, 0.2f, 1f);
+    [SerializeField] Color headHitColor = new Color(1f, 0.95f, 0.2f, 1f);
 
-    [Header("Hareket Ayarlarý")]
+    private Color aktifHitRenk;
+
+    [Header("Hareket Ayarlar")]
     [SerializeField] float durmaAraligi = 5f;
     [SerializeField] float maksimumAralik = 35f;
     [SerializeField] float yumusaklik = 15f;
@@ -46,15 +50,17 @@ public class DynamicCrosshair : MonoBehaviour
 
         hedefAralik = Mathf.Lerp(hedefAralik, durmaAraligi, Time.deltaTime * yumusaklik);
 
-        // Hit marker kontrolü
+        // Hit marker kontrol
         if (anlikHitMarkerSuresi > 0)
         {
             anlikHitMarkerSuresi -= Time.deltaTime;
-            hitMarkerImage.color = new Color(1f, 0f, 0f, 1f);
+            hitMarkerImage.color = aktifHitRenk;
         }
-        else
+        else if (hitMarkerImage != null)
         {
-            hitMarkerImage.color = new Color(1f, 0f,0f, 0f);
+            Color c = aktifHitRenk;
+            c.a = 0f;
+            hitMarkerImage.color = c;
         }
     }
 
@@ -63,8 +69,9 @@ public class DynamicCrosshair : MonoBehaviour
         hedefAralik = durmaAraligi + (hizCarpani * maksimumAralik);
     }
 
-    private void GosterHitMarker()
+    private void GosterHitMarker(ZombieHitbox.BodyPart bodyPart)
     {
-        anlikHitMarkerSuresi = hitMarkerSuresi;
+        anlikHitMarkerSuresi = bodyPart == ZombieHitbox.BodyPart.Head ? hitMarkerSuresi * 1.35f : hitMarkerSuresi;
+        aktifHitRenk = bodyPart == ZombieHitbox.BodyPart.Head ? headHitColor : bodyHitColor;
     }
 }

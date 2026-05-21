@@ -1,16 +1,23 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public class ShopManager : MonoBehaviour
 {
-    [Header("Merkez Veritabaný")]
-    public SilahVeritabaniSO veritabani;
+    public static ShopManager Instance;
 
+    [Header("Merkez Veritabani")]
+    public SilahVeritabaniSO silahVeritabani;
+    public TrapVeritabaniSO tuzakVeritabani;
 
     public GameObject satirPrefab;
     public Transform marketPaneli;
 
-    void Start()
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
+    }
+
+    private void Start()
     {
         MarketListesiniOlustur();
     }
@@ -21,13 +28,50 @@ public class ShopManager : MonoBehaviour
         {
             Destroy(cocuk.gameObject);
         }
-        for (int i = 0; i < veritabani.tumSilahlar.Length; i++)
+
+        if (silahVeritabani != null && silahVeritabani.tumSilahlar != null)
         {
-            WeaponSO silah = veritabani.tumSilahlar[i];
-            bool oyuncuBuSilahaSahipMi = InventoryManager.Instance.acilanSilahKilitleri.Contains(i);
-            GameObject yeniSatir = Instantiate(satirPrefab, marketPaneli);
-            MarketButton butonScripti = yeniSatir.GetComponent<MarketButton>();
-            butonScripti.KurulumYap(silah, oyuncuBuSilahaSahipMi);
+            for (int i = 0; i < silahVeritabani.tumSilahlar.Length; i++)
+            {
+                WeaponSO silah = silahVeritabani.tumSilahlar[i];
+                bool sahipMi = InventoryManager.Instance != null && InventoryManager.Instance.acilanSilahKilitleri.Contains(i);
+                GameObject yeniSatir = Instantiate(satirPrefab, marketPaneli);
+                yeniSatir.GetComponent<MarketButton>().KurulumYap(silah, sahipMi);
+            }
         }
+
+        if (tuzakVeritabani != null && tuzakVeritabani.tumTuzaklar != null)
+        {
+            foreach (TrapSO tuzak in tuzakVeritabani.tumTuzaklar)
+            {
+                if (tuzak == null) continue;
+                GameObject yeniSatir = Instantiate(satirPrefab, marketPaneli);
+                yeniSatir.GetComponent<MarketButton>().KurulumYap(tuzak);
+            }
+        }
+    }
+
+    public bool TuzakSatinAl(TrapSO tuzak)
+    {
+        if (tuzak == null)
+        {
+            Debug.LogWarning("Tuzak satin alma basarisiz: Tuzak verisi yok.");
+            return false;
+        }
+
+        if (EconomyManager.Instance == null)
+        {
+            Debug.LogWarning("Tuzak satin alma basarisiz: EconomyManager bulunamadi.");
+            return false;
+        }
+
+        if (!EconomyManager.Instance.ParaHarcaDene(tuzak.fiyat))
+        {
+            Debug.LogWarning("Tuzak satin alma basarisiz: Para yetersiz.");
+            return false;
+        }
+
+        EventManager.Shop.OnTuzakSatinAlindi?.Invoke(tuzak);
+        return true;
     }
 }

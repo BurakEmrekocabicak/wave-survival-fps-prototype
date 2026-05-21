@@ -944,6 +944,8 @@ GameObject:
   - component: {fileID: 8254298461199110376}
   - component: {fileID: 5929048132779930934}
   - component: {fileID: 1862569676558613059}
+  - component: {fileID: -8741205850460617018}
+  - component: {fileID: -2749244391638174739}
   m_Layer: 6
   m_Name: zombie 1
   m_TagString: Enemy
@@ -1052,6 +1054,7 @@ MonoBehaviour:
   zombiMeshRenderer: {fileID: 3614929069763441624}
   rootOffset: {fileID: 8713717230551738903}
   deathGroundY: -0.7
+  headshotStaggerDuration: 0.35
 --- !u!195 &8254298461199110376
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1116,6 +1119,65 @@ MonoBehaviour:
   geriyeItilmeMesafesi: 2.5
   kaymaSuresi: 0.15
   sersemlemeSuresi: 1.5
+--- !u!114 &-8741205850460617018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4056691689352871614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f03ee35069081940b8f7cd3735d118d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pushRoot: {fileID: 4642351225113553823}
+  normalPushDistance: 0.45
+  headshotPushDistance: 0.85
+  pushDuration: 0.14
+  normalAnimSpeed: 1.15
+  headshotAnimSpeed: 1.3
+  headshotDeathSoundId: HeadshotKill
+--- !u!114 &-2749244391638174739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4056691689352871614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 711672e1df5235142889fa2d5975b039, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  introDuration: 0.28
+  scaleCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spawnVfxPrefab: {fileID: 2989695840183869245, guid: b1f211e6d61734d479f24c02c8950efd, type: 3}
+  spawnSoundId: ZombieSpawn
+  useScalePop: 1
 --- !u!1 &4377922876691321298
 GameObject:
   m_ObjectHideFlags: 0

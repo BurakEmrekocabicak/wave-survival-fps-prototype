@@ -1,7 +1,5 @@
 using UnityEngine;
 using TMPro;
-using System.Runtime.CompilerServices;
-using UnityEditor.ShaderKeywordFilter;
 
 public class EconomyManager : MonoBehaviour
 {
@@ -42,13 +40,21 @@ public class EconomyManager : MonoBehaviour
 
 
 
+    public bool ParaHarcaDene(int miktar)
+    {
+        if (miktar < 0) return false;
+        if (guncelPara < miktar) return false;
+
+        guncelPara -= miktar;
+        ParaGuncelleUI();
+        return true;
+    }
+
     public void ParaHarca(int miktar)
     {
-        if (guncelPara >= miktar)
+        if (ParaHarcaDene(miktar))
         {
-            guncelPara -= miktar;
-
-            ParaGuncelleUI();
+            return;
         }
     }
     void ParaGuncelleUI()

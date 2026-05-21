@@ -12,14 +12,14 @@ public class ZombieHitbox : MonoBehaviour
     public EnemyHealth anaSaglikScripti; 
 
     // Hasar hesaplamasý artýk silahýn kendisi tarafýndan yapýlýp buraya gönderilecek
-    public void HasarIlet(float gerceklesecekHasar)
+    public void HasarIlet(float gerceklesecekHasar, Vector3 vurusYonu)
     {
         if (anaSaglikScripti == null)
         {
-            Debug.LogWarning("Ana saðlýk scripti Hitbox'a atanmamýþ!");
+            Debug.LogWarning("Ana saglik scripti Hitbox'a atanmamis!");
             return;
         }
 
-        anaSaglikScripti.TakeDamage((int)gerceklesecekHasar);
+        anaSaglikScripti.TakeDamage(gerceklesecekHasar, bodyPart, vurusYonu);
     }
 }

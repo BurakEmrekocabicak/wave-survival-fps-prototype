@@ -16,7 +16,7 @@ public class Weapon : MonoBehaviour
 
     private Camera mainCam;
 
-    [Header("Raycast Ayarlarý")]
+    [Header("Raycast Ayarlarï¿½")]
     public LayerMask hitLayerMask = Physics.DefaultRaycastLayers;
 
     private void Awake()
@@ -66,7 +66,7 @@ public class Weapon : MonoBehaviour
         }
         else if (currentMagAmmo == currentWeaponData.magCapacity)
         {
-            Debug.Log("Þarjör zaten dolu!");
+            Debug.Log("ï¿½arjï¿½r zaten dolu!");
         }
     }
     public void Shoot()
@@ -75,7 +75,7 @@ public class Weapon : MonoBehaviour
 
         if (currentMagAmmo <= 0)
         {
-            Debug.Log("Mermi bitti, R'ye basmalýsýn!");
+            Debug.Log("Mermi bitti, R'ye basmalï¿½sï¿½n!");
             return;
         }
 
@@ -98,7 +98,7 @@ public class Weapon : MonoBehaviour
             animator.SetTrigger("AtesEt");
         }
 
-        EventManager.Player.OnAtesEdildi?.Invoke();
+        EventManager.Player.OnAtesEdildi?.Invoke(currentWeaponData);
         AudioManager.Instance.Cal2D(currentWeaponData.SilahSesi);
 
         RaycastHit hit;
@@ -138,41 +138,32 @@ public class Weapon : MonoBehaviour
                 Debug.Log("Hit edilen collider: " + hit.collider.name);
                 Debug.Log("Root obje: " + hit.collider.transform.root.name);
 
-                // ESKÝ:
+                // ESKï¿½:
                 // ZombieHitbox hitbox = hit.collider.GetComponent<ZombieHitbox>();
 
-                // YENÝ:
+                // YENï¿½:
                 ZombieHitbox hitbox = hit.collider.GetComponentInParent<ZombieHitbox>();
 
-                if (hitbox == null)
+                if (hitbox != null)
                 {
-                    Debug.Log("ZombieHitbox BULUNAMADI!");
-                }
-                else
-                {
-                    Debug.Log("ZombieHitbox BULUNDU!");
-
-                    EventManager.Combat.OnHitMarkerCagir?.Invoke();
+                    EventManager.Combat.OnHitMarkerCagir?.Invoke(hitbox.bodyPart);
 
                     float calculatedDamage = currentWeaponData.damage;
-
                     switch (hitbox.bodyPart)
                     {
                         case ZombieHitbox.BodyPart.Head:
                             calculatedDamage *= currentWeaponData.headMultiplier;
                             break;
-
                         case ZombieHitbox.BodyPart.Body:
                             calculatedDamage *= currentWeaponData.bodyMultiplier;
                             break;
-
                         case ZombieHitbox.BodyPart.Limb:
                             calculatedDamage *= currentWeaponData.limbMultiplier;
                             break;
                     }
 
-                    hitbox.HasarIlet(calculatedDamage);
-                    EventManager.Combat.OnDusmanVuruldu?.Invoke();
+                    hitbox.HasarIlet(calculatedDamage, mainCam.transform.forward);
+                    EventManager.Combat.OnDusmanVuruldu?.Invoke(hitbox.bodyPart);
                 }
             }
         }

@@ -4,24 +4,29 @@ using UnityEngine.AI;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [Header("Düþman Ayarlarý")]
+    [Header("Dusman Ayarlari")]
     [SerializeField] float health;
     [SerializeField] int kacAltin = 20;
     public Kalkan zombiKalkani;
     [SerializeField] float olumSuresi = 1.5f;
     private CapsuleCollider anaKapsulCollider;
 
-    [Header("Görsel Hizalama Ayarlarý")]
+    [Header("Gorsel Hizalama Ayarlari")]
     [SerializeField] private Transform modelRoot;
-    // Zombinin asýl görünür gövdesine ait SkinnedMeshRenderer bileþeni
     [SerializeField] private SkinnedMeshRenderer zombiMeshRenderer;
     [SerializeField] private Transform rootOffset;
     [SerializeField] private float deathGroundY = 0f;
+
+    [Header("Combat Juice")]
+    [SerializeField] private float headshotStaggerDuration = 0.35f;
+
     Animator anim;
     bool isDead = false;
     NavMeshAgent agent;
     Collider m_collider;
     Robot robotBeyni;
+    EnemyDeathFeedback deathFeedback;
+    private Vector3 prefabLocalScale;
 
     private void Awake()
     {
@@ -30,6 +35,8 @@ public class EnemyHealth : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         robotBeyni = GetComponent<Robot>();
         anaKapsulCollider = GetComponent<CapsuleCollider>();
+        deathFeedback = GetComponent<EnemyDeathFeedback>();
+        prefabLocalScale = transform.localScale;
     }
 
     private void OnEnable()
@@ -52,25 +59,37 @@ public class EnemyHealth : MonoBehaviour
         {
             modelRoot.localPosition = Vector3.zero;
         }
+
+        transform.localScale = prefabLocalScale;
+        if (anim != null) anim.speed = 1f;
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(float damage, ZombieHitbox.BodyPart bodyPart, Vector3 vurusYonu)
     {
         if (isDead) return;
         health -= damage;
-        AudioManager.Instance.Cal3D("ZombiHit", transform.position);
 
-        if (health <= 0)
+        if (bodyPart == ZombieHitbox.BodyPart.Head)
         {
-            Die();
+            AudioManager.Instance.Cal3D("HeadshotHit", transform.position);
         }
         else
         {
-            if (robotBeyni != null) robotBeyni.TakeHitStagger();
+            AudioManager.Instance.Cal3D("ZombiHit", transform.position);
+        }
+
+        if (health <= 0)
+        {
+            Die(bodyPart, vurusYonu);
+        }
+        else if (robotBeyni != null)
+        {
+            float staggerSure = bodyPart == ZombieHitbox.BodyPart.Head ? headshotStaggerDuration : 0.5f;
+            robotBeyni.TakeHitStagger(staggerSure);
         }
     }
 
-    void Die()
+    void Die(ZombieHitbox.BodyPart bodyPart, Vector3 vurusYonu)
     {
         if (isDead) return;
         isDead = true;
@@ -97,8 +116,16 @@ public class EnemyHealth : MonoBehaviour
         if (anim != null)
         {
             anim.applyRootMotion = false;
-            anim.speed = 1f;
             anim.SetTrigger("Die");
+        }
+
+        if (deathFeedback != null)
+        {
+            deathFeedback.PlayDeath(bodyPart, vurusYonu, anim);
+        }
+        else if (anim != null)
+        {
+            anim.speed = 1f;
         }
 
         if (zombiKalkani != null) zombiKalkani.ZombiOluKalkaniDusur();
@@ -113,12 +140,9 @@ public class EnemyHealth : MonoBehaviour
     {
         if (!isDead || rootOffset == null) return;
 
-        rootOffset.localPosition = new Vector3(
-            0f,
-            deathGroundY,
-            0f
-        );
+        rootOffset.localPosition = new Vector3(0f, deathGroundY, 0f);
     }
+
     IEnumerator YokOlmayiBekle()
     {
         yield return new WaitForSeconds(olumSuresi);

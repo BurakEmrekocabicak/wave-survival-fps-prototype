@@ -12,11 +12,13 @@ public class EnemyKnockback : MonoBehaviour
 
     private NavMeshAgent agent;
     private Rigidbody rb;
+    private Robot robot;
     private bool isStunned = false;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        robot = GetComponent<Robot>();
         rb = GetComponent<Rigidbody>();
         if (rb != null)
         {
@@ -34,13 +36,14 @@ public class EnemyKnockback : MonoBehaviour
     private IEnumerator KnockbackRoutine(Vector3 vurusYonu)
     {
         isStunned = true;
+        if (robot != null) robot.SetKnockbackStun(true);
 
         Vector3 eskiHedef = Vector3.zero;
         bool hedefiVarMi = false;
 
         if (agent != null && agent.isActiveAndEnabled)
         {
-            // Ajan˝ kapatmadan ˆnce hedefini haf˝zaya al
+            // Ajanù kapatmadan ùnce hedefini hafùzaya al
             if (agent.hasPath)
             {
                 eskiHedef = agent.destination;
@@ -90,16 +93,18 @@ public class EnemyKnockback : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("Zombi NavMesh'i bulamad˝!");
+                Debug.LogWarning("Zombi NavMesh'i bulamadù!");
             }
         }
 
         isStunned = false;
+        if (robot != null) robot.SetKnockbackStun(false);
     }
     public void KnockbackIptalEt()
     {
         StopAllCoroutines();
         isStunned = false;
+        if (robot != null) robot.SetKnockbackStun(false);
 
         if (agent != null && agent.isActiveAndEnabled)
         {

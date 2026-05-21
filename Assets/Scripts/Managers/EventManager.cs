@@ -22,9 +22,9 @@ public static class EventManager
     {
         public static Action<int> OnDusmanOldu;
         public static Action<GameObject> OnDusmanHavuzaDondu;
-        public static Action OnDusmanVuruldu;
+        public static Action<ZombieHitbox.BodyPart> OnDusmanVuruldu;
         public static Action OnTekmeAtildi;
-        public static Action OnHitMarkerCagir;
+        public static Action<ZombieHitbox.BodyPart> OnHitMarkerCagir;
         public static Action<float> OnCrosshairHareket;
 
         public static void Reset()
@@ -40,7 +40,7 @@ public static class EventManager
 
     public static class Player
     {
-        public static Action OnAtesEdildi;
+        public static Action<WeaponSO> OnAtesEdildi;
         public static Action<int, int> OnMermiDegisti;
         public static Action OnReloadBasladi;
         public static Action<int> OnSilahSecildi;
@@ -61,6 +61,7 @@ public static class EventManager
         public static Action OnHazirlikBasladi;
         public static Action OnDalgaBasladi;
         public static Action<int, int> OnDalgaDegisti;
+        public static Action OnTumDalgalarTamamlandi;
         public static Action OnBaseHasarAldi;
         public static Action<int> OnBaseCanDegisti;
         public static Action OnBaseYikildi;
@@ -72,6 +73,7 @@ public static class EventManager
             OnHazirlikBasladi = null;
             OnDalgaBasladi = null;
             OnDalgaDegisti = null;
+            OnTumDalgalarTamamlandi = null;
             OnBaseHasarAldi = null;
             OnBaseCanDegisti = null;
             OnBaseYikildi = null;

@@ -158,3 +158,5 @@ MonoBehaviour:
   hasarMiktari: 1
   hasarGecikmesi: 0
   beklemeSuresi: 2
+  trapTriggerSoundId: TrapTrigger
+  trapTriggerVfxPrefab: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
