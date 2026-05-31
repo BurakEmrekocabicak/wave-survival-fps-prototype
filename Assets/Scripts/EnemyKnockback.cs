@@ -43,7 +43,7 @@ public class EnemyKnockback : MonoBehaviour
 
         if (agent != null && agent.isActiveAndEnabled)
         {
-            // Ajan kapatmadan nce hedefini hafzaya al
+            // Ajanï¿½ kapatmadan ï¿½nce hedefini hafï¿½zaya al
             if (agent.hasPath)
             {
                 eskiHedef = agent.destination;
@@ -93,7 +93,7 @@ public class EnemyKnockback : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("Zombi NavMesh'i bulamad!");
+                Debug.LogWarning("Zombi NavMesh'i bulamadï¿½!");
             }
         }
 

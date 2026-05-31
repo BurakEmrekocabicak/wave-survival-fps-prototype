@@ -1,60 +1,112 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
+[RequireComponent(typeof(Rigidbody))]
 public class EnemyDeathFeedback : MonoBehaviour
 {
-    [SerializeField] private bool useDeathPush = true; // Bunu aç, hissiyatýn temeli bu.
-    [SerializeField] private float normalPushDistance = 0.45f;
-    [SerializeField] private float headshotPushDistance = 0.85f;
-    [SerializeField] private float pushDuration = 0.14f;
-    [SerializeField] private float normalAnimSpeed = 1.15f;
-    [SerializeField] private float headshotAnimSpeed = 1.3f;
-    [SerializeField] private string headshotDeathSoundId = "HeadshotKill";
+    [Header("Gore (Kafa UÃ§urma)")]
+    [SerializeField] private Transform headBone;
+    [SerializeField] private GameObject headPropPrefab;
+    [SerializeField] private GameObject headExplosionVFX;
+    [SerializeField] private float headGibFlyForce = 50f;
 
-    // Not: Enum ismi projendeki ZombieHitbox yapýsýna göre BodyPart veya HitboxType olabilir.
+    [Header("Ã–lÃ¼m Fizik AyarlarÄ±")]
+    [SerializeField] private bool usePhysicsDeath = true;
+    [SerializeField] private float bodyImpulseForce = 7.5f;
+    [SerializeField] private float headImpulseForce = 10f;
+    [SerializeField] private float deathDrag = 5f;
+
+    [Header("Animasyon KontrastÄ±")]
+    [SerializeField] private float normalAnimSpeed = 1.0f;
+    [SerializeField] private float headshotAnimSpeed = 1.4f;
+
+    private Rigidbody rb;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+        rb.isKinematic = true;
+        rb.useGravity = false;
+    }
+
+    // EnemyHealth scripti bu fonksiyonu Ã§aÄŸÄ±rdÄ±ÄŸÄ± iÃ§in silinmedi, compiler hatasÄ±nÄ± Ã¶nlemek iÃ§in boÅŸ bÄ±rakÄ±ldÄ±.
+    public void PlayHitFlash()
+    {
+    }
+
     public void PlayDeath(ZombieHitbox.BodyPart bodyPart, Vector3 hitDirection, Animator animator)
     {
-        bool headshot = (bodyPart == ZombieHitbox.BodyPart.Head);
+        bool isHeadshot = (bodyPart == ZombieHitbox.BodyPart.Head);
 
         if (animator != null)
         {
-            animator.speed = headshot ? headshotAnimSpeed : normalAnimSpeed;
+            animator.speed = isHeadshot ? headshotAnimSpeed : normalAnimSpeed;
+            animator.applyRootMotion = false;
         }
 
-        if (headshot && AudioManager.Instance != null && !string.IsNullOrEmpty(headshotDeathSoundId))
+        // 1. SÄ°STEM: YÃ¶n HesaplamasÄ± (Erkene alÄ±ndÄ±)
+        float randomAngle = Random.Range(-15f, 15f);
+        Vector3 variedDirection = Quaternion.Euler(0f, randomAngle, 0f) * hitDirection.normalized;
+
+        // 2. SÄ°STEM: Kafa UÃ§urma (Ana fizik motorundan baÄŸÄ±msÄ±z Ã§alÄ±ÅŸmak zorundadÄ±r)
+        if (isHeadshot && headBone != null)
         {
-            AudioManager.Instance.Cal3D(headshotDeathSoundId, transform.position);
+            if (headExplosionVFX != null) Instantiate(headExplosionVFX, headBone.position, Quaternion.identity);
+
+            if (headPropPrefab != null)
+            {
+                GameObject flewHead = Instantiate(headPropPrefab, headBone.position, headBone.rotation);
+                Rigidbody headRb = flewHead.GetComponent<Rigidbody>();
+                if (headRb != null)
+                {
+                    headRb.AddForce((variedDirection + Vector3.up * 0.5f).normalized * headGibFlyForce, ForceMode.Impulse);
+                    headRb.AddTorque(Random.insideUnitSphere * 20f, ForceMode.Impulse);
+                }
+            }
+            // Orijinal kafayÄ± gizle
+            headBone.localScale = Vector3.zero;
         }
 
-        if (!useDeathPush) return;
+        // 3. SÄ°STEM: GÃ¶vde FiziÄŸi KontrolÃ¼ (Return buraya kaydÄ±rÄ±ldÄ±)
+        if (!usePhysicsDeath || rb == null) return;
 
-        // Ýtme vektörünü hesapla (Sadece X ve Z ekseninde). Vuruþ yönü yoksa doðrudan arkaya it.
-        Vector3 yon = hitDirection.sqrMagnitude > 0.01f ? hitDirection : -transform.forward;
-        yon.y = 0f;
-        if (yon.sqrMagnitude < 0.01f) yon = -transform.forward;
-        yon.Normalize();
+        float force = isHeadshot ? headImpulseForce : bodyImpulseForce;
+        Vector3 finalImpulse = (variedDirection + Vector3.up * 0.1f).normalized * force;
 
-        float pushDist = headshot ? headshotPushDistance : normalPushDistance;
-        StartCoroutine(DeathPushRoutine(yon * pushDist));
+        StartCoroutine(DelayedRagdoll(finalImpulse));
     }
 
-    private IEnumerator DeathPushRoutine(Vector3 worldOffset)
+    private IEnumerator DelayedRagdoll(Vector3 impulse)
     {
-        Vector3 baslangic = transform.position;
-        Vector3 hedef = baslangic + worldOffset;
-        float elapsed = 0f;
+        yield return new WaitForSeconds(0.2f);
 
-        while (elapsed < pushDuration)
+        rb.isKinematic = false;
+        rb.useGravity = true;
+        rb.linearDamping = deathDrag;
+        rb.AddForce(impulse, ForceMode.Impulse);
+    }
+
+    public void ResetDeathState(Animator animator)
+    {
+        if (headBone != null) headBone.localScale = Vector3.one;
+
+        if (rb != null)
         {
-            elapsed += Time.deltaTime;
-            float t = elapsed / pushDuration;
+            if (!rb.isKinematic)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
 
-            // KÝRLETÝCÝ DEÐÝL: Sadece ana transformun X ve Z koordinatlarýný kaydýrýyoruz.
-            // Y koordinatý kendi yerinde kalýr, görsel ofset (LateUpdate) ise kendi iþini yapmaya devam eder.
-            Vector3 yeniPozisyon = Vector3.Lerp(baslangic, hedef, t);
-            transform.position = new Vector3(yeniPozisyon.x, transform.position.y, yeniPozisyon.z);
+            rb.isKinematic = true;
+            rb.useGravity = false;
+            rb.linearDamping = 0f;
+        }
 
-            yield return null;
+        if (animator != null)
+        {
+            animator.speed = normalAnimSpeed;
+            animator.applyRootMotion = true;
         }
     }
 }

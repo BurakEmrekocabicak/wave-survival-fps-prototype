@@ -6,234 +6,308 @@ using StarterAssets;
 public class Robot : MonoBehaviour
 {
     public enum ZombieState { Spawning, Chasing, Attacking, Staggered, Dead }
-    [Header("Durum")]
+
+    [Header("State")]
     public ZombieState currentState = ZombieState.Spawning;
 
+    [Header("Target")]
     public Transform baseKonumu;
-    public float farketmeMesafesi = 5f;
+    private FirstPersonController player;
+
+    [Header("Ranges")]
+    public float farketmeMesafesi = 8f;
     public float saldiriMesafesi = 2f;
-    public float delay = 0.2f;
+    [Tooltip("√ús modeli b√ºy√ºkse bu deƒüeri artƒ±r, zombi duvarƒ±n i√ßine girmeye √ßalƒ±≈ümasƒ±n.")]
+    public float baseSaldiriMesafesi = 3.5f;
+
+    [Header("Tuning")]
+    [Tooltip("Hedef guncelleme sƒ±kligi. Performans icin 0.2 onerilir.")]
+    public float decisionRate = 0.2f;
+    [Tooltip("Zombinin iki saldƒ±rƒ±sƒ± arasƒ±ndaki bekleme s√ºresi (Saniye)")]
+    public float saldiriBeklemeSuresi = 1.0f;
 
     private NavMeshAgent agent;
-    private FirstPersonController player;
     private Animator animator;
 
-    private float farketmeMesafesiKaresi;
-    private float saldiriMesafesiKaresi;
-    private bool hasAggroed = false;
+    [Header("Combat")]
+    [SerializeField] int zombieDamage = 1;
+
     private bool isKnockbackStunned = false;
+    private bool isAttacking = false;
+    private bool hasAggroed = false;
+    private float nextAttackTime = 0f;
+
+    private Transform currentAttackTarget;
+    private float currentAttackRangeLimit;
 
     public string[] idleSesHavuzu;
+
     public bool IsKnockbackStunned => isKnockbackStunned;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
-
-        farketmeMesafesiKaresi = farketmeMesafesi * farketmeMesafesi;
-        saldiriMesafesiKaresi = saldiriMesafesi * saldiriMesafesi;
-
         player = FindFirstObjectByType<FirstPersonController>();
-        BaseHealth bulunanUs = FindFirstObjectByType<BaseHealth>();
-        if (bulunanUs != null) baseKonumu = bulunanUs.transform;
     }
 
     private void OnEnable()
     {
-        hasAggroed = false;
         currentState = ZombieState.Chasing;
+        isKnockbackStunned = false;
+        isAttacking = false;
+        hasAggroed = false;
+        nextAttackTime = 0f;
+        currentAttackTarget = null;
 
-        if (agent != null) agent.enabled = true;
-
-        if (baseKonumu != null)
+        if (BaseHealth.Instance != null)
         {
-            StartCoroutine(UpdatePathAndState());
+            baseKonumu = BaseHealth.Instance.transform;
         }
+
+        if (agent != null)
+        {
+            agent.enabled = true;
+            agent.velocity = Vector3.zero;
+            agent.nextPosition = transform.position;
+
+            if (agent.isOnNavMesh)
+            {
+                agent.ResetPath();
+
+                Transform ilkHedef = GetTarget();
+                if (ilkHedef != null)
+                {
+                    agent.SetDestination(ilkHedef.position);
+
+                    Vector3 lookDir = (ilkHedef.position - transform.position).normalized;
+                    lookDir.y = 0;
+                    if (lookDir != Vector3.zero)
+                    {
+                        transform.rotation = Quaternion.LookRotation(lookDir);
+                    }
+                }
+            }
+        }
+
+        StartCoroutine(AIUpdateLoop());
         StartCoroutine(RastgeleSesCal());
     }
 
     private void OnDisable()
     {
         StopAllCoroutines();
-        if (agent != null && agent.isActiveAndEnabled) agent.enabled = false;
+        if (agent != null && agent.isActiveAndEnabled)
+            agent.enabled = false;
     }
 
     private void Update()
     {
-        // ùlù zombinin gereksiz yere fiziksel hùz hesaplamasùnù ve animator beslemesini engelliyoruz
         if (currentState == ZombieState.Dead) return;
-        GuncelleHareketAnimasyonu();
-    }
 
-    private void GuncelleHareketAnimasyonu()
-    {
-        if (animator == null) return;
-
-        bool hareketEtmiyor = isKnockbackStunned
-            || currentState == ZombieState.Staggered
-            || currentState == ZombieState.Attacking;
-
-        if (hareketEtmiyor)
+        if (isAttacking && currentAttackTarget != null)
         {
-            animator.SetFloat("Speed", 0f);
-            return;
+            FaceTarget(currentAttackTarget);
         }
 
-        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+        UpdateAnim();
+    }
+
+    private void FaceTarget(Transform target)
+    {
+        Vector3 direction = (target.position - transform.position).normalized;
+        direction.y = 0;
+        if (direction != Vector3.zero)
         {
-            animator.SetFloat("Speed", agent.velocity.magnitude);
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * 8f);
         }
     }
 
-    public void SetKnockbackStun(bool aktif)
+    private void UpdateAnim()
     {
-        if (currentState == ZombieState.Dead) return;
+        if (animator == null || agent == null) return;
 
-        isKnockbackStunned = aktif;
+        bool locked = isKnockbackStunned || isAttacking || currentState == ZombieState.Staggered;
+        float targetSpeed = locked ? 0f : agent.velocity.magnitude;
 
-        if (aktif)
+        animator.SetFloat("Speed", targetSpeed, 0.1f, Time.deltaTime);
+    }
+
+    private IEnumerator AIUpdateLoop()
+    {
+        WaitForSeconds wait = new WaitForSeconds(decisionRate);
+
+        while (currentState != ZombieState.Dead)
         {
-            currentState = ZombieState.Staggered;
-            if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+            if (agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh)
             {
-                agent.isStopped = true;
-                agent.ResetPath();
+                yield return wait;
+                continue;
             }
-            if (animator != null)
-            {
-                animator.SetFloat("Speed", 0f);
-                animator.SetTrigger("Hit");
-            }
-            return;
-        }
 
-        if (currentState == ZombieState.Staggered)
+            if (isKnockbackStunned || isAttacking || currentState == ZombieState.Staggered)
+            {
+                if (!agent.isStopped) agent.isStopped = true;
+                yield return wait;
+                continue;
+            }
+
+            if (agent.isStopped) agent.isStopped = false;
+
+            Transform target = GetTarget();
+
+            if (target != null)
+            {
+                float dist = Vector3.Distance(transform.position, target.position);
+
+                if (Vector3.Distance(agent.destination, target.position) > 0.5f)
+                {
+                    agent.SetDestination(target.position);
+                }
+
+                if (!hasAggroed && target == player.transform)
+                {
+                    AudioManager.Instance.Cal3D("ZombieAgro", transform.position);
+                    hasAggroed = true;
+                }
+
+                float gecerliSaldiriMesafesi = (target == player.transform) ? saldiriMesafesi : baseSaldiriMesafesi;
+
+                if (dist <= gecerliSaldiriMesafesi && !isAttacking && Time.time >= nextAttackTime)
+                {
+                    StartCoroutine(AttackRoutine(target, gecerliSaldiriMesafesi));
+                }
+            }
+
+            yield return wait;
+        }
+    }
+
+    private Transform GetTarget()
+    {
+        if (player == null || baseKonumu == null) return baseKonumu;
+
+        float playerDist = Vector3.Distance(transform.position, player.transform.position);
+
+        return (playerDist <= farketmeMesafesi) ? player.transform : baseKonumu;
+    }
+
+    private IEnumerator AttackRoutine(Transform currentTarget, float rangeLimit)
+    {
+        isAttacking = true;
+        currentState = ZombieState.Attacking;
+
+        currentAttackTarget = currentTarget;
+        currentAttackRangeLimit = rangeLimit;
+
+        if (agent != null) agent.isStopped = true;
+
+        if (animator != null)
+            animator.SetTrigger("Attack");
+
+        yield return new WaitForSeconds(2.0f);
+
+        if (isAttacking)
+        {
+            FinishAttackAnimation();
+        }
+    }
+
+    public void ExecuteAttackHit()
+    {
+        if (currentState == ZombieState.Dead || currentAttackTarget == null) return;
+
+        float dist = Vector3.Distance(transform.position, currentAttackTarget.position);
+
+        if (dist <= currentAttackRangeLimit + 0.5f)
+        {
+            if (currentAttackTarget == player.transform)
+            {
+                PlayerHealth pHealth = currentAttackTarget.GetComponent<PlayerHealth>();
+                if (pHealth != null) pHealth.TakeDamage(zombieDamage);
+            }
+            else if (currentAttackTarget == baseKonumu)
+            {
+                BaseHealth bHealth = currentAttackTarget.GetComponent<BaseHealth>();
+                if (bHealth != null) bHealth.TakeDamage(zombieDamage);
+            }
+        }
+    }
+
+    public void FinishAttackAnimation()
+    {
+        if (!isAttacking) return;
+
+        isAttacking = false;
+        nextAttackTime = Time.time + saldiriBeklemeSuresi;
+
+        if (currentState != ZombieState.Dead)
         {
             currentState = ZombieState.Chasing;
         }
     }
 
-    private IEnumerator UpdatePathAndState()
-    {
-        while (currentState != ZombieState.Dead)
-        {
-            // KESùN KORUMA: Ajan aktif deùilse veya NavMesh'e henùz oturmadùysa frame atla
-            if (agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh)
-            {
-                yield return new WaitForSeconds(delay);
-                continue;
-            }
-
-            // Sendeleme veya saldùrù durumunda hareket etmesini engelle
-            if (isKnockbackStunned || currentState == ZombieState.Staggered || currentState == ZombieState.Attacking)
-            {
-                if (agent.isActiveAndEnabled && agent.isOnNavMesh) agent.isStopped = true;
-                yield return new WaitForSeconds(delay);
-                continue;
-            }
-
-            // Takip durumundaysa ve her ùey yolundaysa ajanù yùrùt
-            agent.isStopped = false;
-
-            if (player != null && baseKonumu != null)
-            {
-                float oyuncuyaOlanMesafeKaresi = (transform.position - player.transform.position).sqrMagnitude;
-
-                // Hedef Seùimi
-                Transform guncelHedef = (oyuncuyaOlanMesafeKaresi <= farketmeMesafesiKaresi) ? player.transform : baseKonumu;
-                HedefBelirle(guncelHedef.position, guncelHedef == player.transform);
-
-                // Saldùrù Kontrolù
-                float hedefeOlanMesafeKaresi = (transform.position - guncelHedef.position).sqrMagnitude;
-                if (hedefeOlanMesafeKaresi <= saldiriMesafesiKaresi)
-                {
-                    StartCoroutine(AttackRoutine());
-                }
-            }
-
-            yield return new WaitForSeconds(delay);
-        }
-    }
-
-    private void HedefBelirle(Vector3 hedefPozisyon, bool kovaliyorDurumu)
-    {
-        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
-        {
-            agent.SetDestination(hedefPozisyon);
-
-            if (kovaliyorDurumu && !hasAggroed)
-            {
-                AudioManager.Instance.Cal3D("ZombieAgro", transform.position);
-                hasAggroed = true;
-            }
-            else if (!kovaliyorDurumu && hasAggroed)
-            {
-                hasAggroed = false;
-            }
-        }
-    }
-
-    private IEnumerator AttackRoutine()
-    {
-        currentState = ZombieState.Attacking;
-        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) agent.isStopped = true;
-
-        if (animator != null) animator.SetTrigger("Attack");
-
-        yield return new WaitForSeconds(1.5f);
-
-        // Eùer rutin beklenirken zombi ùldùyse durumu tekrar Chasing'e ùekmesini engelliyoruz
-        if (currentState == ZombieState.Dead) yield break;
-
-        currentState = ZombieState.Chasing;
-    }
-
-    public void TakeHitStagger(float sure = 0.5f)
+    public void SetKnockbackStun(bool active)
     {
         if (currentState == ZombieState.Dead) return;
-        StartCoroutine(StaggerRoutine(sure));
-    }
 
-    private IEnumerator StaggerRoutine(float sure)
-    {
-        if (isKnockbackStunned) yield break;
+        isKnockbackStunned = active;
 
-        currentState = ZombieState.Staggered;
-        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) agent.isStopped = true;
-
-        if (animator != null)
+        if (active)
         {
-            animator.SetFloat("Speed", 0f);
-            animator.SetTrigger("Hit");
-        }
-        yield return new WaitForSeconds(sure);
+            currentState = ZombieState.Staggered;
 
-        if (currentState == ZombieState.Dead || isKnockbackStunned) yield break;
+            if (agent != null)
+            {
+                agent.isStopped = true;
+                agent.ResetPath();
+            }
+
+            if (animator != null)
+                animator.SetTrigger("Hit");
+
+            return;
+        }
 
         currentState = ZombieState.Chasing;
+    }
+
+    public void TakeHitStagger(float duration = 0.5f)
+    {
+        if (currentState == ZombieState.Dead) return;
+
+        // Sƒ∞STEM: Eski genel "Hit" trigger'ƒ± kaldƒ±rƒ±ldƒ±.
+        // Zombi Animator'ƒ± artƒ±k EnemyHealth.VurusAnimasyonuOynat() ile (trig_HitHead / trig_HitBody) tetikleniyor.
+        // NavMeshAgent bilerek durdurulmuyor, zombi hƒ±z kesmeden √ºzerine gelmeye devam edecek.
     }
 
     public void Die()
     {
         currentState = ZombieState.Dead;
         isKnockbackStunned = false;
-        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) agent.isStopped = true;
+        isAttacking = false;
 
         StopAllCoroutines();
+
+        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.ResetPath();
+        }
     }
 
     private IEnumerator RastgeleSesCal()
     {
         while (currentState != ZombieState.Dead)
         {
-            float beklemeSuresi = UnityEngine.Random.Range(4f, 12f);
-            yield return new WaitForSeconds(beklemeSuresi);
+            yield return new WaitForSeconds(Random.Range(4f, 10f));
 
-            if (idleSesHavuzu != null && idleSesHavuzu.Length > 0 && currentState == ZombieState.Chasing)
+            if (currentState == ZombieState.Chasing &&
+                idleSesHavuzu != null && idleSesHavuzu.Length > 0)
             {
-                int rastgeleIndex = UnityEngine.Random.Range(0, idleSesHavuzu.Length);
-                AudioManager.Instance.Cal3D(idleSesHavuzu[rastgeleIndex], transform.position);
+                int i = Random.Range(0, idleSesHavuzu.Length);
+                AudioManager.Instance.Cal3D(idleSesHavuzu[i], transform.position);
             }
         }
     }

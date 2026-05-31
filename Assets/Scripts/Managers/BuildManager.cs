@@ -22,6 +22,7 @@ public class BuildManager : MonoBehaviour
     private bool kurulumGecerliMi = false;
     private Camera mainCamera;
 
+    public static int LastBuildFrame = -1;
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -44,6 +45,16 @@ public class BuildManager : MonoBehaviour
     private void Update()
     {
         if (!insaatModuAktif || seciliTuzak == null || aktifHologram == null) return;
+
+        if (Input.GetMouseButtonDown(1))
+        {
+            if (InventoryManager.Instance != null)
+            {
+                // Silaha geri dön
+                EventManager.Player.OnSilahSecildi?.Invoke(InventoryManager.Instance.aktifSlotIndex);
+            }
+            return;
+        }
 
         HologramiHareketEttirVeKontrolEt();
     }
@@ -125,6 +136,8 @@ public class BuildManager : MonoBehaviour
         Instantiate(seciliTuzak.tuzakPrefab, plaka.TuzakKurulmaNoktasi(), Quaternion.identity);
 
         plaka.doluMu = true;
+
+        LastBuildFrame = Time.frameCount;
 
         EventManager.Shop.OnTuzakKuruldu?.Invoke(0);
     }

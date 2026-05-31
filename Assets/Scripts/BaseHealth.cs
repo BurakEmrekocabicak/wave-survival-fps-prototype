@@ -4,26 +4,29 @@ public class BaseHealth : MonoBehaviour
 {
     [SerializeField] int baseHealth = 5;
 
+    public static BaseHealth Instance;
+
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+    }
+
     private void Start()
     {
         EventManager.Wave.OnBaseCanDegisti?.Invoke(baseHealth);
     }
 
-    private void OnTriggerEnter(Collider other)
+    // Robot.cs bu fonksiyonu çaðýrarak hasar verecek
+    public void TakeDamage(int damage)
     {
-        if (other == null) return;
+        if (baseHealth <= 0) return;
 
-        if (other.gameObject.CompareTag("Enemy"))
+        baseHealth -= damage;
+        EventManager.Wave.OnBaseCanDegisti?.Invoke(baseHealth);
+
+        if (baseHealth <= 0)
         {
-            baseHealth--;
-            EventManager.Combat.OnDusmanHavuzaDondu?.Invoke(other.gameObject);
-            EventManager.Wave.OnBaseCanDegisti?.Invoke(baseHealth);
-            //EventManager.OnBaseHasarAldi?.Invoke();
-
-            if (baseHealth <= 0)
-            {
-                GameOver();
-            }
+            GameOver();
         }
     }
 

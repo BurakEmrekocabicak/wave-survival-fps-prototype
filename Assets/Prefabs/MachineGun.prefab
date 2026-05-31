@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 975911586594258197}
   - component: {fileID: 3042890782812140690}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: MachineGun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48,11 +48,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbca298c4e2a3864990f2fc6df9b4c48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentWeaponData: {fileID: 0}
   muzzleFlash: {fileID: 8638750585956580342}
+  armAnimator: {fileID: 0}
   hitFXDatabase: {fileID: 0}
   hitLayerMask:
     serializedVersion: 2
     m_Bits: 1019
+  panicThreshold: 0.2
+  currentMagAmmo: 0
 --- !u!1 &4126384626788008082
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,133 +1,108 @@
-using StarterAssets;
 using UnityEngine;
 
 public class ActiveWeapon : MonoBehaviour
 {
-    //[SerializeField] WeaponSO[] weaponDatas;
+    public static ActiveWeapon Instance;
 
-    [Header("Merkez Veritaban�")]
-    public SilahVeritabaniSO veritabani;
+    [Header("Şu Anki Aktif Silah")]
+    public Weapon currentWeapon;
 
-    StarterAssetsInputs starterAssetsInputs;
-    Weapon currentWeapon;
-    float timesSinceLastShot = 0f;
-    int currentWeaponIndex = 0;
-    bool isWeaponActive = true;
-    bool marketAcikMi = false;
+    private float nextTimeToFire = 0f;
 
     private void Awake()
     {
-        starterAssetsInputs = GetComponentInParent<StarterAssetsInputs>();
+        if (Instance == null) Instance = this;
     }
 
     private void OnEnable()
     {
-        EventManager.Player.OnSilahSecildi += SilahiKusan;
-        EventManager.Shop.OnTuzakSecildi += TuzakKusanildigindaSilahiGizle;
-        EventManager.Shop.OnMarketDurumuDegisti += MarketDurumuDegisti;
+        EventManager.Player.OnSilahSecildi += SilahDegistir;
+
+        // Yeni: Tuzak seçildiğinde silahları gizle
+        EventManager.Shop.OnTuzakSecildi += SilahlariGizle;
     }
 
     private void OnDisable()
     {
-        EventManager.Player.OnSilahSecildi -= SilahiKusan;
-        EventManager.Shop.OnTuzakSecildi -= TuzakKusanildigindaSilahiGizle;
-        EventManager.Shop.OnMarketDurumuDegisti -= MarketDurumuDegisti;
+        EventManager.Player.OnSilahSecildi -= SilahDegistir;
+        EventManager.Shop.OnTuzakSecildi -= SilahlariGizle;
     }
 
-    void Start()
+    private void Start()
     {
-        // Silahlar� art�k merkez veritaban�ndan dolduruyoz
-        for (int i = 0; i < transform.childCount; i++)
+        if (currentWeapon == null)
         {
-            if (i < veritabani.tumSilahlar.Length)
+            if (InventoryManager.Instance != null && InventoryManager.Instance.slotlar.Count > 0)
             {
-                Weapon w = transform.GetChild(i).GetComponent<Weapon>();
-                w.InitializeWeaponData(veritabani.tumSilahlar[i]);
+                EnvanterSlotu secili = InventoryManager.Instance.slotlar[InventoryManager.Instance.aktifSlotIndex];
+                if (secili.isWeapon) SilahDegistir(secili.weaponIndex);
+                else SilahlariGizle(secili.trapData, secili.miktar);
             }
         }
     }
 
-    void Update()
+    private void Update()
     {
-        if (marketAcikMi) return;
-        if (!isWeaponActive) return;
+        if (currentWeapon == null || currentWeapon.currentWeaponData == null) return;
+        if (GameManager.Instance != null && GameManager.Instance.anlikDurum != GameManager.OyunDurumu.Oynaniyor) return;
 
-        timesSinceLastShot += Time.deltaTime;
+        if (Time.frameCount == BuildManager.LastBuildFrame) return;
 
-        HandleShoot();
-        HandleReload();
-    }
-
-    void HandleReload()
-    {
-        if (marketAcikMi) return;
-        if (Input.GetKeyDown(KeyCode.R) && currentWeapon != null)
+        if (currentWeapon.currentWeaponData.isAutomatic)
         {
-            currentWeapon.TryReload();
+            if (Input.GetMouseButton(0) && Time.time >= nextTimeToFire) AtesiTetikle();
         }
-    }
-
-    void SilahiKusan(int index)
-    {
-        isWeaponActive = true;
-        currentWeaponIndex = index;
-
-        if (currentWeapon != null)
+        else
         {
-            Animator anim = currentWeapon.GetComponentInChildren<Animator>();
-            if (anim != null)
-            {
-                anim.ResetTrigger("AtesEt");
-                anim.ResetTrigger("Reload");
-                anim.Play("Idle", 0, 0f);
-            }
+            if (Input.GetMouseButtonDown(0) && Time.time >= nextTimeToFire) AtesiTetikle();
         }
 
+        if (Input.GetKeyDown(KeyCode.R)) currentWeapon.TryReload();
+    }
+
+    private void AtesiTetikle()
+    {
+        currentWeapon.Shoot();
+        nextTimeToFire = Time.time + currentWeapon.currentWeaponData.fireRate;
+    }
+
+    private void SilahDegistir(int index)
+    {
         for (int i = 0; i < transform.childCount; i++)
         {
-            transform.GetChild(i).gameObject.SetActive(i == index);
-        }
+            bool isToggled = (i == index);
+            GameObject childObj = transform.GetChild(i).gameObject;
+            childObj.SetActive(isToggled);
 
-        currentWeapon = transform.GetChild(index).GetComponent<Weapon>();
-        timesSinceLastShot = 0f;
+            if (isToggled)
+            {
+                currentWeapon = childObj.GetComponent<Weapon>();
+
+                if (currentWeapon != null)
+                {
+                    if (currentWeapon.currentWeaponData == null) return;
+                    currentWeapon.InitializeWeaponData(currentWeapon.currentWeaponData);
+
+                    // YENİ SİSTEM: Eski parametreli çağrı yerine yeni parametresiz UI güncellemesi
+                    if (ShopManager.Instance != null) ShopManager.Instance.UpdateAmmoUI();
+                }
+            }
+        }
     }
 
-    void TuzakKusanildigindaSilahiGizle(TrapSO trap, int miktar)
+    // YENİ FONKSİYON: Tuzak seçilirse tüm silahları kapat
+    private void SilahlariGizle(TrapSO trapData, int miktar)
     {
-        isWeaponActive = false;
         for (int i = 0; i < transform.childCount; i++)
         {
             transform.GetChild(i).gameObject.SetActive(false);
         }
-    }
+        currentWeapon = null;
 
-    void HandleShoot()
-    {
-        if (marketAcikMi) return;
-        if (currentWeapon == null || veritabani == null || veritabani.tumSilahlar.Length == 0) return;
-
-        if (!starterAssetsInputs.shoot) return;
-        WeaponSO currentSO = veritabani.tumSilahlar[currentWeaponIndex];
-
-        if (timesSinceLastShot > currentSO.fireRate)
+        // YENİ SİSTEM: Market UI'ını tuzağa geçildiği için sıfırla (Mermi alınamasın)
+        if (ShopManager.Instance != null)
         {
-            currentWeapon.Shoot();
-            timesSinceLastShot = 0f;
-        }
-
-        if (!currentSO.isAutomatic)
-        {
-            starterAssetsInputs.shoot = false;
-        }
-    }
-
-    void MarketDurumuDegisti(bool acikMi)
-    {
-        marketAcikMi = acikMi;
-        if (acikMi && starterAssetsInputs != null)
-        {
-            // UI tiklamasiyla ayni framede ates tetiklenmesini engeller.
-            starterAssetsInputs.shoot = false;
+            ShopManager.Instance.UpdateAmmoUI();
         }
     }
 }

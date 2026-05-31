@@ -105,6 +105,7 @@ public class InventoryManager : MonoBehaviour
 
     private void EsyayiKusan(int index)
     {
+        if (index < 0 || index >= slotlar.Count) return;
         EnvanterSlotu secili = slotlar[index];
 
         if (secili.isWeapon)

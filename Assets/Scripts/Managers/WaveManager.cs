@@ -7,30 +7,28 @@ public class WaveManager : MonoBehaviour
 {
     public static WaveManager Instance;
 
-    [Header("Dalga Ayarlar�")]
+    [Header("Dalga Ayarlari")]
     public WaveSettings[] dalgalar;
     public Transform[] spawnPoints;
     public float hazirlikSuresi = 60f;
 
-    [Header("Spawn Juice (prefab yoksa atlanir)")]
-    [SerializeField] private GameObject fallbackSpawnVfx;
-    [SerializeField] private string fallbackSpawnSoundId = "ZombieSpawn";
-
     private int suAnkiDalga = 1;
-    private float mevcutSayac;
-    private bool dalgaDevamEdiyor = false;
+    private int kalanDusmanSayisi;
+
     private bool hazirlikEvresindeMi = false;
-
-    private int kalanDusmanSayisi = 0;
-    private int aktifDusmanSayisi = 0;
+    private float mevcutSayac;
     private int sonGuncellenenSaniye = -1;
+    private bool dalgaDevamEdiyor = false;
 
-    private Queue<GameObject> spawnKuyrugu = new Queue<GameObject>();
-    private Dictionary<string, Queue<GameObject>> gercekHavuz = new Dictionary<string, Queue<GameObject>>();
+    // TEK OTORİTE (Single Source of Truth)
+    private HashSet<EnemyHealth> aliveEnemies = new HashSet<EnemyHealth>();
+    private Dictionary<int, Queue<GameObject>> havuz = new Dictionary<int, Queue<GameObject>>();
 
-    private void Awake() { if (Instance == null) Instance = this; else Destroy(gameObject); }
-    private void OnEnable() { EventManager.Combat.OnDusmanHavuzaDondu += DusmanOldu; }
-    private void OnDisable() { EventManager.Combat.OnDusmanHavuzaDondu -= DusmanOldu; }
+    private void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
+    }
 
     private void Start()
     {
@@ -39,28 +37,7 @@ public class WaveManager : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance.anlikDurum != GameManager.OyunDurumu.Oynaniyor) return;
-
-        if (dalgaDevamEdiyor)
-        {
-            if (kalanDusmanSayisi <= 0 && spawnKuyrugu.Count == 0)
-            {
-                dalgaDevamEdiyor = false;
-                kalanDusmanSayisi = 0;
-                aktifDusmanSayisi = 0;
-
-                suAnkiDalga++;
-
-                if (suAnkiDalga <= dalgalar.Length)
-                    HazirlikBaslat();
-                else
-                {
-                    EventManager.Wave.OnTumDalgalarTamamlandi?.Invoke();
-                    EventManager.Wave.OnOzelSayacMesaji?.Invoke("LEVEL COMPLETE!");
-                }
-            }
-            return;
-        }
+        if (GameManager.Instance != null && GameManager.Instance.anlikDurum != GameManager.OyunDurumu.Oynaniyor) return;
 
         if (hazirlikEvresindeMi)
         {
@@ -71,6 +48,7 @@ public class WaveManager : MonoBehaviour
     private void HazirlikBaslat()
     {
         hazirlikEvresindeMi = true;
+        dalgaDevamEdiyor = false;
         mevcutSayac = hazirlikSuresi;
         sonGuncellenenSaniye = -1;
 
@@ -97,141 +75,122 @@ public class WaveManager : MonoBehaviour
     private void SavasBaslat()
     {
         hazirlikEvresindeMi = false;
+        dalgaDevamEdiyor = true;
 
         EventManager.Wave.OnOzelSayacMesaji?.Invoke("");
         EventManager.Wave.OnDalgaBasladi?.Invoke();
 
-        StartCoroutine(DalgaBaslatCoroutine());
-    }
-
-    IEnumerator DalgaBaslatCoroutine()
-    {
-        dalgaDevamEdiyor = true;
-        EventManager.Wave.OnDalgaDegisti?.Invoke(suAnkiDalga, dalgalar.Length);
-
-        WaveSettings aktifDalga = dalgalar[suAnkiDalga - 1];
-        kalanDusmanSayisi = aktifDalga.GetTotalEnemyCount();
-        aktifDusmanSayisi = 0;
-
-        DesteyiHazirlaVeKaristir(aktifDalga);
-
-        while (spawnKuyrugu.Count > 0)
+        if (dalgalar.Length > 0 && suAnkiDalga <= dalgalar.Length)
         {
-            while (aktifDusmanSayisi >= aktifDalga.maxActiveEnemies) yield return null;
-
-            GameObject siradakiDusman = spawnKuyrugu.Dequeue();
-
-            Vector3 hamPozisyon = Vector3.zero;
-            if (spawnPoints.Length > 0)
-                hamPozisyon = spawnPoints[Random.Range(0, spawnPoints.Length)].position;
-
-            UnityEngine.AI.NavMeshHit hit;
-            Vector3 spawnPos = hamPozisyon;
-            if (UnityEngine.AI.NavMesh.SamplePosition(hamPozisyon, out hit, 4.0f, UnityEngine.AI.NavMesh.AllAreas))
-            {
-                spawnPos = hit.position;
-            }
-
-            yield return StartCoroutine(SpawnDusmanCoroutine(siradakiDusman, spawnPos));
-
-            aktifDusmanSayisi++;
-            yield return new WaitForSeconds(aktifDalga.spawnRate);
+            StartCoroutine(WaveRoutine(dalgalar[suAnkiDalga - 1]));
         }
     }
 
-    private void DesteyiHazirlaVeKaristir(WaveSettings aktifDalga)
+    public void ReportEnemySpawned(EnemyHealth enemy)
     {
-        spawnKuyrugu.Clear();
-        List<GameObject> geciciDeste = new List<GameObject>();
+        aliveEnemies.Add(enemy);
+    }
 
-        foreach (var enemySetup in aktifDalga.enemies)
+    public void ReportEnemyDeath(EnemyHealth enemy)
+    {
+        aliveEnemies.Remove(enemy);
+        kalanDusmanSayisi = Mathf.Max(0, kalanDusmanSayisi - 1);
+
+        if (dalgaDevamEdiyor && kalanDusmanSayisi <= 0 && aliveEnemies.Count == 0)
         {
-            string dusmanTipi = enemySetup.enemyPrefab.name;
-            if (!gercekHavuz.ContainsKey(dusmanTipi))
+            suAnkiDalga++;
+            if (suAnkiDalga <= dalgalar.Length)
             {
-                gercekHavuz[dusmanTipi] = new Queue<GameObject>();
+                HazirlikBaslat();
+            }
+            else
+            {
+                EventManager.Wave.OnTumDalgalarTamamlandi?.Invoke();
+                EventManager.Wave.OnOzelSayacMesaji?.Invoke("LEVEL COMPLETE!");
+            }
+        }
+    }
+
+    public void ReturnToPool(GameObject enemy, int prefabID)
+    {
+        enemy.SetActive(false);
+        if (!havuz.ContainsKey(prefabID)) havuz[prefabID] = new Queue<GameObject>();
+
+        if (!havuz[prefabID].Contains(enemy))
+        {
+            havuz[prefabID].Enqueue(enemy);
+        }
+    }
+
+    IEnumerator WaveRoutine(WaveSettings wave)
+    {
+        EventManager.Wave.OnDalgaDegisti?.Invoke(suAnkiDalga, dalgalar.Length);
+
+        kalanDusmanSayisi = wave.GetTotalEnemyCount();
+        aliveEnemies.Clear();
+
+        foreach (WaveSegment segment in wave.segments)
+        {
+            if (segment.enemyPrefab == null)
+            {
+                yield return new WaitForSeconds(segment.postSegmentDelay);
+                continue;
             }
 
-            for (int i = 0; i < enemySetup.spawnCount; i++)
+            int prefabID = segment.enemyPrefab.GetInstanceID();
+
+            for (int i = 0; i < segment.spawnCount; i++)
             {
-                GameObject obj;
-                if (gercekHavuz[dusmanTipi].Count > 0)
+                while (aliveEnemies.Count >= wave.maxActiveEnemies)
                 {
-                    obj = gercekHavuz[dusmanTipi].Dequeue();
+                    yield return null;
+                }
+
+                // 1. Önce spawn noktasını belirle
+                Transform sp = spawnPoints[Random.Range(0, spawnPoints.Length)];
+                GameObject enemyObj;
+
+                if (havuz.ContainsKey(prefabID) && havuz[prefabID].Count > 0)
+                {
+                    enemyObj = havuz[prefabID].Dequeue();
                 }
                 else
                 {
-                    // FIX: (0,0,0) konumunda NavMesh hatas� al�nmas�n� engellemek i�in ge�erli bir ba�lang�� pozisyonu atan�r.
-                    Vector3 baslangicPozisyonu = (spawnPoints != null && spawnPoints.Length > 0) ? spawnPoints[0].position : Vector3.zero;
+                    // 2. ÇÖZÜM: Zombiyi havada değil, direkt seçilen spawn noktasında Instantiate et.
+                    enemyObj = Instantiate(segment.enemyPrefab, sp.position, Quaternion.identity);
 
-                    obj = Instantiate(enemySetup.enemyPrefab, baslangicPozisyonu, Quaternion.identity);
-                    obj.name = dusmanTipi;
+                    if (enemyObj.TryGetComponent(out NavMeshAgent tempAgent)) tempAgent.enabled = false;
+                    enemyObj.GetComponent<EnemyHealth>().prefabInstanceID = prefabID;
                 }
 
-                obj.SetActive(false);
-                geciciDeste.Add(obj);
+                NavMeshAgent agent = enemyObj.GetComponent<NavMeshAgent>();
+
+                if (agent != null)
+                {
+                    agent.enabled = false;
+                    if (NavMesh.SamplePosition(sp.position, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+                        enemyObj.transform.position = hit.position;
+                    else
+                        enemyObj.transform.position = sp.position;
+
+                    enemyObj.SetActive(true);
+                    agent.enabled = true;
+                }
+                else
+                {
+                    enemyObj.transform.position = sp.position;
+                    enemyObj.SetActive(true);
+                }
+
+                ReportEnemySpawned(enemyObj.GetComponent<EnemyHealth>());
+
+                if (i < segment.spawnCount - 1)
+                {
+                    yield return new WaitForSeconds(segment.spawnRate);
+                }
             }
-        }
 
-        // FISHER-YATES
-        for (int i = 0; i < geciciDeste.Count; i++)
-        {
-            GameObject temp = geciciDeste[i];
-            int randomIndex = Random.Range(i, geciciDeste.Count);
-            geciciDeste[i] = geciciDeste[randomIndex];
-            geciciDeste[randomIndex] = temp;
-        }
-
-        foreach (var enemy in geciciDeste)
-        {
-            spawnKuyrugu.Enqueue(enemy);
-        }
-    }
-
-    private IEnumerator SpawnDusmanCoroutine(GameObject dusman, Vector3 spawnPos)
-    {
-        dusman.transform.position = spawnPos;
-
-        EnemySpawnPresentation presentation = dusman.GetComponent<EnemySpawnPresentation>();
-        if (presentation != null)
-        {
-            presentation.PlaySpawnVfxAndSound(spawnPos);
-            dusman.SetActive(true);
-            yield return presentation.ScalePopRoutine();
-        }
-        else
-        {
-            if (fallbackSpawnVfx != null)
-            {
-                GameObject fx = Instantiate(fallbackSpawnVfx, spawnPos, Quaternion.identity);
-                Destroy(fx, 2f);
-            }
-            if (AudioManager.Instance != null && !string.IsNullOrEmpty(fallbackSpawnSoundId))
-            {
-                AudioManager.Instance.Cal3D(fallbackSpawnSoundId, spawnPos);
-            }
-            dusman.SetActive(true);
-        }
-
-        NavMeshAgent agent = dusman.GetComponent<NavMeshAgent>();
-        if (agent != null)
-        {
-            NavMeshHit navHit;
-            if (NavMesh.SamplePosition(spawnPos, out navHit, 2f, NavMesh.AllAreas))
-            {
-                agent.Warp(navHit.position);
-            }
-        }
-    }
-
-    public void DusmanOldu(GameObject olenDusman)
-    {
-        olenDusman.SetActive(false);
-        aktifDusmanSayisi--;
-        kalanDusmanSayisi--;
-        if (gercekHavuz.ContainsKey(olenDusman.name))
-        {
-            gercekHavuz[olenDusman.name].Enqueue(olenDusman);
+            yield return new WaitForSeconds(segment.postSegmentDelay);
         }
     }
 }

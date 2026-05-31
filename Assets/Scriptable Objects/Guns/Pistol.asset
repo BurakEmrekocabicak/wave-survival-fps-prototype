@@ -12,19 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55ac6dd458de7934b8c050f02ffb6942, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: 
-  hitVFX: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
-  damage: 1
   weaponName: Pistol
   price: 0
   weaponIcon: {fileID: 0}
   weaponPrefab: {fileID: 0}
+  damage: 1
   fireRate: 0.5
   isAutomatic: 0
-  magCapacity: 12
-  maxTotalAmmo: 36
-  reloadTime: 1.2
-  SilahSesi: PistolSesi
-  recoilProfile: {fileID: 11400000, guid: 53fbe1277091a4f4e88cb06589cb524a, type: 2}
-  headMultiplier: 2
+  hitVFX: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
+  headMultiplier: 2.5
   bodyMultiplier: 1.5
   limbMultiplier: 1
+  requiredAmmoType: 1
+  magCapacity: 12
+  reloadTime: 1.2
+  ammoCostPerPurchase: 20
+  ammoAmountPerPurchase: 30
+  SilahSesi: PistolSesi
+  recoilProfile: {fileID: 11400000, guid: 53fbe1277091a4f4e88cb06589cb524a, type: 2}

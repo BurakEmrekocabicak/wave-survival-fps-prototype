@@ -4,79 +4,68 @@ using UnityEngine.AI;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [Header("Dusman Ayarlari")]
-    [SerializeField] float health;
-    [SerializeField] int kacAltin = 20;
+    [Header("Kalkan (Varsa)")]
     public Kalkan zombiKalkani;
-    [SerializeField] float olumSuresi = 1.5f;
-    private CapsuleCollider anaKapsulCollider;
+        
+    [Header("Zombi Ses Ayarlarý")]
+    [SerializeField] private string olumSesiIsmi = "ZombieDeath";
 
-    [Header("Gorsel Hizalama Ayarlari")]
-    [SerializeField] private Transform modelRoot;
-    [SerializeField] private SkinnedMeshRenderer zombiMeshRenderer;
-    [SerializeField] private Transform rootOffset;
-    [SerializeField] private float deathGroundY = 0f;
+    [Header("Dusman Ayarlari")]
+    [SerializeField] float maxHealth = 3f;
+    [SerializeField] int kacAltin = 20;
+    [SerializeField] float olumSuresi = 4.0f;
 
-    [Header("Combat Juice")]
-    [SerializeField] private float headshotStaggerDuration = 0.35f;
+    [HideInInspector] public int prefabInstanceID;
+
+    private float health;
+    private bool isDead = false;
 
     Animator anim;
-    bool isDead = false;
     NavMeshAgent agent;
-    Collider m_collider;
     Robot robotBeyni;
     EnemyDeathFeedback deathFeedback;
-    private Vector3 prefabLocalScale;
 
     private void Awake()
     {
-        m_collider = GetComponent<Collider>();
         anim = GetComponent<Animator>();
         agent = GetComponent<NavMeshAgent>();
         robotBeyni = GetComponent<Robot>();
-        anaKapsulCollider = GetComponent<CapsuleCollider>();
         deathFeedback = GetComponent<EnemyDeathFeedback>();
-        prefabLocalScale = transform.localScale;
     }
 
     private void OnEnable()
     {
-        health = 3f;
+        if (agent != null && !agent.isOnNavMesh) return;
+        health = maxHealth;
         isDead = false;
 
-        if (m_collider != null) m_collider.enabled = true;
-        if (anaKapsulCollider != null) anaKapsulCollider.enabled = true;
-
-        if (agent != null)
+        if (zombiKalkani != null)
+        {
+            zombiKalkani.gameObject.SetActive(true);
+        }
+        // Pool'dan çýkarken sistemleri sýfýrla
+        if (agent)
         {
             agent.enabled = true;
-            if (agent.isActiveAndEnabled && agent.isOnNavMesh) agent.isStopped = false;
+            agent.isStopped = false;
         }
-
-        if (robotBeyni != null) robotBeyni.enabled = true;
-
-        if (modelRoot != null)
+        if (robotBeyni) robotBeyni.enabled = true;
+        if (anim)
         {
-            modelRoot.localPosition = Vector3.zero;
+            anim.enabled = true; // Animator'ý tekrar aktif et
+            anim.applyRootMotion = true; // Koþarken Root Motion açýk olmalý
         }
 
-        transform.localScale = prefabLocalScale;
-        if (anim != null) anim.speed = 1f;
+        if (deathFeedback != null) deathFeedback.ResetDeathState(anim);
     }
 
     public void TakeDamage(float damage, ZombieHitbox.BodyPart bodyPart, Vector3 vurusYonu)
     {
         if (isDead) return;
-        health -= damage;
 
-        if (bodyPart == ZombieHitbox.BodyPart.Head)
-        {
-            AudioManager.Instance.Cal3D("HeadshotHit", transform.position);
-        }
-        else
-        {
-            AudioManager.Instance.Cal3D("ZombiHit", transform.position);
-        }
+        health -= damage;
+        EventManager.Combat.OnDusmanVuruldu?.Invoke(bodyPart);
+        if (deathFeedback != null) deathFeedback.PlayHitFlash();
 
         if (health <= 0)
         {
@@ -84,8 +73,7 @@ public class EnemyHealth : MonoBehaviour
         }
         else if (robotBeyni != null)
         {
-            float staggerSure = bodyPart == ZombieHitbox.BodyPart.Head ? headshotStaggerDuration : 0.5f;
-            robotBeyni.TakeHitStagger(staggerSure);
+            robotBeyni.TakeHitStagger(0.5f);
         }
     }
 
@@ -94,58 +82,48 @@ public class EnemyHealth : MonoBehaviour
         if (isDead) return;
         isDead = true;
 
-        var knockback = GetComponent<EnemyKnockback>();
-        if (knockback != null) knockback.KnockbackIptalEt();
+        // 1. Otorite Bildirimi
+        if (WaveManager.Instance != null) WaveManager.Instance.ReportEnemyDeath(this);
+        EventManager.Combat.OnDusmanOldu?.Invoke(kacAltin);
+        AudioManager.Instance.Cal3D(olumSesiIsmi, transform.position);
 
-        if (robotBeyni != null)
+        // 2. AI ve Hareket Sistemlerini Anýnda Kilitle
+        if (robotBeyni) robotBeyni.Die();
+        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
-            robotBeyni.Die();
-            robotBeyni.enabled = false;
-        }
-
-        if (anaKapsulCollider != null) anaKapsulCollider.enabled = false;
-        if (m_collider != null) m_collider.enabled = false;
-
-        if (agent != null && agent.isActiveAndEnabled)
-        {
-            if (agent.isOnNavMesh) agent.isStopped = true;
-            agent.ResetPath();
+            agent.isStopped = true;
             agent.enabled = false;
         }
 
-        if (anim != null)
+        // 3. Ölüm Animasyonu
+        if (anim)
         {
-            anim.applyRootMotion = false;
+            if (zombiKalkani != null)
+            {
+                zombiKalkani.ZombiOluKalkaniDusur();
+            }
+            anim.applyRootMotion = false; // Ölüm anýnda Root Motion'ý kapat (Süzülmeyi durdurur)
             anim.SetTrigger("Die");
         }
 
-        if (deathFeedback != null)
-        {
-            deathFeedback.PlayDeath(bodyPart, vurusYonu, anim);
-        }
-        else if (anim != null)
-        {
-            anim.speed = 1f;
-        }
+        // 4. Fizik Geri Bildirimi
+        if (deathFeedback != null) deathFeedback.PlayDeath(bodyPart, vurusYonu, anim);
 
-        if (zombiKalkani != null) zombiKalkani.ZombiOluKalkaniDusur();
-
-        AudioManager.Instance.Cal3D("ZombieDeath", transform.position);
-        EventManager.Combat.OnDusmanOldu?.Invoke(kacAltin);
-
-        StartCoroutine(YokOlmayiBekle());
+        StartCoroutine(DespawnRoutine());
     }
 
-    private void LateUpdate()
-    {
-        if (!isDead || rootOffset == null) return;
-
-        rootOffset.localPosition = new Vector3(0f, deathGroundY, 0f);
-    }
-
-    IEnumerator YokOlmayiBekle()
+    IEnumerator DespawnRoutine()
     {
         yield return new WaitForSeconds(olumSuresi);
-        EventManager.Combat.OnDusmanHavuzaDondu?.Invoke(gameObject);
+
+        if (WaveManager.Instance != null)
+        {
+            WaveManager.Instance.ReturnToPool(gameObject, prefabInstanceID);
+        }
+    }
+    public void VurusAnimasyonuOynat(ZombieHitbox.BodyPart bodyPart)
+    {
+        if (anim == null || isDead) return;
+        anim.SetTrigger("Hit");
     }
 }

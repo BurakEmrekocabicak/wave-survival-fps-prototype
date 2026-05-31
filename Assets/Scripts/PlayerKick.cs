@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PlayerKick : MonoBehaviour
 {
-    [Header("Tekme Ayarlarý")]
+    [Header("Tekme Ayarlarï¿½")]
     public float tekmeMenzili = 2.5f;
     public float tekmeYaricapi = 0.5f;
     public float tekmeBeklemeSuresi = 1f;
@@ -60,7 +60,7 @@ public class PlayerKick : MonoBehaviour
             {
                 AudioManager.Instance.Cal2D("ShieldHit");
                 kalkan.TekmeYedi(mainCam.transform.forward);
-                Debug.Log("Kalkan parçalandý!");
+                Debug.Log("Kalkan parï¿½alandï¿½!");
                 EventManager.Combat.OnDusmanVuruldu?.Invoke(ZombieHitbox.BodyPart.Body);
                 kalkanKirildi = true;
                 break;
@@ -75,7 +75,7 @@ public class PlayerKick : MonoBehaviour
                 if (zombiKnockback != null)
                 {
                     zombiKnockback.TekmeYedi(mainCam.transform.forward);
-                    Debug.Log("Zombi geriye fýrlatýldý ve sersemledi!");
+                    Debug.Log("Zombi geriye fï¿½rlatï¿½ldï¿½ ve sersemledi!");
                     EventManager.Combat.OnDusmanVuruldu?.Invoke(ZombieHitbox.BodyPart.Body);
                     break;
                 }

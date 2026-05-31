@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9c14362ddd7391499dda74eacb78233, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: 
-  fireKickPosition: {x: 0, y: 0, z: 0}
-  fireKickRotation: {x: -0.5, y: 0.4, z: 0.1}
+  fireKickPosition: {x: 0, y: 0.01, z: -0.01}
+  fireKickRotation: {x: 0, y: 0, z: 0}
   returnSpeed: 18

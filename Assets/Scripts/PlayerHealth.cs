@@ -1,43 +1,42 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using StarterAssets; // FirstPersonController'ý kapatmak için
 
 public class PlayerHealth : MonoBehaviour
 {
-    [SerializeField] float playerHealth = 5f;
+    [SerializeField] float playerHealth = 100f; 
     bool isPlayerDead;
 
+    // Vuruþ hissiyatý eklentisi (varsa)
+    private PlayerHitFeedback hitFeedback;
 
     private void Start()
     {
         isPlayerDead = false;
+        hitFeedback = GetComponent<PlayerHitFeedback>();
     }
 
-    private void OnCollisionEnter(Collision other)
+    public void TakeDamage(float damage)
     {
-        if (other == null || isPlayerDead) return;
-        
-        if (other.gameObject.CompareTag("Enemy")) {  
+        if (isPlayerDead) return;
 
-            playerHealth--;
-            if (playerHealth <= 0)
-            {
-                PlayerDie();
-            }
+        playerHealth -= damage;
 
+        if (hitFeedback != null) hitFeedback.PlayHitFeedback();
+
+        if (playerHealth <= 0)
+        {
+            PlayerDie();
         }
-      
-
     }
-  
 
     void PlayerDie()
     {
+        if (isPlayerDead) return;
         isPlayerDead = true;
-        Destroy(gameObject);
+
+        var controller = GetComponent<FirstPersonController>();
+        if (controller != null) controller.enabled = false;
+
+        EventManager.Wave.OnBaseYikildi?.Invoke();
     }
 }
-
-  
-        
-
-

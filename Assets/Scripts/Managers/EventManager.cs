@@ -3,7 +3,6 @@ using UnityEngine;
 
 public static class EventManager
 {
-   
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Init()
     {
@@ -46,6 +45,9 @@ public static class EventManager
         public static Action<int> OnSilahSecildi;
         public static Action<WeaponSO> OnSilahSatinAlindi;
 
+        // YENÝ: Mermi panik durumunu tetikleyen event
+        public static Action<bool> OnAmmoPanicStateChanged;
+
         public static void Reset()
         {
             OnAtesEdildi = null;
@@ -53,6 +55,7 @@ public static class EventManager
             OnReloadBasladi = null;
             OnSilahSecildi = null;
             OnSilahSatinAlindi = null;
+            OnAmmoPanicStateChanged = null;
         }
     }
 

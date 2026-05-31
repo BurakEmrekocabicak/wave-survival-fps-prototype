@@ -605,11 +605,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bodyPart: 2
   anaSaglikScripti: {fileID: 8909327164700656315}
---- !u!4 &3487000880361738347 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4f748dff56d142d4d906763ed4fe3997, type: 3}
-  m_PrefabInstance: {fileID: 4030415650543564672}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3498811464261391591 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8691753959438703769, guid: 4f748dff56d142d4d906763ed4fe3997, type: 3}
@@ -673,7 +668,10 @@ MonoBehaviour:
   baseKonumu: {fileID: 0}
   farketmeMesafesi: 5
   saldiriMesafesi: 2
-  delay: 0.2
+  baseSaldiriMesafesi: 3.5
+  decisionRate: 0.2
+  saldiriBeklemeSuresi: 1
+  zombieDamage: 1
   idleSesHavuzu: []
 --- !u!114 &8909327164700656315
 MonoBehaviour:
@@ -687,15 +685,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e4d43e6bd8bbfe4e923a1bd843e2f51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  health: 3
-  kacAltin: 40
   zombiKalkani: {fileID: 2082675772222812642}
+  olumSesiIsmi: ZombieDeath
+  maxHealth: 6
+  kacAltin: 40
   olumSuresi: 3
-  modelRoot: {fileID: 0}
-  zombiMeshRenderer: {fileID: 0}
-  rootOffset: {fileID: 0}
-  deathGroundY: 0
-  headshotStaggerDuration: 0.35
+  prefabInstanceID: 0
 --- !u!195 &3567342159431113110
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -703,13 +698,13 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4264768659385207505}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.7
   m_Speed: 2
-  m_Acceleration: 8
+  m_Acceleration: 12
   avoidancePriority: 50
-  m_AngularSpeed: 120
+  m_AngularSpeed: 360
   m_StoppingDistance: 2
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
@@ -765,9 +760,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
+  m_Interpolate: 1
+  m_Constraints: 80
+  m_CollisionDetection: 1
 --- !u!114 &3443955880641819855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -795,13 +790,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f03ee35069081940b8f7cd3735d118d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pushRoot: {fileID: 3487000880361738347}
-  normalPushDistance: 0.45
-  headshotPushDistance: 0.85
-  pushDuration: 0.14
+  headBone: {fileID: 7208361930334111169}
+  headPropPrefab: {fileID: 4460884293212035774, guid: 38f2676b024b5124baf6276082e889a3, type: 3}
+  headExplosionVFX: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
+  headGibFlyForce: 1
+  usePhysicsDeath: 0
+  bodyImpulseForce: 3
+  headImpulseForce: 4
+  deathDrag: 0.2
   normalAnimSpeed: 1.15
   headshotAnimSpeed: 1.3
-  headshotDeathSoundId: HeadshotKill
 --- !u!1 &5051558448762111044 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -1012091609774017596, guid: 4f748dff56d142d4d906763ed4fe3997, type: 3}
@@ -884,6 +882,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bodyPart: 2
   anaSaglikScripti: {fileID: 8909327164700656315}
+--- !u!4 &7208361930334111169 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3177334247890259391, guid: 4f748dff56d142d4d906763ed4fe3997, type: 3}
+  m_PrefabInstance: {fileID: 4030415650543564672}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7313438729485233261 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -3274006528333456403, guid: 4f748dff56d142d4d906763ed4fe3997, type: 3}

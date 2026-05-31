@@ -18,7 +18,7 @@ public class DynamicCrosshair : MonoBehaviour
 
     private Color aktifHitRenk;
 
-    [Header("Hareket Ayarlar")]
+    [Header("Hareket Ayarlarï¿½")]
     [SerializeField] float durmaAraligi = 5f;
     [SerializeField] float maksimumAralik = 35f;
     [SerializeField] float yumusaklik = 15f;
@@ -50,7 +50,7 @@ public class DynamicCrosshair : MonoBehaviour
 
         hedefAralik = Mathf.Lerp(hedefAralik, durmaAraligi, Time.deltaTime * yumusaklik);
 
-        // Hit marker kontrol
+        // Hit marker kontrolï¿½
         if (anlikHitMarkerSuresi > 0)
         {
             anlikHitMarkerSuresi -= Time.deltaTime;

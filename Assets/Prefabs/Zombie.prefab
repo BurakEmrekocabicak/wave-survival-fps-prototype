@@ -622,6 +622,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e4d43e6bd8bbfe4e923a1bd843e2f51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  olumSesiIsmi: ZombieDeath
   health: 4.5
   kacAltin: 50
   zombiKalkani: {fileID: 0}
@@ -630,6 +631,7 @@ MonoBehaviour:
   zombiMeshRenderer: {fileID: 0}
   rootOffset: {fileID: 0}
   deathGroundY: 0
+  headshotStaggerDuration: 0.35
 --- !u!195 &3567342159431113110
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -698,7 +700,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0

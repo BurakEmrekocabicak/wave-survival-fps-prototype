@@ -5,30 +5,33 @@ using System.Collections;
 public class GameFeelManager : MonoBehaviour
 {
     public static GameFeelManager Instance { get; private set; }
+    private Coroutine activeHitPauseCoroutine;
 
     [Header("Zorunlu Referanslar")]
-    [SerializeField] private Transform recoilAnchor; // ViewModelRoot altýndaki Recoil objesi
+    [SerializeField] private Transform recoilAnchor;
     [SerializeField] private CinemachineImpulseSource impulseSource;
 
-    [Header("Hit Pause Ayarlarý")]
-    [SerializeField] private float pauseDuration = 0.04f;
+    [Header("Hit Pause AyarlarÄ±")]
     [SerializeField] private float headshotPauseDuration = 0.07f;
 
-    [Header("Sarsýntý Gücü")]
+    [Header("SarsÄ±ntÄ± GÃ¼cÃ¼")]
     [SerializeField] private float bodyShakeForce = 0.5f;
     [SerializeField] private float headshotShakeForce = 1.5f;
     [SerializeField] private float kickShakeForce = 1.0f;
+    [SerializeField] private float fireCameraShakeForce = 0.2f; // YENÄ°: AteÅŸ etme sarsÄ±ntÄ±sÄ±
 
-    [Header("Recoil Ayarlarý")]
+    [Header("Recoil AyarlarÄ±")]
     [SerializeField] private bool useRotationKick = false;
     [SerializeField] private float returnSpeed = 18f;
 
-    // Vektörel Sarsýntý Yönleri (Z=0, clipping imkansýz)
     private Vector3 hsDir = new Vector3(0.5f, 1f, 0f);
     private Vector3 bsDir = new Vector3(0.2f, -0.5f, 0f);
 
     private Vector3 recoilPositionOffset;
     private Vector3 recoilRotationOffset;
+
+    // YENÄ° SÄ°STEM: Tab menÃ¼sÃ¼nÃ¼n aÃ§Ä±k olup olmadÄ±ÄŸÄ±nÄ± takip et
+    private bool isMenuOpen = false;
 
     private void Awake()
     {
@@ -40,6 +43,7 @@ public class GameFeelManager : MonoBehaviour
         EventManager.Player.OnAtesEdildi += TetikleCameraShake;
         EventManager.Combat.OnDusmanVuruldu += TetikleHitPauseVeSarsinti;
         EventManager.Combat.OnTekmeAtildi += TetikleTekmeSarsintisi;
+        EventManager.Shop.OnMarketDurumuDegisti += DurumGuncelle;
     }
 
     private void OnDisable()
@@ -47,11 +51,16 @@ public class GameFeelManager : MonoBehaviour
         EventManager.Player.OnAtesEdildi -= TetikleCameraShake;
         EventManager.Combat.OnDusmanVuruldu -= TetikleHitPauseVeSarsinti;
         EventManager.Combat.OnTekmeAtildi -= TetikleTekmeSarsintisi;
+        EventManager.Shop.OnMarketDurumuDegisti -= DurumGuncelle;
+    }
+
+    private void DurumGuncelle(bool acikMi)
+    {
+        isMenuOpen = acikMi;
     }
 
     private void LateUpdate()
     {
-        // Silah tepmesi (Viewmodel üzerinden)
         recoilPositionOffset = Vector3.Lerp(recoilPositionOffset, Vector3.zero, Time.unscaledDeltaTime * returnSpeed);
         recoilAnchor.localPosition = recoilPositionOffset;
 
@@ -67,31 +76,41 @@ public class GameFeelManager : MonoBehaviour
         if (weaponData == null || weaponData.recoilProfile == null) return;
         WeaponRecoilProfile profile = weaponData.recoilProfile;
 
-        // KRÝTÝK: Z eksenini 0'a sabitledik, clipping bitti!
+        // DÃœZELTME: SilahÄ± geriye (Z ekseninde) itmeyi geri getirdik. KameranÄ±n Near Plane deÄŸerini dÃ¼ÅŸÃ¼r.
         recoilPositionOffset += new Vector3(
             Random.Range(-profile.fireKickPosition.x, profile.fireKickPosition.x),
             profile.fireKickPosition.y,
-            0
+            profile.fireKickPosition.z
         );
 
-        if (!useRotationKick) return;
+        if (useRotationKick)
+        {
+            recoilRotationOffset += new Vector3(
+                profile.fireKickRotation.x,
+                Random.Range(-profile.fireKickRotation.y, profile.fireKickRotation.y),
+                Random.Range(-profile.fireKickRotation.z, profile.fireKickRotation.z)
+            );
+        }
 
-        recoilRotationOffset += new Vector3(
-            profile.fireKickRotation.x,
-            Random.Range(-profile.fireKickRotation.y, profile.fireKickRotation.y),
-            Random.Range(-profile.fireKickRotation.z, profile.fireKickRotation.z)
-        );
+        // YENÄ°: GerÃ§ek Kamera SarsÄ±ntÄ±sÄ± (Recoil Snap)
+        if (impulseSource != null)
+        {
+            // YukarÄ± yÃ¶nlÃ¼ hafif ve keskin bir kamera sarsÄ±ntÄ±sÄ± atar
+            impulseSource.GenerateImpulse(new Vector3(0, 1f, 0) * fireCameraShakeForce);
+        }
     }
 
     private void TetikleHitPauseVeSarsinti(ZombieHitbox.BodyPart bodyPart)
     {
         bool isHeadshot = bodyPart == ZombieHitbox.BodyPart.Head;
+        float sure = isHeadshot ? headshotPauseDuration : 0f;
 
-        // 1. Hit Pause
-        float sure = isHeadshot ? headshotPauseDuration : pauseDuration;
-        StartCoroutine(HitPauseRoutine(sure));
+        if (sure > 0f)
+        {
+            if (activeHitPauseCoroutine != null) StopCoroutine(activeHitPauseCoroutine);
+            activeHitPauseCoroutine = StartCoroutine(HitPauseRoutine(sure));
+        }
 
-        // 2. Vektörel Sarsýntý (Kafa/Gövde ayrýmý)
         if (impulseSource != null)
         {
             Vector3 dir = isHeadshot ? hsDir : bsDir;
@@ -102,9 +121,12 @@ public class GameFeelManager : MonoBehaviour
 
     private IEnumerator HitPauseRoutine(float sure)
     {
-        Time.timeScale = 0.05f; // Oyunun akýþýný bozmadan vurma hissi
+        Time.timeScale = 0.05f;
         yield return new WaitForSecondsRealtime(sure);
-        Time.timeScale = 1f;
+
+        // KESÄ°N Ã‡Ã–ZÃœM: Hit pause bittiÄŸinde menÃ¼ aÃ§Ä±ksa zamanÄ± bozma
+        Time.timeScale = isMenuOpen ? 0.15f : 1f;
+        activeHitPauseCoroutine = null;
     }
 
     private void TetikleTekmeSarsintisi()

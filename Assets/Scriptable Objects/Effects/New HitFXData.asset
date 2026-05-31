@@ -18,3 +18,5 @@ MonoBehaviour:
     hitVFXPrefab: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
   - surfaceMaterial: {fileID: 13400000, guid: b483a7d83f0174544b7bb7f41cb0752a, type: 2}
     hitVFXPrefab: {fileID: 5098788709511142198, guid: 7de527c9c58c2ff4a874c0de5fbff8bc, type: 3}
+  - surfaceMaterial: {fileID: 13400000, guid: a6ffc2e61265358438c4f686b481fb6c, type: 2}
+    hitVFXPrefab: {fileID: 5098788709511142198, guid: cd42297d7ac795f498f273a673b590ce, type: 3}

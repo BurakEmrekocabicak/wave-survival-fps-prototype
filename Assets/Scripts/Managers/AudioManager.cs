@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+
 [System.Serializable]
 public class SesKlibi
 {
@@ -10,7 +11,7 @@ public class SesKlibi
 
     [Header("3D Ayarlarý (Sadece 3D sesler için)")]
     public float minMesafe = 2f;
-    public float maxMesafe = 25f; 
+    public float maxMesafe = 25f;
 }
 
 public class AudioManager : MonoBehaviour
@@ -35,6 +36,7 @@ public class AudioManager : MonoBehaviour
         EventManager.Shop.OnMarketDurumuDegisti += MarketSesiCal;
         EventManager.Player.OnSilahSecildi += SilahSesiCal;
         EventManager.Combat.OnDusmanOldu += ZombiOlumSesiCal;
+        EventManager.Combat.OnDusmanVuruldu += VurusSesiCal;
     }
 
     private void OnDisable()
@@ -42,20 +44,30 @@ public class AudioManager : MonoBehaviour
         EventManager.Shop.OnMarketDurumuDegisti -= MarketSesiCal;
         EventManager.Player.OnSilahSecildi -= SilahSesiCal;
         EventManager.Combat.OnDusmanOldu -= ZombiOlumSesiCal;
+        EventManager.Combat.OnDusmanVuruldu -= VurusSesiCal;
     }
-    public void Cal2D(string isim)
+
+    public void Cal2D(string isim, float ozelPitch = -1f)
     {
         SesKlibi s = Array.Find(sesler, ses => ses.isim == isim);
-        if (s == null) { Debug.LogWarning("Ses bulunamadý: " + isim); return; }
 
-        sfxSource.pitch = s.pitch;
+        // KRÝTÝK DÜZELTME: Hem obje hem de içindeki AudioClip null kontrolünden geçmeli.
+        // FPS düþmemesi için Debug.LogWarning susturuldu. Ses yoksa sessizce çýk.
+        if (s == null || s.clip == null) return;
+
+        sfxSource.pitch = ozelPitch > 0f ? ozelPitch : s.pitch;
         sfxSource.PlayOneShot(s.clip, s.sesSeviyesi);
     }
+
     public void Cal3D(string isim, Vector3 pozisyon)
     {
         SesKlibi s = Array.Find(sesler, ses => ses.isim == isim);
-        if (s == null) { Debug.LogWarning("3D Ses bulunamadý: " + isim); return; }
 
+        // KRÝTÝK DÜZELTME: Ses veya klip yoksa boþuna GameObject üretip sistemi yorma.
+        if (s == null || s.clip == null) return;
+
+        // NOT: Wave-based bir oyunda mermi/adým sesleri için her seferinde new GameObject yaratmak 
+        // GC Alloc (Garbage Collector) spike'larýna neden olur. Þimdilik çalýþýr, ileride Object Pool'a çevrilmeli.
         GameObject sesObjesi = new GameObject("3D_Ses_" + isim);
         sesObjesi.transform.position = pozisyon;
 
@@ -63,19 +75,33 @@ public class AudioManager : MonoBehaviour
         source.clip = s.clip;
         source.volume = s.sesSeviyesi;
         source.pitch = s.pitch;
-        source.spatialBlend = 1f; 
-        source.rolloffMode = AudioRolloffMode.Linear; // Mesafe uzadýkça ses lineer olarak kýsýlýr
+        source.spatialBlend = 1f;
+        source.rolloffMode = AudioRolloffMode.Linear;
         source.minDistance = s.minMesafe;
         source.maxDistance = s.maxMesafe;
         source.dopplerLevel = 0f;
 
         source.Play();
 
-        // Sesin uzunluðu kadar bekle ve objeyi sahneden sil
         Destroy(sesObjesi, s.clip.length);
-
-
     }
+
+    private void VurusSesiCal(ZombieHitbox.BodyPart bodyPart)
+    {
+        bool isHeadshot = bodyPart == ZombieHitbox.BodyPart.Head;
+
+        if (isHeadshot)
+        {
+            float randomPitch = UnityEngine.Random.Range(1.1f, 1.3f);
+            Cal2D("HeadshotHit", randomPitch);
+        }
+        else
+        {
+            float randomPitch = UnityEngine.Random.Range(0.9f, 1.0f);
+            Cal2D("BodyHit", randomPitch);
+        }
+    }
+
     private void MarketSesiCal(bool acikMi)
     {
         if (acikMi) Cal2D("MarketAc");

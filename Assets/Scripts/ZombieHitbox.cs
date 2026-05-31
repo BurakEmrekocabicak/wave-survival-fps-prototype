@@ -4,14 +4,14 @@ public class ZombieHitbox : MonoBehaviour
 {
     public enum BodyPart { Head, Body, Limb }
 
-    [Header("Hitbox Ayarlarý")]
+    [Header("Hitbox Ayarlarï¿½")]
     [Tooltip("Bu collider hangi uzva ait?")]
     public BodyPart bodyPart;
 
 
     public EnemyHealth anaSaglikScripti; 
 
-    // Hasar hesaplamasý artýk silahýn kendisi tarafýndan yapýlýp buraya gönderilecek
+    // Hasar hesaplamasï¿½ artï¿½k silahï¿½n kendisi tarafï¿½ndan yapï¿½lï¿½p buraya gï¿½nderilecek
     public void HasarIlet(float gerceklesecekHasar, Vector3 vurusYonu)
     {
         if (anaSaglikScripti == null)

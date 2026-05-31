@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 3712883991384926868}
   - component: {fileID: 5573172683726736239}
   - component: {fileID: 4247471904237548349}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: Pistol
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -79,11 +79,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbca298c4e2a3864990f2fc6df9b4c48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  currentWeaponData: {fileID: 0}
   muzzleFlash: {fileID: 2573483232264555603}
+  armAnimator: {fileID: 0}
   hitFXDatabase: {fileID: 11400000, guid: 6958282fd5cd6fc4bbaad47692c54572, type: 2}
   hitLayerMask:
     serializedVersion: 2
     m_Bits: 645
+  panicThreshold: 0.2
+  currentMagAmmo: 0
 --- !u!95 &4247471904237548349
 Animator:
   serializedVersion: 7

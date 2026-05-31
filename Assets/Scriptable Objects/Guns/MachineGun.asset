@@ -12,19 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55ac6dd458de7934b8c050f02ffb6942, type: 3}
   m_Name: MachineGun
   m_EditorClassIdentifier: 
-  hitVFX: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
-  damage: 1
   weaponName: Ak47
   price: 300
   weaponIcon: {fileID: 21300000, guid: 53a7c9c4a3d10b844878ea646c9ccd70, type: 3}
   weaponPrefab: {fileID: 919132149155446097, guid: fce61d0983bd00141b5dd1ebdf422261, type: 3}
+  damage: 1
   fireRate: 0.15
   isAutomatic: 1
-  magCapacity: 30
-  maxTotalAmmo: 120
-  reloadTime: 2
-  SilahSesi: AkSesi
-  recoilProfile: {fileID: 11400000, guid: c059a6bbc63c9e04f84c0ee9aae9874d, type: 2}
+  hitVFX: {fileID: 5098788709511142198, guid: 67c6bd18889c94f43904978c54aa1679, type: 3}
   headMultiplier: 3
   bodyMultiplier: 1.5
   limbMultiplier: 1
+  requiredAmmoType: 2
+  magCapacity: 30
+  reloadTime: 2
+  ammoCostPerPurchase: 20
+  ammoAmountPerPurchase: 30
+  SilahSesi: AkSesi
+  recoilProfile: {fileID: 11400000, guid: c059a6bbc63c9e04f84c0ee9aae9874d, type: 2}

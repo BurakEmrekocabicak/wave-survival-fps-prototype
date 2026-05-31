@@ -11,42 +11,34 @@ public class CiviTuzagi : MonoBehaviour
     [SerializeField] private string trapTriggerSoundId = "TrapTrigger";
     [SerializeField] private GameObject trapTriggerVfxPrefab;
 
+    [Header("Alan Tarama (OverlapBox)")]
+    [Tooltip("Tuzaðýn hasar alanýnýn yarým boyutu. Zemin 3x3 ise bunu 1.5, 1, 1.5 yapýn.")]
+    public Vector3 hasarYarimBoyutu = new Vector3(1.5f, 1f, 1.5f);
+    public Vector3 merkezOffset = new Vector3(0, 0.5f, 0);
+
     private Animator anim;
     private bool hazirMi = true;
-
-    private List<EnemyHealth> ustundekiDusmanlar = new List<EnemyHealth>();
 
     private void Start()
     {
         anim = GetComponentInChildren<Animator>();
     }
 
-    private void OnTriggerEnter(Collider other)
+    // Tuzaðý uyandýrmak için sadece Stay kullanýyoruz. Liste tutmak YOK.
+    private void OnTriggerStay(Collider other)
     {
+        if (!hazirMi) return;
+
         EnemyHealth dusman = other.GetComponentInParent<EnemyHealth>();
-
-        if (dusman != null && !ustundekiDusmanlar.Contains(dusman))
-        {
-            ustundekiDusmanlar.Add(dusman);
-            if (hazirMi)
-            {
-                StartCoroutine(TuzagiTetikle());
-            }
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        EnemyHealth dusman = other.GetComponentInParent<EnemyHealth>();
-
-        if (dusman != null && ustundekiDusmanlar.Contains(dusman))
-        {
-            ustundekiDusmanlar.Remove(dusman);
+        if (dusman != null)
+        {    
+            StartCoroutine(TuzagiTetikle());
         }
     }
 
     private IEnumerator TuzagiTetikle()
     {
+        AudioManager.Instance.Cal3D("TrapHit",transform.position);
         hazirMi = false;
 
         if (anim != null) anim.SetTrigger("TrapTrigger");
@@ -62,29 +54,30 @@ public class CiviTuzagi : MonoBehaviour
         }
 
         yield return new WaitForSeconds(hasarGecikmesi);
-        for (int i = ustundekiDusmanlar.Count - 1; i >= 0; i--)
-        {
-            if (ustundekiDusmanlar[i] != null && ustundekiDusmanlar[i].gameObject.activeInHierarchy)
-            {
-                Vector3 vurusYonu = (ustundekiDusmanlar[i].transform.position - transform.position).normalized;
-                ustundekiDusmanlar[i].TakeDamage(hasarMiktari, ZombieHitbox.BodyPart.Body, vurusYonu);
 
-                Collider col = ustundekiDusmanlar[i].GetComponent<Collider>();
-                if (col != null && !col.enabled)
-                {
-                    ustundekiDusmanlar.RemoveAt(i);
-                }
-            }
-            else
+        // KESÝN VURUÞ: Hasar anýnda tuzaðýn üstündeki odayý (kutuyu) tarar, kim varsa vurur.
+        Collider[] vurulanlar = Physics.OverlapBox(transform.position + merkezOffset, hasarYarimBoyutu, transform.rotation);
+        HashSet<EnemyHealth> hasarAlanlar = new HashSet<EnemyHealth>();
+
+        foreach (Collider col in vurulanlar)
+        {
+            EnemyHealth dusman = col.GetComponentInParent<EnemyHealth>();
+            if (dusman != null && !hasarAlanlar.Contains(dusman) && dusman.gameObject.activeInHierarchy)
             {
-                ustundekiDusmanlar.RemoveAt(i);
+                hasarAlanlar.Add(dusman);
+                Vector3 vurusYonu = (dusman.transform.position - transform.position).normalized;
+                dusman.TakeDamage(hasarMiktari, ZombieHitbox.BodyPart.Body, vurusYonu);
             }
         }
+
         yield return new WaitForSeconds(beklemeSuresi);
         hazirMi = true;
-        if (ustundekiDusmanlar.Count > 0)
-        {
-            StartCoroutine(TuzagiTetikle());
-        }
+    }
+
+    // Geliþtirici kolaylýðý: Unity Editor'de tuzaðýn tam olarak nereyi vurduðunu kýrmýzý kutu olarak çizer.
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = new Color(1, 0, 0, 0.3f);
+        Gizmos.DrawCube(transform.position + merkezOffset, hasarYarimBoyutu * 2);
     }
 }
