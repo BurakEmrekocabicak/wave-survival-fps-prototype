@@ -43,3 +43,5 @@ Replaced traditional mid-combat looting with a dedicated **Supply Phase**. Betwe
 ### 👨‍💻 Developer
 **Burak Emre Kocabıçak** 
 *Lead Programmer & Game Designer*
+
+🎮 **Play the Demo:** [https://burak-emre-kocabicak.itch.io/kill-the-zombie]
