@@ -18,7 +18,6 @@ public class ActiveWeapon : MonoBehaviour
     {
         EventManager.Player.OnSilahSecildi += SilahDegistir;
 
-        // Yeni: Tuzak seçildiğinde silahları gizle
         EventManager.Shop.OnTuzakSecildi += SilahlariGizle;
     }
 
@@ -83,14 +82,13 @@ public class ActiveWeapon : MonoBehaviour
                     if (currentWeapon.currentWeaponData == null) return;
                     currentWeapon.InitializeWeaponData(currentWeapon.currentWeaponData);
 
-                    // YENİ SİSTEM: Eski parametreli çağrı yerine yeni parametresiz UI güncellemesi
+               
                     if (ShopManager.Instance != null) ShopManager.Instance.UpdateAmmoUI();
                 }
             }
         }
     }
 
-    // YENİ FONKSİYON: Tuzak seçilirse tüm silahları kapat
     private void SilahlariGizle(TrapSO trapData, int miktar)
     {
         for (int i = 0; i < transform.childCount; i++)
@@ -99,7 +97,6 @@ public class ActiveWeapon : MonoBehaviour
         }
         currentWeapon = null;
 
-        // YENİ SİSTEM: Market UI'ını tuzağa geçildiği için sıfırla (Mermi alınamasın)
         if (ShopManager.Instance != null)
         {
             ShopManager.Instance.UpdateAmmoUI();

@@ -3,20 +3,19 @@ using UnityEngine;
 public class ViewModelSway : MonoBehaviour
 {
     [Header("Referans")]
-    [Tooltip("Fare ile döndüðün ana obje (PlayerCameraRoot)")]
+    [Tooltip("Fare ile dï¿½ndï¿½ï¿½ï¿½n ana obje (PlayerCameraRoot)")]
     public Transform cameraPivot;
 
-    [Header("Aðýrlýk Hissiyatý")]
+    [Header("Aï¿½ï¿½rlï¿½k Hissiyatï¿½")]
     public float swaySpeed = 15f;
 
     private void LateUpdate()
     {
         if (cameraPivot == null) return;
 
-        // Pozisyonu kamerayla eþitle
         transform.position = cameraPivot.position;
 
-        // Rotasyonu yumuþak bir þekilde (gecikmeli) takip et
+      
         transform.rotation = Quaternion.Slerp(transform.rotation, cameraPivot.rotation, Time.deltaTime * swaySpeed);
     }
 }

@@ -16,7 +16,6 @@ public class BaseHealth : MonoBehaviour
         EventManager.Wave.OnBaseCanDegisti?.Invoke(baseHealth);
     }
 
-    // Robot.cs bu fonksiyonu çaðýrarak hasar verecek
     public void TakeDamage(int damage)
     {
         if (baseHealth <= 0) return;

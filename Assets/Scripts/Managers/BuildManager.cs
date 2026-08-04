@@ -5,11 +5,11 @@ public class BuildManager : MonoBehaviour
 {
     public static BuildManager Instance;
 
-    [Header("Fizik & Katman Ayarlarý")]
+    [Header("Fizik & Katman Ayarlarï¿½")]
     public LayerMask zeminKatmani; 
     public float maksimumMenzil = 15f;
 
-    [Header("Görsel Geri Bildirim")]
+    [Header("Gï¿½rsel Geri Bildirim")]
     public Material gecerliMateryal; 
     public Material gecersizMateryal;
 
@@ -50,7 +50,7 @@ public class BuildManager : MonoBehaviour
         {
             if (InventoryManager.Instance != null)
             {
-                // Silaha geri dön
+            
                 EventManager.Player.OnSilahSecildi?.Invoke(InventoryManager.Instance.aktifSlotIndex);
             }
             return;

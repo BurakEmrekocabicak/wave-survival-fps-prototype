@@ -21,7 +21,7 @@ public class InventoryManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    [Header("Merkez Veritabaný")]
+    [Header("Merkez Veritabanï¿½")]
     public SilahVeritabaniSO veritabani;
 
 
@@ -53,7 +53,7 @@ public class InventoryManager : MonoBehaviour
     {
         slotlar.Clear();
 
-        // SADECE kilidi açýlmýþ index'leri cebimize ekliyoruz
+    
         foreach (int index in acilanSilahKilitleri)
         {
             if (index < veritabani.tumSilahlar.Length)

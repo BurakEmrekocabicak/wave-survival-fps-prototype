@@ -6,17 +6,16 @@ public class HitFXDataSO : ScriptableObject
     [System.Serializable]
     public struct PhysicsMaterialPrefabMap
     {
-        // 3D fizik materyali
         public PhysicsMaterial surfaceMaterial;
 
         public GameObject hitVFXPrefab;
     }
 
-    [Header("Yüzey Efekt Eþleþtirmeleri")]
-    [Tooltip("Varsayýlan Physics Material efekti")]
+    [Header("Yï¿½zey Efekt Eï¿½leï¿½tirmeleri")]
+    [Tooltip("Varsayï¿½lan Physics Material efekti")]
     public GameObject defaultHitVFX;
 
-    [Tooltip("Özel yüzey efektleri")]
+    [Tooltip("ï¿½zel yï¿½zey efektleri")]
     public PhysicsMaterialPrefabMap[] surfaceSpecificFX;
 
     public GameObject GetVFXBySurface(PhysicsMaterial surfaceMat)

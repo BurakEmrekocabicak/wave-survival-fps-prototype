@@ -12,7 +12,7 @@ public class CiviTuzagi : MonoBehaviour
     [SerializeField] private GameObject trapTriggerVfxPrefab;
 
     [Header("Alan Tarama (OverlapBox)")]
-    [Tooltip("Tuzaðýn hasar alanýnýn yarým boyutu. Zemin 3x3 ise bunu 1.5, 1, 1.5 yapýn.")]
+    [Tooltip("Tuzaï¿½ï¿½n hasar alanï¿½nï¿½n yarï¿½m boyutu. Zemin 3x3 ise bunu 1.5, 1, 1.5 yapï¿½n.")]
     public Vector3 hasarYarimBoyutu = new Vector3(1.5f, 1f, 1.5f);
     public Vector3 merkezOffset = new Vector3(0, 0.5f, 0);
 
@@ -24,7 +24,6 @@ public class CiviTuzagi : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
     }
 
-    // Tuzaðý uyandýrmak için sadece Stay kullanýyoruz. Liste tutmak YOK.
     private void OnTriggerStay(Collider other)
     {
         if (!hazirMi) return;
@@ -55,7 +54,7 @@ public class CiviTuzagi : MonoBehaviour
 
         yield return new WaitForSeconds(hasarGecikmesi);
 
-        // KESÝN VURUÞ: Hasar anýnda tuzaðýn üstündeki odayý (kutuyu) tarar, kim varsa vurur.
+        // Hasar anï¿½nda tuzaï¿½ï¿½n ï¿½stï¿½ndeki odayï¿½ (kutuyu) tarar, kim varsa vurur.
         Collider[] vurulanlar = Physics.OverlapBox(transform.position + merkezOffset, hasarYarimBoyutu, transform.rotation);
         HashSet<EnemyHealth> hasarAlanlar = new HashSet<EnemyHealth>();
 
@@ -74,7 +73,6 @@ public class CiviTuzagi : MonoBehaviour
         hazirMi = true;
     }
 
-    // Geliþtirici kolaylýðý: Unity Editor'de tuzaðýn tam olarak nereyi vurduðunu kýrmýzý kutu olarak çizer.
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(1, 0, 0, 0.3f);

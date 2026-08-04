@@ -16,7 +16,7 @@ public class Weapon : MonoBehaviour
 
     [Header("Hit FX & Feedbacks")]
     public HitFXDataSO hitFXDatabase;
-    [Tooltip("Sadece headshot atýldýðýnda çýkacak, büyük ve Unlit materyalli kan efekti")]
+  
     public GameObject headshotKritikVFX;
     public GameObject bodyBloodVFX;
     public string headshotSoundName = "HeadshotCrunch";
@@ -71,16 +71,12 @@ public class Weapon : MonoBehaviour
 
     private void Update()
     {
-        // Coroutine yerine Update içinde GC dostu ýþýk kontrolü
         if (muzzleLight != null && muzzleLight.enabled && Time.time >= muzzleLightBitisZamani)
         {
             muzzleLight.enabled = false;
         }
     }
 
-    // =========================================
-    // INITIALIZATION
-    // =========================================
 
     public void InitializeWeaponData(WeaponSO weaponData)
     {
@@ -103,9 +99,6 @@ public class Weapon : MonoBehaviour
         currentMagAmmo = 0;
     }
 
-    // =========================================
-    // SHOOT
-    // =========================================
 
     public void Shoot()
     {
@@ -158,9 +151,6 @@ public class Weapon : MonoBehaviour
         }
     }
 
-    // =========================================
-    // RAYCAST / DAMAGE
-    // =========================================
 
     private void FireRaycast()
     {
@@ -215,8 +205,7 @@ public class Weapon : MonoBehaviour
 
         float finalDamage = currentWeaponData.damage;
 
-        // VFX iþlemleri SpawnHitFX() içinde senin PhysicsMaterial sisteminle hallediliyor.
-        // Burada sadece Hasar, Ses ve Animasyon tetiklemesi kalmalý.
+      
         switch (hitbox.bodyPart)
         {
             case ZombieHitbox.BodyPart.Head:
@@ -242,9 +231,7 @@ public class Weapon : MonoBehaviour
         hitbox.HasarIlet(finalDamage, mainCam.transform.forward);
     }
 
-    // =========================================
-    // RELOAD
-    // =========================================
+   
 
     public void TryReload()
     {

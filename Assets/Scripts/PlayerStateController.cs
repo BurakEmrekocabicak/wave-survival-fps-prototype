@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerStateController : MonoBehaviour
 {
-    [Header("Oyun Bitince/Market Açýlýnca Kapatýlacak Scriptler")]
+    [Header("Oyun Bitince/Market Aï¿½ï¿½lï¿½nca Kapatï¿½lacak Scriptler")]
     public MonoBehaviour[] kapatilacakScriptler;
 
     private void OnEnable()
@@ -18,7 +18,6 @@ public class PlayerStateController : MonoBehaviour
     }
     private void MarketDurumunaGoreAyarla(bool marketAcikMi)
     {
-        // Market açýksa scriptler kapalý (false) olmalý, kapalýysa aktif (true) olmalý.
         bool aktifMi = !marketAcikMi;
 
         foreach (var script in kapatilacakScriptler)

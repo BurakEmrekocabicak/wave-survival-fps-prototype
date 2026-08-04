@@ -1,12 +1,12 @@
 using UnityEngine;
 
-// Mermi Tipleri (Global erişim için en üste veya ayrı bir scripte konulmalı)
+
 public enum AmmoType
 {
-    None = 0,       // Bıçak veya sınırsız mermili temel silahlar için
-    Light_9mm = 1,  // Tabanca, Hafif Makineli
-    Heavy_762 = 2,  // Taarruz Tüfekleri, Sniper
-    Shells = 3      // Pompalı
+    None = 0,       
+    Light_9mm = 1, 
+    Heavy_762 = 2,  
+    Shells = 3      
 }
 
 [CreateAssetMenu(fileName = "WeaponSO", menuName = "Scriptable Objects/WeaponSO")]

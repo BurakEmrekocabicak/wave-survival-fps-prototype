@@ -40,7 +40,7 @@ public class DynamicCrosshair : MonoBehaviour
 
     private void Update()
     {
-        // Crosshair hareketi
+      
         guncelAralik = Mathf.Lerp(guncelAralik, hedefAralik, Time.deltaTime * yumusaklik);
 
         topLine.anchoredPosition = new Vector2(0, guncelAralik);
@@ -50,7 +50,7 @@ public class DynamicCrosshair : MonoBehaviour
 
         hedefAralik = Mathf.Lerp(hedefAralik, durmaAraligi, Time.deltaTime * yumusaklik);
 
-        // Hit marker kontrol�
+       
         if (anlikHitMarkerSuresi > 0)
         {
             anlikHitMarkerSuresi -= Time.deltaTime;

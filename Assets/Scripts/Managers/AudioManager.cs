@@ -9,7 +9,7 @@ public class SesKlibi
     [Range(0f, 1f)] public float sesSeviyesi = 1f;
     [Range(0.5f, 1.5f)] public float pitch = 1f;
 
-    [Header("3D Ayarlarý (Sadece 3D sesler için)")]
+    [Header("3D Ayarlarï¿½ (Sadece 3D sesler iï¿½in)")]
     public float minMesafe = 2f;
     public float maxMesafe = 25f;
 }
@@ -18,7 +18,7 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
 
-    [Header("Ses Kütüphanesi")]
+    [Header("Ses Kï¿½tï¿½phanesi")]
     public SesKlibi[] sesler;
 
     [Header("Sabit Kaynaklar (2D)")]
@@ -51,8 +51,7 @@ public class AudioManager : MonoBehaviour
     {
         SesKlibi s = Array.Find(sesler, ses => ses.isim == isim);
 
-        // KRÝTÝK DÜZELTME: Hem obje hem de içindeki AudioClip null kontrolünden geçmeli.
-        // FPS düþmemesi için Debug.LogWarning susturuldu. Ses yoksa sessizce çýk.
+   
         if (s == null || s.clip == null) return;
 
         sfxSource.pitch = ozelPitch > 0f ? ozelPitch : s.pitch;
@@ -63,11 +62,11 @@ public class AudioManager : MonoBehaviour
     {
         SesKlibi s = Array.Find(sesler, ses => ses.isim == isim);
 
-        // KRÝTÝK DÜZELTME: Ses veya klip yoksa boþuna GameObject üretip sistemi yorma.
+    
         if (s == null || s.clip == null) return;
 
-        // NOT: Wave-based bir oyunda mermi/adým sesleri için her seferinde new GameObject yaratmak 
-        // GC Alloc (Garbage Collector) spike'larýna neden olur. Þimdilik çalýþýr, ileride Object Pool'a çevrilmeli.
+        // NOT: Wave-based bir oyunda mermi/adÄ±m sesleri iÃ§in her seferinde new GameObject yaratmak baya kotu ileride degistircem
+        
         GameObject sesObjesi = new GameObject("3D_Ses_" + isim);
         sesObjesi.transform.position = pozisyon;
 

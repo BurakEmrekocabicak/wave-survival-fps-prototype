@@ -34,7 +34,7 @@ public class EnemySpawnPresentation : MonoBehaviour
         {
             AudioManager.Instance.Cal3D(spawnSoundId, worldPosition);
         }
-        // spawnSoundId bos birakilirsa ses calinmaz (konsol uyarisi yok)
+      
     }
 
     public IEnumerator ScalePopRoutine()

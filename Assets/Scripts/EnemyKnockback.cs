@@ -43,7 +43,7 @@ public class EnemyKnockback : MonoBehaviour
 
         if (agent != null && agent.isActiveAndEnabled)
         {
-            // Ajan� kapatmadan �nce hedefini haf�zaya al
+           
             if (agent.hasPath)
             {
                 eskiHedef = agent.destination;

@@ -7,7 +7,7 @@ public class EnemyHealth : MonoBehaviour
     [Header("Kalkan (Varsa)")]
     public Kalkan zombiKalkani;
         
-    [Header("Zombi Ses Ayarlarý")]
+    [Header("Zombi Ses Ayarlarï¿½")]
     [SerializeField] private string olumSesiIsmi = "ZombieDeath";
 
     [Header("Dusman Ayarlari")]
@@ -43,7 +43,6 @@ public class EnemyHealth : MonoBehaviour
         {
             zombiKalkani.gameObject.SetActive(true);
         }
-        // Pool'dan çýkarken sistemleri sýfýrla
         if (agent)
         {
             agent.enabled = true;
@@ -52,8 +51,8 @@ public class EnemyHealth : MonoBehaviour
         if (robotBeyni) robotBeyni.enabled = true;
         if (anim)
         {
-            anim.enabled = true; // Animator'ý tekrar aktif et
-            anim.applyRootMotion = true; // Koþarken Root Motion açýk olmalý
+            anim.enabled = true; 
+            anim.applyRootMotion = true; 
         }
 
         if (deathFeedback != null) deathFeedback.ResetDeathState(anim);
@@ -82,12 +81,10 @@ public class EnemyHealth : MonoBehaviour
         if (isDead) return;
         isDead = true;
 
-        // 1. Otorite Bildirimi
         if (WaveManager.Instance != null) WaveManager.Instance.ReportEnemyDeath(this);
         EventManager.Combat.OnDusmanOldu?.Invoke(kacAltin);
         AudioManager.Instance.Cal3D(olumSesiIsmi, transform.position);
 
-        // 2. AI ve Hareket Sistemlerini Anýnda Kilitle
         if (robotBeyni) robotBeyni.Die();
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
@@ -95,18 +92,15 @@ public class EnemyHealth : MonoBehaviour
             agent.enabled = false;
         }
 
-        // 3. Ölüm Animasyonu
         if (anim)
         {
             if (zombiKalkani != null)
             {
                 zombiKalkani.ZombiOluKalkaniDusur();
             }
-            anim.applyRootMotion = false; // Ölüm anýnda Root Motion'ý kapat (Süzülmeyi durdurur)
+            anim.applyRootMotion = false;
             anim.SetTrigger("Die");
         }
-
-        // 4. Fizik Geri Bildirimi
         if (deathFeedback != null) deathFeedback.PlayDeath(bodyPart, vurusYonu, anim);
 
         StartCoroutine(DespawnRoutine());

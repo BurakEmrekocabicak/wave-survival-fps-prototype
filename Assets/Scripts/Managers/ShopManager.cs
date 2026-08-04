@@ -5,20 +5,20 @@ public class ShopManager : MonoBehaviour
 {
     public static ShopManager Instance;
 
-    [Header("Gelecek Meta Ekraný Ýçin Korunan Veritabanlarý")]
+    [Header("Gelecek Meta Ekranï¿½ ï¿½ï¿½in Korunan Veritabanlarï¿½")]
     public SilahVeritabaniSO silahVeritabani;
     public TrapVeritabaniSO tuzakVeritabani;
 
-    [Header("Oyun Ýçi TAB Fiyatlarý / Veriler")]
+    [Header("Oyun ï¿½ï¿½i TAB Fiyatlarï¿½ / Veriler")]
     public int canFiyati = 100;
-    public TrapSO aktifTuzak; // TAB menüsünde satýlacak o anki seçili tuzak
+    public TrapSO aktifTuzak; 
 
     [Header("UI Referanslari")]
     public TextMeshProUGUI buyAmmoButtonText;
     public TextMeshProUGUI buyHealthButtonText;
     public TextMeshProUGUI buyTrapButtonText;
 
-    [Header("Spam Kontrolü")]
+    [Header("Spam Kontrolï¿½")]
     public float purchaseCooldown = 0.25f;
     private float nextPurchaseTime = 0f;
 
@@ -33,13 +33,10 @@ public class ShopManager : MonoBehaviour
         UpdateAllUI();
     }
 
-    // ==========================================
-    // BUTON FONKSÝYONLARI (OnClick Eventlerine Baðlanacak)
-    // ==========================================
 
     public void BuyAmmoQuick()
     {
-        // TimeScale deðiþtiði için unscaledTime kullanýlmalýdýr
+   
         if (Time.unscaledTime < nextPurchaseTime) return;
 
         if (ActiveWeapon.Instance == null || ActiveWeapon.Instance.currentWeapon == null) return;
@@ -65,7 +62,7 @@ public class ShopManager : MonoBehaviour
             }
             else
             {
-                // Çanta doluysa parayý iade et
+
                 EconomyManager.Instance.ParaEkle(price);
             }
         }
@@ -77,11 +74,9 @@ public class ShopManager : MonoBehaviour
 
         if (EconomyManager.Instance != null && EconomyManager.Instance.ParaHarcaDene(canFiyati))
         {
-            // TODO: Kendi can ekleme fonksiyonunu buraya çaðýr.
-            // Örnek: PlayerHealthManager.Instance.Heal(50);
-
+            
             nextPurchaseTime = Time.unscaledTime + purchaseCooldown;
-            Debug.Log("Can satýn alýndý!");
+            Debug.Log("Can satï¿½n alï¿½ndï¿½!");
         }
     }
 
@@ -97,9 +92,6 @@ public class ShopManager : MonoBehaviour
         }
     }
 
-    // ==========================================
-    // UI GÜNCELLEME SÝSTEMÝ
-    // ==========================================
 
     public void UpdateAllUI()
     {
@@ -114,18 +106,17 @@ public class ShopManager : MonoBehaviour
 
         if (ActiveWeapon.Instance == null || ActiveWeapon.Instance.currentWeapon == null || ActiveWeapon.Instance.currentWeapon.currentWeaponData == null)
         {
-            buyAmmoButtonText.text = "MERMÝ\nN/A";
+            buyAmmoButtonText.text = "MERMï¿½\nN/A";
             return;
         }
 
         WeaponSO gun = ActiveWeapon.Instance.currentWeapon.currentWeaponData;
         if (gun.requiredAmmoType == AmmoType.None)
         {
-            buyAmmoButtonText.text = "MERMÝ\nYOK";
+            buyAmmoButtonText.text = "MERMï¿½\nYOK";
             return;
         }
 
-        // Enflasyon kaldýrýldý, WeaponSO içindeki sabit fiyatlar kullanýlýyor.
         buyAmmoButtonText.text = $"MERMI AL\n+{gun.ammoAmountPerPurchase}\n${gun.ammoCostPerPurchase}";
     }
 

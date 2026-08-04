@@ -5,12 +5,12 @@ using UnityEngine.UI;
 public class PlayerHitFeedback : MonoBehaviour
 {
     [Header("Kan Efekti (UI)")]
-    [Tooltip("Canvas içindeki, tüm ekraný kaplayan kýrmýzý/kanlý UI Image objesi")]
+    [Tooltip("Canvas iï¿½indeki, tï¿½m ekranï¿½ kaplayan kï¿½rmï¿½zï¿½/kanlï¿½ UI Image objesi")]
     [SerializeField] private Image damageOverlay;
     [SerializeField] private float fadeOutTime = 0.5f;
 
-    [Header("Kamera Sarsýntýsý (Shake)")]
-    [Tooltip("Oyuncunun kamerasýný (Main Camera) buraya sürükle")]
+    [Header("Kamera Sarsï¿½ntï¿½sï¿½ (Shake)")]
+    [Tooltip("Oyuncunun kamerasï¿½nï¿½ (Main Camera) buraya sï¿½rï¿½kle")]
     [SerializeField] private Transform playerCamera;
     [SerializeField] private float shakeDuration = 0.2f;
     [SerializeField] private float shakeMagnitude = 0.15f;
@@ -19,13 +19,12 @@ public class PlayerHitFeedback : MonoBehaviour
 
     private void Start()
     {
-        // Kameranýn baþlangýç lokal pozisyonunu kaydet
+        
         if (playerCamera != null)
         {
             originalCamPos = playerCamera.localPosition;
         }
 
-        // Oyun baþlarken kan efekti tamamen þeffaf olsun
         if (damageOverlay != null)
         {
             damageOverlay.color = new Color(1, 0, 0, 0);
@@ -42,7 +41,6 @@ public class PlayerHitFeedback : MonoBehaviour
 
     private IEnumerator FlashRed()
     {
-        // Vurulduðu an anýnda %40 opak kýrmýzý (Alpha: 0.4)
         damageOverlay.color = new Color(1, 0, 0, 0.4f);
 
         float t = 0;
@@ -65,14 +63,12 @@ public class PlayerHitFeedback : MonoBehaviour
             float x = Random.Range(-1f, 1f) * shakeMagnitude;
             float y = Random.Range(-1f, 1f) * shakeMagnitude;
 
-            // Sadece X ve Y ekseninde ani lokal sarsýntý
             playerCamera.localPosition = originalCamPos + new Vector3(x, y, 0);
 
             elapsed += Time.deltaTime;
             yield return null;
         }
 
-        // Sarsýntý bitince kamerayý orijinal yerine tam oturt
         playerCamera.localPosition = originalCamPos;
     }
 }

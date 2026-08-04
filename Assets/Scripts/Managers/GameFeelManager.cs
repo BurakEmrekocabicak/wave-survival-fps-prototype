@@ -18,7 +18,7 @@ public class GameFeelManager : MonoBehaviour
     [SerializeField] private float bodyShakeForce = 0.5f;
     [SerializeField] private float headshotShakeForce = 1.5f;
     [SerializeField] private float kickShakeForce = 1.0f;
-    [SerializeField] private float fireCameraShakeForce = 0.2f; // YENİ: Ateş etme sarsıntısı
+    [SerializeField] private float fireCameraShakeForce = 0.2f; 
 
     [Header("Recoil Ayarları")]
     [SerializeField] private bool useRotationKick = false;
@@ -30,7 +30,7 @@ public class GameFeelManager : MonoBehaviour
     private Vector3 recoilPositionOffset;
     private Vector3 recoilRotationOffset;
 
-    // YENİ SİSTEM: Tab menüsünün açık olup olmadığını takip et
+  
     private bool isMenuOpen = false;
 
     private void Awake()
@@ -76,7 +76,7 @@ public class GameFeelManager : MonoBehaviour
         if (weaponData == null || weaponData.recoilProfile == null) return;
         WeaponRecoilProfile profile = weaponData.recoilProfile;
 
-        // DÜZELTME: Silahı geriye (Z ekseninde) itmeyi geri getirdik. Kameranın Near Plane değerini düşür.
+
         recoilPositionOffset += new Vector3(
             Random.Range(-profile.fireKickPosition.x, profile.fireKickPosition.x),
             profile.fireKickPosition.y,
@@ -92,10 +92,10 @@ public class GameFeelManager : MonoBehaviour
             );
         }
 
-        // YENİ: Gerçek Kamera Sarsıntısı (Recoil Snap)
+   
         if (impulseSource != null)
         {
-            // Yukarı yönlü hafif ve keskin bir kamera sarsıntısı atar
+       
             impulseSource.GenerateImpulse(new Vector3(0, 1f, 0) * fireCameraShakeForce);
         }
     }
@@ -124,7 +124,7 @@ public class GameFeelManager : MonoBehaviour
         Time.timeScale = 0.05f;
         yield return new WaitForSecondsRealtime(sure);
 
-        // KESİN ÇÖZÜM: Hit pause bittiğinde menü açıksa zamanı bozma
+
         Time.timeScale = isMenuOpen ? 0.15f : 1f;
         activeHitPauseCoroutine = null;
     }

@@ -20,7 +20,6 @@ public class WaveManager : MonoBehaviour
     private int sonGuncellenenSaniye = -1;
     private bool dalgaDevamEdiyor = false;
 
-    // TEK OTORİTE (Single Source of Truth)
     private HashSet<EnemyHealth> aliveEnemies = new HashSet<EnemyHealth>();
     private Dictionary<int, Queue<GameObject>> havuz = new Dictionary<int, Queue<GameObject>>();
 
@@ -146,7 +145,6 @@ public class WaveManager : MonoBehaviour
                     yield return null;
                 }
 
-                // 1. Önce spawn noktasını belirle
                 Transform sp = spawnPoints[Random.Range(0, spawnPoints.Length)];
                 GameObject enemyObj;
 
@@ -156,7 +154,6 @@ public class WaveManager : MonoBehaviour
                 }
                 else
                 {
-                    // 2. ÇÖZÜM: Zombiyi havada değil, direkt seçilen spawn noktasında Instantiate et.
                     enemyObj = Instantiate(segment.enemyPrefab, sp.position, Quaternion.identity);
 
                     if (enemyObj.TryGetComponent(out NavMeshAgent tempAgent)) tempAgent.enabled = false;

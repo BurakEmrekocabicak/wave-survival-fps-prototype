@@ -1,7 +1,6 @@
 using UnityEngine;
 using System;
 
-// Inspector'da görebilmek için oluþturduðumuz veri yapýsý
 [System.Serializable]
 public struct AmmoConfig
 {
@@ -16,7 +15,7 @@ public class AmmoManager : MonoBehaviour
 
     public event Action<AmmoType, int> OnAmmoAmountChanged;
 
-    [Header("Cephane Baþlangýç Ayarlarý")]
+    [Header("Cephane Baï¿½langï¿½ï¿½ Ayarlarï¿½")]
     public AmmoConfig[] ammoSettings;
 
     private int[] currentAmmoState;
@@ -36,7 +35,6 @@ public class AmmoManager : MonoBehaviour
         currentAmmoState = new int[typeCount];
         maxAmmoState = new int[typeCount];
 
-        // Inspector'dan girilen ayarlarý performanslý Array'e aktar
         if (ammoSettings != null)
         {
             foreach (var config in ammoSettings)

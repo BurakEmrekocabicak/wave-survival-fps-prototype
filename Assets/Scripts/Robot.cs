@@ -17,13 +17,13 @@ public class Robot : MonoBehaviour
     [Header("Ranges")]
     public float farketmeMesafesi = 8f;
     public float saldiriMesafesi = 2f;
-    [Tooltip("Üs modeli büyükse bu değeri artır, zombi duvarın içine girmeye çalışmasın.")]
+ 
     public float baseSaldiriMesafesi = 3.5f;
 
     [Header("Tuning")]
-    [Tooltip("Hedef guncelleme sıkligi. Performans icin 0.2 onerilir.")]
+ 
     public float decisionRate = 0.2f;
-    [Tooltip("Zombinin iki saldırısı arasındaki bekleme süresi (Saniye)")]
+  
     public float saldiriBeklemeSuresi = 1.0f;
 
     private NavMeshAgent agent;
@@ -277,9 +277,7 @@ public class Robot : MonoBehaviour
     {
         if (currentState == ZombieState.Dead) return;
 
-        // SİSTEM: Eski genel "Hit" trigger'ı kaldırıldı.
-        // Zombi Animator'ı artık EnemyHealth.VurusAnimasyonuOynat() ile (trig_HitHead / trig_HitBody) tetikleniyor.
-        // NavMeshAgent bilerek durdurulmuyor, zombi hız kesmeden üzerine gelmeye devam edecek.
+     
     }
 
     public void Die()

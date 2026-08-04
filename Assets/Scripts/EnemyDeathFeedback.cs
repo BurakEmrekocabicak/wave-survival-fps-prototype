@@ -29,7 +29,6 @@ public class EnemyDeathFeedback : MonoBehaviour
         rb.useGravity = false;
     }
 
-    // EnemyHealth scripti bu fonksiyonu çağırdığı için silinmedi, compiler hatasını önlemek için boş bırakıldı.
     public void PlayHitFlash()
     {
     }
@@ -44,11 +43,11 @@ public class EnemyDeathFeedback : MonoBehaviour
             animator.applyRootMotion = false;
         }
 
-        // 1. SİSTEM: Yön Hesaplaması (Erkene alındı)
+      
         float randomAngle = Random.Range(-15f, 15f);
         Vector3 variedDirection = Quaternion.Euler(0f, randomAngle, 0f) * hitDirection.normalized;
 
-        // 2. SİSTEM: Kafa Uçurma (Ana fizik motorundan bağımsız çalışmak zorundadır)
+      
         if (isHeadshot && headBone != null)
         {
             if (headExplosionVFX != null) Instantiate(headExplosionVFX, headBone.position, Quaternion.identity);
@@ -63,11 +62,9 @@ public class EnemyDeathFeedback : MonoBehaviour
                     headRb.AddTorque(Random.insideUnitSphere * 20f, ForceMode.Impulse);
                 }
             }
-            // Orijinal kafayı gizle
             headBone.localScale = Vector3.zero;
         }
 
-        // 3. SİSTEM: Gövde Fiziği Kontrolü (Return buraya kaydırıldı)
         if (!usePhysicsDeath || rb == null) return;
 
         float force = isHeadshot ? headImpulseForce : bodyImpulseForce;

@@ -1,12 +1,11 @@
 using UnityEngine;
-using StarterAssets; // FirstPersonController'ý kapatmak için
+using StarterAssets; 
 
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] float playerHealth = 100f; 
     bool isPlayerDead;
 
-    // Vuruþ hissiyatý eklentisi (varsa)
     private PlayerHitFeedback hitFeedback;
 
     private void Start()
