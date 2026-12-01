@@ -60,14 +60,6 @@ Enemy states include:
 
 Pathfinding decisions are updated at intervals rather than every frame to reduce unnecessary calculations.
 
-## Technical Challenges
-
-| Problem | Solution |
-| --- | --- |
-| Missing component references | Null checks and reference caching |
-| Pooled VFX being destroyed | Replaced destruction with object deactivation |
-| Damage not registering on child colliders | Used `GetComponentInParent<IDamageable>()` for damage routing |
-| Weapon position issues when switching modes | Reset weapon state and active coroutines through `OnDisable` |
 
 ## Wave System & Economy
 
